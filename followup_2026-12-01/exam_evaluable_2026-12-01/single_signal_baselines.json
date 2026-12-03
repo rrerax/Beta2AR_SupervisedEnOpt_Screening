@@ -1,0 +1,206 @@
+{
+  "same_chemotype": {
+    "n_molecules": 178,
+    "n_pos": 40,
+    "n_neg": 138,
+    "top1_count": 1,
+    "signals_ranked_by_abs_deviation": [
+      {
+        "signal": "hba",
+        "auroc": 0.5695,
+        "abs_dev_from_chance": 0.0695
+      },
+      {
+        "signal": "hbd",
+        "auroc": 0.5589,
+        "abs_dev_from_chance": 0.0589
+      },
+      {
+        "signal": "mw",
+        "auroc": 0.5467,
+        "abs_dev_from_chance": 0.0467
+      },
+      {
+        "signal": "neg_score_inactive_carazolol_2RH1",
+        "auroc": 0.5396,
+        "abs_dev_from_chance": 0.0396
+      },
+      {
+        "signal": "hac",
+        "auroc": 0.538,
+        "abs_dev_from_chance": 0.038
+      },
+      {
+        "signal": "neg_score_active_hbi_4LDL",
+        "auroc": 0.4676,
+        "abs_dev_from_chance": 0.0324
+      },
+      {
+        "signal": "neg_score_inactive_carazolol_5D5A",
+        "auroc": 0.5297,
+        "abs_dev_from_chance": 0.0297
+      },
+      {
+        "signal": "neg_score_std",
+        "auroc": 0.4707,
+        "abs_dev_from_chance": 0.0293
+      },
+      {
+        "signal": "neg_score_active_bi167107_4LDE",
+        "auroc": 0.4708,
+        "abs_dev_from_chance": 0.0292
+      },
+      {
+        "signal": "neg_score_active_gs_complex_3SN6",
+        "auroc": 0.5268,
+        "abs_dev_from_chance": 0.0268
+      },
+      {
+        "signal": "logp",
+        "auroc": 0.4877,
+        "abs_dev_from_chance": 0.0123
+      },
+      {
+        "signal": "neg_oriented_mean",
+        "auroc": 0.5043,
+        "abs_dev_from_chance": 0.0043
+      }
+    ]
+  },
+  "dude_property_matched": {
+    "n_molecules": 702,
+    "n_pos": 141,
+    "n_neg": 561,
+    "top1_count": 7,
+    "signals_ranked_by_abs_deviation": [
+      {
+        "signal": "neg_score_active_hbi_4LDL",
+        "auroc": 0.64,
+        "abs_dev_from_chance": 0.14
+      },
+      {
+        "signal": "neg_score_active_bi167107_4LDE",
+        "auroc": 0.6277,
+        "abs_dev_from_chance": 0.1277
+      },
+      {
+        "signal": "neg_oriented_mean",
+        "auroc": 0.6146,
+        "abs_dev_from_chance": 0.1146
+      },
+      {
+        "signal": "hbd",
+        "auroc": 0.6055,
+        "abs_dev_from_chance": 0.1055
+      },
+      {
+        "signal": "neg_score_active_gs_complex_3SN6",
+        "auroc": 0.6032,
+        "abs_dev_from_chance": 0.1032
+      },
+      {
+        "signal": "neg_score_inactive_carazolol_5D5A",
+        "auroc": 0.5899,
+        "abs_dev_from_chance": 0.0899
+      },
+      {
+        "signal": "neg_score_inactive_carazolol_2RH1",
+        "auroc": 0.5732,
+        "abs_dev_from_chance": 0.0732
+      },
+      {
+        "signal": "mw",
+        "auroc": 0.4345,
+        "abs_dev_from_chance": 0.0655
+      },
+      {
+        "signal": "hac",
+        "auroc": 0.4688,
+        "abs_dev_from_chance": 0.0312
+      },
+      {
+        "signal": "neg_score_std",
+        "auroc": 0.4914,
+        "abs_dev_from_chance": 0.0086
+      },
+      {
+        "signal": "logp",
+        "auroc": 0.4965,
+        "abs_dev_from_chance": 0.0035
+      },
+      {
+        "signal": "hba",
+        "auroc": 0.5013,
+        "abs_dev_from_chance": 0.0013
+      }
+    ]
+  },
+  "library_property_matched": {
+    "n_molecules": 1196,
+    "n_pos": 203,
+    "n_neg": 993,
+    "top1_count": 11,
+    "signals_ranked_by_abs_deviation": [
+      {
+        "signal": "neg_score_active_bi167107_4LDE",
+        "auroc": 0.5835,
+        "abs_dev_from_chance": 0.0835
+      },
+      {
+        "signal": "neg_score_active_hbi_4LDL",
+        "auroc": 0.5731,
+        "abs_dev_from_chance": 0.0731
+      },
+      {
+        "signal": "neg_score_active_gs_complex_3SN6",
+        "auroc": 0.563,
+        "abs_dev_from_chance": 0.063
+      },
+      {
+        "signal": "neg_score_std",
+        "auroc": 0.4388,
+        "abs_dev_from_chance": 0.0612
+      },
+      {
+        "signal": "neg_oriented_mean",
+        "auroc": 0.5527,
+        "abs_dev_from_chance": 0.0527
+      },
+      {
+        "signal": "hbd",
+        "auroc": 0.5233,
+        "abs_dev_from_chance": 0.0233
+      },
+      {
+        "signal": "hba",
+        "auroc": 0.5233,
+        "abs_dev_from_chance": 0.0233
+      },
+      {
+        "signal": "neg_score_inactive_carazolol_5D5A",
+        "auroc": 0.5176,
+        "abs_dev_from_chance": 0.0176
+      },
+      {
+        "signal": "logp",
+        "auroc": 0.507,
+        "abs_dev_from_chance": 0.007
+      },
+      {
+        "signal": "hac",
+        "auroc": 0.5048,
+        "abs_dev_from_chance": 0.0048
+      },
+      {
+        "signal": "neg_score_inactive_carazolol_2RH1",
+        "auroc": 0.5039,
+        "abs_dev_from_chance": 0.0039
+      },
+      {
+        "signal": "mw",
+        "auroc": 0.5029,
+        "abs_dev_from_chance": 0.0029
+      }
+    ]
+  }
+}

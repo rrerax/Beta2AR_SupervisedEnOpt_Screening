@@ -1,0 +1,113 @@
+{
+  "question": "How many property-matched negatives were already docked?",
+  "new_docking_started": false,
+  "n_actives_with_scores_and_descriptors": 206,
+  "n_library_non_actives_docked": 29815,
+  "per_active_matched_median": 281.5,
+  "per_active_matched_max": 1885,
+  "per_active_matched_min": 0,
+  "actives_with_zero_matched": 2,
+  "same_scaffold_negatives_available_total": 20984,
+  "same_scaffold_actives_with_hit": 81,
+  "same_scaffold_and_caliper_actives_with_hit": 51,
+  "same_scaffold_and_caliper_negatives_total": 1071,
+  "caps": [
+    {
+      "cap_per_active": 1,
+      "matched_negatives_available": 204,
+      "covered_actives": 204,
+      "pool_molecules": 410,
+      "top1_count": 4,
+      "top1_rule_passes": false,
+      "new_vina_runs_needed": 0,
+      "ceiling_note": 206
+    },
+    {
+      "cap_per_active": 5,
+      "matched_negatives_available": 1016,
+      "covered_actives": 204,
+      "pool_molecules": 1222,
+      "top1_count": 12,
+      "top1_rule_passes": true,
+      "new_vina_runs_needed": 0,
+      "ceiling_note": 1030
+    },
+    {
+      "cap_per_active": 10,
+      "matched_negatives_available": 2028,
+      "covered_actives": 204,
+      "pool_molecules": 2234,
+      "top1_count": 22,
+      "top1_rule_passes": true,
+      "new_vina_runs_needed": 0,
+      "ceiling_note": 2060
+    },
+    {
+      "cap_per_active": 20,
+      "matched_negatives_available": 4013,
+      "covered_actives": 204,
+      "pool_molecules": 4219,
+      "top1_count": 42,
+      "top1_rule_passes": true,
+      "new_vina_runs_needed": 0,
+      "ceiling_note": 4120
+    },
+    {
+      "cap_per_active": 50,
+      "matched_negatives_available": 9779,
+      "covered_actives": 204,
+      "pool_molecules": 9985,
+      "top1_count": 99,
+      "top1_rule_passes": true,
+      "new_vina_runs_needed": 0,
+      "ceiling_note": 10300
+    }
+  ],
+  "caps_same_scaffold": [
+    {
+      "cap_per_active": 1,
+      "same_scaffold_negatives": 51,
+      "covered_actives": 51,
+      "pool_molecules": 102,
+      "top1_count": 1,
+      "top1_rule_passes": false,
+      "new_vina_runs_needed": 0
+    },
+    {
+      "cap_per_active": 5,
+      "same_scaffold_negatives": 177,
+      "covered_actives": 51,
+      "pool_molecules": 228,
+      "top1_count": 2,
+      "top1_rule_passes": false,
+      "new_vina_runs_needed": 0
+    },
+    {
+      "cap_per_active": 10,
+      "same_scaffold_negatives": 270,
+      "covered_actives": 51,
+      "pool_molecules": 321,
+      "top1_count": 3,
+      "top1_rule_passes": false,
+      "new_vina_runs_needed": 0
+    },
+    {
+      "cap_per_active": 20,
+      "same_scaffold_negatives": 390,
+      "covered_actives": 51,
+      "pool_molecules": 441,
+      "top1_count": 4,
+      "top1_rule_passes": false,
+      "new_vina_runs_needed": 0
+    },
+    {
+      "cap_per_active": 50,
+      "same_scaffold_negatives": 667,
+      "covered_actives": 51,
+      "pool_molecules": 718,
+      "top1_count": 7,
+      "top1_rule_passes": false,
+      "new_vina_runs_needed": 0
+    }
+  ]
+}

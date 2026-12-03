@@ -97,9 +97,14 @@ def main():
     result = result.sort_values("enopt_score", ascending=False).reset_index(drop=True)
     result["enopt_rank"] = np.arange(1, len(result) + 1)
 
-    # Baselines: simple ensemble average and ensemble best
-    mean_scores = X.mean(axis=1)
-    best_scores = X.min(axis=1)
+    # Baselines: simple ensemble average and ensemble best.
+    # Vina scores are negative-is-better, but roc_auc_score and enrichment_factor
+    # both rank higher-is-better. The scores are therefore negated so that every
+    # row in this table shares one orientation. Before this fix the two baselines
+    # were scored with the sign inverted, which reported AUROC 0.4133 (mean) and
+    # 0.4667 (best) where the correctly oriented values are 0.5867 and 0.5333.
+    mean_scores = -X.mean(axis=1)
+    best_scores = -X.min(axis=1)
     rows = [];
     for name, s in [("EnOpt (supervised OOF)", pd.Series(oof, index=X.index)),
                     ("ensemble_mean", mean_scores),

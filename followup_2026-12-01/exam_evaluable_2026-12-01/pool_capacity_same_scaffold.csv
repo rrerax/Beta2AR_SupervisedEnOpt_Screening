@@ -1,0 +1,6 @@
+cap_per_active,same_scaffold_negatives,covered_actives,pool_molecules,top1_count,top1_rule_passes,new_vina_runs_needed
+1,51,51,102,1,False,0
+5,177,51,228,2,False,0
+10,270,51,321,3,False,0
+20,390,51,441,4,False,0
+50,667,51,718,7,False,0

@@ -4,7 +4,17 @@ Reproducible AutoDock Vina screen of the β2-adrenergic receptor across five cry
 
 **Current conclusion.** After Crippen logP is controlled, the five-score XGBoost ranker does not stably beat a descriptor model that sees only molecular weight, logP, and heavy-atom count. Reported docking scores use the oriented five-conformation mean (more negative Vina score ranks first). That mean is a reporting choice: ranking each conformation alone shows that one structure (4LDE) already matches or beats the mean on the unmatched labeled set. This repository is a computational priority ranking and a method boundary. It is not an activity list and not a purchase list.
 
-Full dated checks live under [`followup_2026-10-16`](followup_2026-10-16/README.md). File map: [`PROJECT_INDEX.md`](PROJECT_INDEX.md).
+**Revision, 1 December 2026** ([`followup_2026-12-01/exam_evaluable_2026-12-01`](followup_2026-12-01/exam_evaluable_2026-12-01/README.md)). The matched exam was rerun with the pre-registered rule unchanged, in a negative pool large enough to carry it: 203 actives, 993 negatives, 11 top-1% slots, evaluable. No new docking was run. Three things came out of it.
+
+1. **The ensemble still fails, now for a reason that is not arithmetic.** It beats the 4LDE score alone on **0 of 10 seeds**: AUROC 0.582 against 0.584. One conformation is enough, reproduced at four times the earlier pool size.
+2. **The descriptor baseline is below chance** in the matched pool (AUROC 0.421), so "beats the descriptor model on 8 of 10 seeds" is not evidence of skill. The only informative comparison in the gate is 4LDE, and that is lost.
+3. **"The ranking follows logP" is too strong.** Inside the calipers raw logP falls to AUROC 0.507, which is chance, while the 4LDE score holds 0.584 in the same pool. Lipophilicity inflates the score outside the matched window and stops mattering inside it.
+
+4. **The original validation pool could not attribute anything to docking.** Measured after the first three: on the 206 / 2,978 pool, Crippen logP alone reaches AUROC **0.738** and top-1% enrichment **1.94**, against **0.719** and **1.94** for the five-conformation docking mean, and a three-descriptor model reaches 0.785–0.800. The "doubles top-1% enrichment" result was arithmetically right and attributively empty, because the baseline it doubled is what logP alone achieves. This is the reason the paper's centre of gravity moved from learned reranking to benchmark validity.
+
+The full accounting, including every earlier claim that did not survive, is [`docs/calibration_2026-12-01.md`](docs/calibration_2026-12-01.md). Forward plan for a free-energy calculation is [`docs/fep_handoff.md`](docs/fep_handoff.md), and the published series it would need are in [`followup_2026-12-01/fep_anchors_2026-12-01`](followup_2026-12-01/fep_anchors_2026-12-01/README.md).
+
+Full dated checks live under [`followup_2026-10-16`](followup_2026-10-16/README.md) and [`followup_2026-12-01`](followup_2026-12-01/exam_evaluable_2026-12-01/README.md). File map: [`PROJECT_INDEX.md`](PROJECT_INDEX.md).
 
 ## What was docked
 
@@ -96,11 +106,26 @@ Per-conformation ranking on the stored matrix (no training):
 python followup_2026-10-16/conformation_2026-10-29/conformation_contribution.py
 ```
 
+Evaluable exam, pool capacity, and single-signal baselines (1 December 2026):
+
+```bash
+python followup_2026-12-01/exam_evaluable_2026-12-01/run_exam_v2.py
+python followup_2026-12-01/exam_evaluable_2026-12-01/pool_capacity.py
+python followup_2026-12-01/exam_evaluable_2026-12-01/single_signal_baselines.py
+```
+
+Published β2-AR series for a future free-energy calculation (needs network):
+
+```bash
+python followup_2026-12-01/fep_anchors_2026-12-01/find_adrb2_anchors.py
+```
+
 ## Limits
 
 - Docking scores are computational priorities, not measured affinities.
 - The learned ranker stays unused. Where a docking score is reported, use the oriented five-conformation mean.
-- The five-conformation mean is not evidence that every conformation is required.
+- The five-conformation mean is not evidence that every conformation is required. The 1 December exam shows the opposite: one structure matches it and beats it.
+- The `library_property_matched` pool uses unlabelled ChEMBL library non-actives, not validated inactives, so its AUROC is a ranking statement and not a hit rate. The same-chemotype pool in the October exam has the same weakness.
 - Archived top-200 and raw+ha tables are not purchase lists.
 - Supplier catalog structures and MD trajectories are outside this repository.
 - Without a property / PAINS / purchasability filter before docking, and a small prospective assay of rule-passing molecules with property-matched negatives, this repository supports a method boundary, not an activity claim.

@@ -26,6 +26,8 @@ Each prepared ligand was docked against each receptor conformation. Docking scor
 
 Conclusion: after logP is controlled, the five-score model does not stably beat molecular weight, logP, and heavy-atom count. If a docking score must be given, use the oriented five-conformation mean. That mean follows logP and misses the classic phenylethanolamines.
 
+Revision, 1 December 2026: the second sentence of that conclusion is too strong, and the first sentence has been re-tested. In `followup_2026-12-01/exam_evaluable_2026-12-01` the pre-registered rule is applied to a pool that can carry it (203 actives, 993 negatives, 11 top-1% slots, evaluable). Inside the calipers raw logP scores AUROC 0.507, which is chance, while the 4LDE score holds 0.584. So the score is not a lipophilicity proxy once properties are matched. The ensemble still fails: it beats 4LDE on 0 of 10 seeds, 0.582 against 0.584, and the descriptor baseline it allegedly beats is below chance at 0.421. Reporting guidance therefore changes from "use the five-conformation mean" to "if one score must be given, 4LDE alone is enough; the mean is not better and is slightly worse." The five-conformation mean is kept in the tables for continuity, not because it is preferred.
+
 Three things stay stopped. The five-score ranker is not trained again. Equilibration and free energy are not started from the current Ser203–Ser207 pose or from `popc_3sn6_deposit_min.pdb`. The heavy-atom model's top 200 is not a purchase list.
 
 The ranking table still reports:

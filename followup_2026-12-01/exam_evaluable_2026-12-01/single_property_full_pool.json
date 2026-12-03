@@ -1,0 +1,63 @@
+{
+  "n_actives": 206,
+  "n_decoys": 2978,
+  "top1_count": 31,
+  "signals": [
+    {
+      "signal": "logp",
+      "auroc": 0.7378,
+      "ef_1pct": 1.942,
+      "actives_median": 3.003,
+      "decoys_median": 1.91
+    },
+    {
+      "signal": "docking_mean(5 conf)",
+      "auroc": 0.7192,
+      "ef_1pct": 1.942,
+      "actives_median": null,
+      "decoys_median": null
+    },
+    {
+      "signal": "hbd",
+      "auroc": 0.6427,
+      "ef_1pct": 3.398,
+      "actives_median": 4.0,
+      "decoys_median": 3.0
+    },
+    {
+      "signal": "hba",
+      "auroc": 0.6283,
+      "ef_1pct": 0.0,
+      "actives_median": 5.0,
+      "decoys_median": 4.0
+    },
+    {
+      "signal": "rotb",
+      "auroc": 0.5856,
+      "ef_1pct": 2.913,
+      "actives_median": 9.0,
+      "decoys_median": 8.0
+    },
+    {
+      "signal": "hac",
+      "auroc": 0.5793,
+      "ef_1pct": 0.0,
+      "actives_median": 28.0,
+      "decoys_median": 27.0
+    },
+    {
+      "signal": "mw",
+      "auroc": 0.5378,
+      "ef_1pct": 0.0,
+      "actives_median": 401.721,
+      "decoys_median": 384.943
+    },
+    {
+      "signal": "tpsa",
+      "auroc": 0.4577,
+      "ef_1pct": 0.485,
+      "actives_median": 86.855,
+      "decoys_median": 89.51
+    }
+  ]
+}

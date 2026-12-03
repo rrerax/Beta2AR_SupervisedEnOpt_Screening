@@ -4,9 +4,22 @@ This index lists the files needed to review or rerun the β2-AR supervised EnOpt
 
 Conclusion: after logP is controlled, the five-score model does not stably beat molecular weight, logP, and heavy-atom count. If a docking score must be given, use the oriented five-conformation mean. That mean follows logP and misses the classic phenylethanolamines.
 
+**Revision, 1 December 2026.** The matched exam was rerun with the pre-registered rule unchanged, in a pool large enough to carry it. Record: `followup_2026-12-01/exam_evaluable_2026-12-01`. Four results:
+
+1. The five-score ensemble still fails, now on an evaluable top-1% count (11 molecules, minimum 10). It beats the 4LDE score alone on **0 of 10 seeds** (AUROC 0.582 against 0.584). One conformation is enough.
+2. The descriptor model is **below chance** in the matched pool (AUROC 0.421), so "beats the descriptor model" is not evidence of skill. The informative comparison is against 4LDE, and that is lost.
+3. The phrase "the mean follows logP" is **too strong**. Inside the calipers raw logP falls to AUROC 0.507, i.e. chance, while the 4LDE score holds 0.584. The score is inflated by lipophilicity outside the matched window and carries a weak independent signal inside it.
+4. **The original validation pool cannot attribute anything to docking.** Measured after the other three: on the 206 / 2,978 pool, Crippen logP alone reaches AUROC **0.738** and top-1% enrichment **1.94**, against **0.719** and **1.94** for the five-conformation docking mean, and a three-descriptor model reaches 0.785–0.800. The pool is separable by lipophilicity, so the earlier "doubles top-1% enrichment" was arithmetically right and attributively empty.
+
+Full accounting, including every claim that did not survive, is in `docs/calibration_2026-12-01.md`.
+
 The five-score ranker is not trained again. Equilibration and free energy are not started from the current Ser203–Ser207 pose or from `popc_3sn6_deposit_min.pdb`. The heavy-atom top 200 listed below is an archived table, not a purchase list. Numbers such as AUROC 0.696 and 0.751 are the record from before the logP window. They are not this conclusion.
 
 The matched exam was run on 22 October 2026 and did not pass. Same-scaffold library negatives cover 40 actives and 138 negatives, and the property-matched DUD-E pool covers 141 actives and 561 decoys. Both top 1% counts are below the pre-registered minimum of 10, so representation docking was not started. The record is `followup_2026-10-16/exam_2026-10-22`. Without a property, PAINS, and purchasability filter before docking, plus a small prospective assay of rule-passing molecules together with property-matched negatives, this repository supports a method boundary, not an activity list.
+
+On 1 December 2026 the same exam was rerun in `followup_2026-12-01/exam_evaluable_2026-12-01` with every constant unchanged and one additional negative pool, `library_property_matched`, built from library non-actives that were already docked. That pool is evaluable (203 actives, 993 negatives, top-1% of 11) and the rule now returns a verdict instead of an arithmetic stop. See the revision note above. The pre-registered same-scaffold pool still cannot be evaluable at any cap: only 51 actives have a same-scaffold caliper match and 667 such negatives exist in total, so it tops out at 718 molecules.
+
+**Defect fixed, 3 December 2026.** The Stage-2 consensus baselines in `docs/final_run_summary.md` were computed with the Vina score orientation inverted, so they were reported below chance (0.4133 for the mean, 0.4667 for the best) when the correct values are **0.5867** and **0.5333**. The two pairs sum to one, which is the signature of a pure sign flip. `scripts/06_train_supervised_enopt.py` is fixed, and `followup_2026-12-01/exam_evaluable_2026-12-01/recompute_stage2_baselines.py` rewrote the two baseline rows in `results/supervised_enopt/enopt_supervised_metrics.csv`. The learned model was unaffected (XGBoost infers the sign), and Stage 3 onward already used the negated form, so no later result changes. The practical effect is that the Stage-2 margin is 0.08 rather than 0.25, which weakens Stage 2 further rather than rescuing it.
 
 On 26 October 2026 the same Vina protocol was repeated with basic aliphatic amines protonated at pH 7.4. CHEMBL776 ranks 14,360 and CHEMBL434 ranks 14,362 of 14,586. The oriented five-conformation mean still follows Crippen logP (Spearman 0.445). The neutral-amine input does not account for that back rank. No model was trained. The public score table is `followup_2026-10-16/gpr53_2026-10-26/amine_five_scores.csv`, and the read is `followup_2026-10-16/gpr53_2026-10-26/amine_screen_read.json`. Supplier structures stay outside this repository. The five receptor files are `data/raw/receptors` and `data/processed/receptors`.
 
@@ -21,6 +34,16 @@ Scoring the manual three-contact orciprenaline pose, without a new search, gives
 - `docs/final_run_summary.md` — concise final run summary and result counts.
 - `docs/method_notes.md` — method rationale and interpretation notes.
 - `docs/preprint_outline.md` — preprint outline bridging the β2-AR mainline with the FtsZ case study.
+- `docs/calibration_2026-12-01.md` — every claim made in this line of work, marked held / corrected / refuted after the 1 December runs.
+- `docs/fep_handoff.md` — what has to be true before a relative free-energy calculation is worth starting, with the measured compute cost of this machine.
+- `followup_2026-12-01/exam_evaluable_2026-12-01/README.md` — the evaluable exam: same rule, larger pool, verdict instead of an arithmetic stop.
+- `docs/plan_fix_benchmark_then_features_2026-12-03.md` — **the forward plan.** Two stages: fix the benchmark at zero docking cost (cap 5 → 50 raises 4LDE from 0.584 to 0.609 while logP stays at chance), then replace the five docking scores with 44 contact features (15,920 docking runs). Also lists six approaches already measured and rejected, so they are not retried.
+- `followup_2026-12-01/exam_evaluable_2026-12-01/pool_size_scaling.py` — the cap-scaling measurement behind the plan's Stage 1.
+- `followup_2026-12-01/exam_evaluable_2026-12-01/capacity_scaling.py` — model capacity versus signal. Depth 12 with 200 trees is the worst model tested; the ceiling is the input, not the architecture.
+- `followup_2026-12-01/exam_evaluable_2026-12-01/single_property_full_pool.py` — single descriptors on the whole 206 / 2,978 pool. On this pool logP alone reaches AUROC 0.738 and EF1% 1.94, matching the five-conformation docking mean exactly.
+- `followup_2026-12-01/exam_evaluable_2026-12-01/reconcile_with_september.py` — reproduces the published Stage-3 model-free baselines, then varies the pool and the fold protocol one at a time.
+- `followup_2026-12-01/exam_evaluable_2026-12-01/figure9.py` — Figure 9 of the manuscript, drawn from the json outputs.
+- `followup_2026-12-01/fep_anchors_2026-12-01/README.md` — seven published β2-AR series a free-energy calculation could be scored against, and the assay-state ambiguity that limits them.
 
 ## Main Results
 

@@ -70,7 +70,7 @@ After logP is controlled, the five-score model does not stably beat molecular we
 
 这些数字是配平 logP 之前的记录。结论只使用文首那一句。
 - 3.1 β2-AR 数据集与对接(Stage1 数字)。
-- 3.2 Stage2:48 正例时代 OOF 0.6647(说明当时 negative 假设的问题)→ 被 Stage3 取代。
+- 3.2 Stage2:48 正例时代 OOF 0.6647(说明当时 negative 假设的问题)→ 被 Stage3 取代。**2026-12-03 更正**:当时两个基线(mean/best)因分数方向反了而被报成 0.4133/0.4667,正确值为 0.5867/0.5333;模型赢的幅度是 0.08 而非 0.25。
 - 3.3 Stage3 DUD-E 硬测试:0.696 vs oriented mean 0.719(CI 重叠);合并账目 0.718 vs 0.671;top-1% EF 3.88 vs 1.94。
 - 3.4 Stage4 per-heavy-atom:0.696→0.751(EF1 7.28);尺寸偏差修复(MW top200 393→358)。
 - 3.5 Stage4a 回顾与 top-200 化学评审:库里仅 50 个已知活性 → 回顾无统计功效;评审给出 170 scaffolds/192 novel/75 PAINS。
@@ -113,7 +113,7 @@ After logP is controlled, the five-score model does not stably beat molecular we
 |---|---|---|
 | 库规模 | 30,000 → 29,865 可对接 | 149,325 rows |
 | 构象 | 5(2 inactive + 3 active) | 2RH1/5D5A/4LDE/3SN6/4LDL |
-| Stage2 正例 | 48(库内) | OOF 0.6647(基线未校正,已被取代) |
+| Stage2 正例 | 48(库内) | OOF 0.6647;两个基线因符号反转报低了(0.4133/0.4667 → 正确 0.5867/0.5333);已被取代 |
 | Stage3 正/负 | 206 / 2,978 DUD-E decoys | 硬测试 |
 | Stage3 OOF AUROC | 0.696(0.655-0.737) | EF1 3.88 / EF5 2.72 |
 | oriented mean(硬测试) | 0.719(0.679-0.760) | 与 EnOpt CI 重叠 |

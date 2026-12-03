@@ -1,0 +1,14 @@
+{
+  "n_positives": 203,
+  "n_features": 5,
+  "results": {
+    "linear (logistic, 6 params)": 0.5692,
+    "linear, 3-way interactions": 0.5631,
+    "XGBoost depth 3": 0.5835,
+    "XGBoost depth 6 (used)": 0.5754,
+    "XGBoost depth 12": 0.5665,
+    "XGBoost depth 12, 200 trees": 0.5565
+  },
+  "best_single_feature": 0.5835,
+  "mean_abs_pairewise_corr": 0.799
+}

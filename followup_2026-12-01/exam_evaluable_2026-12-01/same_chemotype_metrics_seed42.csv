@@ -1,0 +1,5 @@
+method,n_molecules,n_pos,n_neg,top1_count,top5_count,top10_count,auroc,auroc_se,auroc_ci95_lo,auroc_ci95_hi,ef_1pct,ef_5pct,ef_10pct
+five_score_oof,178,40,138,1,8,17,0.486866,0.051712,0.38551,0.588221,0.0,1.0,1.0
+descriptor_oof,178,40,138,1,8,17,0.482428,0.05161,0.381272,0.583583,0.0,0.5,0.75
+oriented_4lde,178,40,138,1,8,17,0.470833,0.05132,0.370246,0.57142,0.0,1.0,1.0
+oriented_five_mean,178,40,138,1,8,17,0.504348,0.052064,0.402303,0.606393,0.0,0.5,1.0

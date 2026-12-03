@@ -10,6 +10,20 @@ ligands:
   full_limit: 30000
   smoke_limit: 200
   shard_size: 1000
+  # Sampling note, added 2026-12-03.
+  # This library was taken from ChEMBL 37 without target-specific pre-filtering.
+  # That was a choice about what the screen is for, not a claim about the library:
+  #   - it keeps the starting pool unbiased, so a good ranking has to earn its
+  #     performance instead of inheriting an already-enriched set;
+  #   - the cost is a very low hit rate. Only 50 of the 29,865 prepared compounds
+  #     carry a recorded beta2-AR potency, 48 of which are the training actives.
+  #     A retrospective hit rate inside this library therefore cannot be used as
+  #     validation, and an external decoy set is required instead.
+  #   - the size itself was set by compute, not by a design criterion: 30,000
+  #     ligands x 5 conformations = 149,325 docking runs.
+  # No PAINS/Brenk, purchasability, or physicochemical pre-filter was applied.
+  # The last of these is why library and literature-actives differ in lipophilicity,
+  # which is the confound measured in followup_2026-12-01.
 
 receptors:
   entries:

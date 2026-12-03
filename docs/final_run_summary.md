@@ -32,7 +32,22 @@ This file records the early screen. It is not the current conclusion. The 22 Oct
 
 - Training: 48 known β2-AR actives (positives) vs 29,817 assumed negatives; features are the five per-conformation docking scores.
 - Model: XGBoost, 3-fold stratified cross-validation, out-of-fold predictions.
-- OOF AUROC: 0.6647 (vs 0.4133 for ensemble mean and 0.4667 for ensemble best).
+- OOF AUROC: 0.6647 (vs 0.5867 for ensemble mean and 0.5333 for ensemble best).
+
+> **Correction, 3 December 2026.** This file previously recorded 0.4133 and
+> 0.4667 for the two baselines. Those values were computed with the score
+> orientation inverted: Vina scores are negative-is-better, but `roc_auc_score`
+> and `enrichment_factor` both rank higher-is-better. The two baselines were
+> therefore ranked worst-first, which is why they came out below chance. The
+> correctly oriented values are **0.5867** (mean) and **0.5333** (best), and
+> `scripts/06_train_supervised_enopt.py` is fixed accordingly. The model itself
+> was unaffected, because XGBoost learns the sign from the data.
+>
+> What this changes: the Stage-2 advantage of the learned model over the mean
+> was reported as 0.665 against 0.413, and is actually 0.665 against 0.587. The
+> model still led, but by 0.08 rather than 0.25. Every conclusion drawn in the
+> later stages used the DUD-E pool, was unaffected by this bug, and does not
+> change.
 - Known actives median rank: top 39% → top 22.6%.
 - Deliverables: `results/supervised_enopt/`.
 - Next: dock 3,000 DUD-E decoys (`configs/decoy_screen.yml`) as an external negative-control validation.
@@ -68,3 +83,15 @@ This file records the early screen. It is not the current conclusion. The 22 Oct
 ## Interpretation
 
 The complete run satisfies the planned workflow: β2-AR receptor preparation, 30,000-compound ligand processing, five-conformation docking, ensemble score integration, supervised EnOpt model training (OOF AUROC 0.6647; actives median rank 39% → 22.6%), re-ranked leaderboard, result tables, figures, and reproducible scripts. The results are suitable for a computational portfolio project and should be described as virtual screening prioritization rather than experimentally confirmed activity.
+
+> **Superseded, 3 December 2026.** The sentence above calls this a virtual
+> screening prioritisation. That framing no longer holds, and the reason is not
+> the Stage-2 defect noted earlier in this file. The December analyses
+> (`followup_2026-12-01`) tested the validation pool itself, and found that a
+> single molecular descriptor reproduces the whole docking ensemble: Crippen
+> logP reaches AUROC 0.738 against 0.719 for the five-conformation mean, and a
+> three-descriptor model reaches 0.785–0.800. Because the library was never
+> matched to the actives on physicochemical properties, the pool cannot
+> attribute its separation to docking. This file stays as the record of the
+> first run. Read it as the design that the December work tests, not as its
+> conclusion.

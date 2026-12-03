@@ -1,0 +1,32 @@
+assay_chembl_id,document_chembl_id,n_molecules,pki_min,pki_max,span_kcal,unique_scaffolds,top_scaffold_share,tree_connected,max_perturbation_heavy_atoms,max_edge_ddg_kcal,fep_ready,assay_description
+CHEMBL1261323,CHEMBL1255209,46,5.58,8.4,3.846,6,0.652,True,5.0,2.578,True,Displacement of [125I]-cyanopindolol from human adrenergic beta2 receptor expressed in CHO cells
+CHEMBL905129,CHEMBL1143696,26,4.0,6.62,3.574,3,0.692,True,4.0,2.592,True,Displacement of [3H]CGP12177 from human beta-2 adrenergic receptor expressed in HEK293 cells
+CHEMBL3887980,CHEMBL3886528,25,4.25,6.62,3.233,3,0.72,True,4.0,2.005,True,"Beta1-AR Binding Assay: Beta1-AR binding was done on rat cortical membrane following a previously described procedure (Beer et al., Biochem."
+CHEMBL888309,CHEMBL1140016,18,5.51,7.62,2.878,2,0.611,True,4.0,2.455,True,Displacement of [125I]iodocyanopindolol from human cloned adrenergic beta-2 receptor expressed in CHO cells
+CHEMBL650854,CHEMBL1129641,11,5.36,9.52,5.674,2,0.909,True,8.0,5.674,True,Binding affinity for human Beta-2 adrenergic receptor expressed in CHO cells by radioligand competition binding assays using [125I]iodocyano
+CHEMBL652421,CHEMBL1151506,10,4.13,8.49,5.947,1,1.0,True,4.0,3.124,True,Ability to bind to human Beta-2 adrenergic receptor using membranes of stably transfected CHO cells
+CHEMBL924393,CHEMBL1139766,8,6.3,8.0,2.319,3,0.625,True,5.0,1.473,True,Displacement of [125I]iodocyanopindolol from human adrenergic beta-2 receptor expressed in CHO cells
+CHEMBL5503898,CHEMBL5500396,48,8.0,10.9,3.956,31,0.188,True,37.0,3.274,False,Displacement of [125I]-Cyanopindolol from human beta2 adrenoceptor assessed as inhibition constant incubated for 1 hrs by Microbeta scintill
+CHEMBL1120618,CHEMBL1155476,34,5.48,10.0,6.165,15,0.235,True,18.0,2.21,False,Displacement of [125I]cyanopindolol from human adrenergic beta2 receptor expressed in CHOK1 cells
+CHEMBL1227592,CHEMBL1221245,34,6.44,9.52,4.201,24,0.088,False,13.0,2.428,False,Displacement of [3H]CGP12177 from human beta2 adrenoceptor
+CHEMBL1909092,CHEMBL1909046,26,4.81,9.78,6.779,15,0.308,False,12.0,5.265,False,DRUGMATRIX: Adrenergic beta2 radioligand binding (ligand: [3H] CGP-12177)
+CHEMBL3801474,CHEMBL3797035,25,4.0,10.47,8.825,12,0.16,False,18.0,4.719,False,Displacement of [3H]CGP12177 from human beta2 receptor expressed in CHO cells
+CHEMBL3378137,CHEMBL3352631,24,6.58,9.4,3.846,10,0.292,False,8.0,3.014,False,Displacement of [125I]iodo-(+/-)-cyanopindolol from human adrenergic beta2 receptor expressed in CHO cells after 3 hrs by radio-ligand bindi
+CHEMBL3294890,CHEMBL3286330,23,4.4,8.6,5.729,14,0.348,True,15.0,2.864,False,Displacement of [3H]dihydroalprenolol from beta2 receptor (unknown origin) by liquid scintillation counting and cell based assay
+CHEMBL4397556,CHEMBL4396875,23,5.1,10.52,7.393,10,0.174,True,18.0,3.765,False,Displacement of [3H]-CGP-12177 from human beta2-adrenergic receptor expressed in CHO cells after 60 mins by radioligand competition binding 
+CHEMBL3100637,CHEMBL3097992,22,4.54,8.61,5.551,4,0.818,False,8.0,3.887,False,"Displacement of [3H]-(R,R')-methoxyfenoterol from human beta2 adrenergic receptor expressed in HEK cells by liquid scintillation counting an"
+CHEMBL3369035,CHEMBL3297645,20,7.5,9.0,2.046,9,0.35,True,15.0,1.228,False,Displacement of [3H]dihydroalprenolol from human beta2 adrenergic receptor expressing cell membrane by competition binding assay
+CHEMBL4375060,CHEMBL4373696,17,6.33,9.42,4.215,15,0.176,True,31.0,2.182,False,Displacement of [3H]DHA from beta2 adrenergic receptor (unknown origin) stably expressed in HEK293 cell membranes measured after 90 mins by 
+CHEMBL4402768,CHEMBL4402511,16,5.66,10.14,6.111,6,0.312,True,18.0,3.86,False,Displacement of [3H]CGP12177 from human beta2 adrenoceptor expressed in CHO cell membranes
+CHEMBL1686737,CHEMBL1681687,14,6.91,8.62,2.332,12,0.143,False,,,False,Displacement of [3H]-dihydroalprenolol from human beta2-adrenoceptor expressed in HEK cells after 4 hrs
+CHEMBL4817488,CHEMBL4814011,13,9.3,10.9,2.182,10,0.231,True,42.0,1.773,False,Displacement of 125I-cyanopindolol from human adrenergic beta2 receptor
+CHEMBL5442214,CHEMBL5442175,13,5.12,8.73,4.924,13,0.077,False,,,False,"PDSP Secondary Binding target: ADRB2 - Compounds are tested at 10 uM concentration, plate are incubated at room temperature in the dark for "
+CHEMBL4187604,CHEMBL4184219,12,4.02,6.28,3.083,10,0.167,False,,,False,Displacement of [3H]-DHA from Nb80-fused beta2 adrenergic receptor (unknown origin) expressed in Sf9 cell membranes after 2 hrs by microbeta
+CHEMBL4312072,CHEMBL4311931,12,6.12,9.3,4.338,5,0.667,True,52.0,3.151,False,Displacement of [3H](-)CGP 12177 from human recombinant beta2 adrenoceptor after 120 mins by scintillation counting method
+CHEMBL1115584,CHEMBL1157120,11,5.74,9.41,5.006,5,0.636,False,4.0,2.769,False,Displacement of [125I]cyanopindolol from human recombinant beta2 adrenergic receptor expressed in CHO cells by filtration assay
+CHEMBL2091584,CHEMBL2086302,10,6.29,9.22,3.997,5,0.6,False,,,False,Binding affinity to human beta2-adrenoceptor by radioligand binding assay
+CHEMBL876356,CHEMBL1137837,9,7.45,9.0,2.114,9,0.111,True,11.0,1.555,False,Binding affinity for human beta-2 adrenergic receptor
+CHEMBL4187605,CHEMBL4184219,9,3.41,5.41,2.728,7,0.222,False,,,False,Displacement of [3H]-DHA from Nb69-fused beta2 adrenergic receptor (unknown origin) expressed in Sf9 cell membranes after 2 hrs by microbeta
+CHEMBL5129800,CHEMBL5126603,9,7.6,10.7,4.228,6,0.444,True,35.0,3.683,False,Displacement of 125I-cyanopindolol from human beta2 adrenoceptor expressed in CHO-K1 cell membrane measured after 1 hr by Cheng-prusoff equa
+CHEMBL4145115,CHEMBL4138309,8,4.4,9.68,7.202,5,0.5,False,8.0,5.101,False,Displacement of [3H]-CGP12177 from human beta2 ADR expressed in HEK293T cell membrane after 90 mins by scintillation counting
+CHEMBL5525956,CHEMBL5523731,8,6.15,9.19,4.147,4,0.375,True,15.0,4.147,False,Displacement of [3H]-DHA from beta-2 AR (unknown origin) overexpressed in HEK293 cell membrane assessed as inhibition constant incubated for

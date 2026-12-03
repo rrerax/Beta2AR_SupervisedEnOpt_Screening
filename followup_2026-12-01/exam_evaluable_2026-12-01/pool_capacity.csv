@@ -1,0 +1,6 @@
+cap_per_active,matched_negatives_available,covered_actives,pool_molecules,top1_count,top1_rule_passes,new_vina_runs_needed,ceiling_note
+1,204,204,410,4,False,0,206
+5,1016,204,1222,12,True,0,1030
+10,2028,204,2234,22,True,0,2060
+20,4013,204,4219,42,True,0,4120
+50,9779,204,9985,99,True,0,10300
