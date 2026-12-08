@@ -1,0 +1,7 @@
+{
+  "top200_n": 200,
+  "top200_survive": 23,
+  "library_n": 30000,
+  "library_survive": 3668,
+  "note": "ChEMBL37 chemreps are literature compounds; purchasability is not recorded anywhere in this library."
+}

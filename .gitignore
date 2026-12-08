@@ -7,3 +7,10 @@ tools/vina.exe
 followup_2026-12-01/contact_features/work/
 followup_2026-12-01/contact_features/*_log.txt
 followup_2026-12-01/contact_features/*_err.txt
+
+followup_2026-12-08_discovery/vendor/
+followup_2026-12-08_discovery/panel_poses/
+followup_2026-12-08_discovery/_probe*.smi.gz
+followup_2026-12-08_discovery/*.err
+followup_2026-12-08_discovery/purchasable_library.log
+followup_2026-12-08_discovery/purchasable_library.cache.json

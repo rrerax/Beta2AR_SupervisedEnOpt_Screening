@@ -1,0 +1,6 @@
+selector,CHEMBL434,CHEMBL776,better of two
+raw five-conf mean,14362,14360,14360
+"raw, ligand efficiency",39,38,38
+consensus min,13991,14147,13991
+"consensus, ligand efficiency",13,23,13
+"raw, residual on logP+HAC",9521,9492,9492

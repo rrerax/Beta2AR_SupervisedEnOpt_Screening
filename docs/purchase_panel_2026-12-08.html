@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase panel: 50 orderable beta-2 candidates (2026-12-08)</title>
+<style>
+:root{--ink:#1f2933;--muted:#6b7280;--rule:#d8dee9;--ground:#f7f9fc;--blue:#1f4e9c;--pale:#dce6f5;--mist:#eef3fa;--warn:#b45309;--wpale:#fdf3e7;--ok:#166534;--opale:#ecf7f0;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:52px 32px 92px}
+header.head{border-bottom:2px solid var(--blue);padding-bottom:20px;margin-bottom:30px}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:0 0 10px}
+h1{font-size:28px;line-height:1.25;margin:0 0 10px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+h2{font-size:19px;margin:40px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--rule)}
+h3{font-size:15px;margin:24px 0 8px}
+p{margin:0 0 12px} ul{margin:0 0 14px;padding-left:22px} li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:13px}
+th,td{border:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--mist);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.hl{background:var(--opale);font-weight:600}
+code{font-family:var(--mono);font-size:12.5px;background:var(--ground);padding:1px 5px;border-radius:3px}
+.note{background:var(--mist);border-left:3px solid var(--blue);padding:12px 16px;margin:16px 0;font-size:13.5px}
+.warnbox{background:var(--wpale);border-left:3px solid var(--warn);padding:12px 16px;margin:16px 0;font-size:13.5px}
+.okbox{background:var(--opale);border-left:3px solid var(--ok);padding:12px 16px;margin:16px 0;font-size:13.5px}
+.hero{border:1px solid var(--rule);border-left:4px solid var(--ok);border-radius:5px;padding:16px 20px;margin:18px 0;background:var(--opale)}
+.hero .id{font-family:var(--mono);font-size:19px;font-weight:700}
+.small{font-size:12.5px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stat{border:1px solid var(--rule);border-radius:5px;padding:12px}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+</style></head><body><div class="wrap">
+
+<header class="head">
+<p class="kicker">Purchase panel · 2026-12-08</p>
+<h1>50 个可下单的 β2-AR 候选分子，以及其中一个的结构学主张</h1>
+<p class="sub">从 Enamine GPCR 库构建；每条记录都有目录号；11 月之前这条线只有排名指标，没有候选名单</p>
+</header>
+
+<h2>1 · 结论</h2>
+
+<div class="hero">
+<div class="id">Z46204314</div>
+<p style="margin:8px 0 0">316.4 Da · cLogP 1.17（质子化形式，与筛选所用一致）· Enamine 目录在售 · 无 β2-AR 活性记录</p>
+<p style="margin:6px 0 0"><strong>在 5 个晶体构象中的 3 个（4LDE、4LDL、3SN6）同时形成 Asp113 离子对 + Ser203 与 Ser207 氢键</strong>，即异丙肾上腺素在沉积结构中使用的完整激动剂模式。</p>
+</div>
+
+<p>这不是"AUROC 更好"，而是关于一个<strong>可以下单</strong>的分子的一条<strong>可以被证伪的结构陈述</strong>。</p>
+
+<h2>2 · 为什么换库</h2>
+
+<p>ChEMBL 库产生不了采购单。归档前 200 里通过化学筛选的 23 个分子中，<strong>0 个有供应商条目</strong>；检查在阿司匹林与普萘洛尔上验证过。全部 30,000 行的 <code>source</code> 都是 <code>ChEMBL37_chemreps</code> —— 别人为发论文合成的化合物，不是目录库存。</p>
+
+<p>本页的候选来自仓库里已有的 <strong>Enamine GPCR Library（plated，53,440 个化合物）</strong>，十月已对五个构象全部对接。50 个分子全部在官方目录中查到记录。</p>
+
+<h2>3 · 尺寸问题，和唯一通过检查的校正</h2>
+
+<p>十月那次筛选把 CHEMBL434 与 CHEMBL776 —— 两个已知 β2 激动剂 —— 排到 14,586 名里的<strong>第 14,360 和 14,362 位</strong>，垫底。它们分别是 211 和 167 Da，而库里中位数 337 Da，Vina 奖励接触数。原始打分测的是尺寸而不是亲和力。</p>
+
+<table><thead><tr><th class="">选择器</th><th class="num">CHEMBL434 名次</th><th class="num">CHEMBL776 名次</th><th class="num">两者较好者</th></tr></thead><tbody><tr><td class="">raw five-conf mean</td><td class="num">14362</td><td class="num">14360</td><td class="num hl">14360</td></tr><tr><td class="">raw, ligand efficiency</td><td class="num">39</td><td class="num">38</td><td class="num hl">38</td></tr><tr><td class="">consensus min</td><td class="num">13991</td><td class="num">14147</td><td class="num hl">13991</td></tr><tr><td class="">consensus, ligand efficiency</td><td class="num">13</td><td class="num">23</td><td class="num hl">13</td></tr><tr><td class="">raw, residual on logP+HAC</td><td class="num">9521</td><td class="num">9492</td><td class="num hl">9492</td></tr></tbody></table>
+
+<p class="small">按重原子数归一（配体效率）把两个已知激动剂从垫底移到前 0.3%。面板按"共识 + 配体效率"排序。</p>
+
+<div class="warnbox">
+<strong>这个检查必须当作弱证据读。</strong>两个参照物不足以验证一个选择器。而且它们本来就是库里最小的分子，按尺寸归一的做法几乎必然会抬高它们 —— 该检查无法区分"配体效率在排亲和力"和"配体效率只是偏爱小分子"。它排除的是相反的失效模式，不是技能证据。
+</div>
+
+<h2>4 · 化学筛选漏斗</h2>
+
+<div class="stats">
+<div class="stat"><b>14,586</b><span>五个构象全部打分</span></div>
+<div class="stat"><b>1,713</b><span>通过全部化学筛选</span></div>
+<div class="stat"><b>970</b><span>独立 Bemis–Murcko 骨架</span></div>
+<div class="stat"><b>50</b><span>面板（≤2 个/骨架）</span></div>
+</div>
+
+<p>筛选条件与 ChEMBL 审计完全一致，故两者可比：MW 250–450、cLogP 0.5–4.5、TPSA 20–110、HBD ≤3、可旋转键 ≤8、PAINS/Brenk 干净、含碱性胺、净电荷 0 或 +1、对 206 个活性物 Tanimoto &lt; 0.4。</p>
+
+<h2>5 · 机理，来自已存在的 pose</h2>
+
+<p>五构象 × 50 分子的 250 个 pose 是十月留下的，本次零新对接。</p>
+
+<div class="stats">
+<div class="stat"><b>32/50</b><span>五个构象全部接触 Asp113</span></div>
+<div class="stat"><b>15/50</b><span>任一构象触及 Ser203</span></div>
+<div class="stat"><b>6/50</b><span>任一构象触及 Ser207</span></div>
+<div class="stat"><b>2/50</b><span><strong>同一 pose 三联体齐全</strong></span></div>
+<div class="stat"><b>13/50</b><span>Asp113 + 至少一个丝氨酸</span></div>
+</div>
+
+<div class="okbox">
+<strong>为什么三联体比分数重要：</strong>已知 β2 激动剂的结合模式就是 Asp113 离子对加两个丝氨酸。一个分子在<strong>三个不同的受体构象</strong>里各自独立地复现这三处接触，比在一个构象里高分更难被单个晶体形式的假象解释。
+</div>
+
+<h2>6 · 面板（50 个，按机理优先排序）</h2>
+
+<table><thead><tr><th class="">目录号</th><th class="num">MW</th><th class="num">cLogP</th><th class="num">Asp113</th><th class="num">Ser203</th><th class="num">Ser207</th><th class="num">三联体</th><th class="">出现在</th><th class="num">LE(共识)</th></tr></thead><tbody><tr><td class="">Z46204314</td><td class="num">316.4</td><td class="num">1.17</td><td class="num">5</td><td class="num">3</td><td class="num">3</td><td class="num hl">3</td><td class="">4LDE;4LDL;3SN6</td><td class="num">0.417</td></tr><tr><td class="">Z46173896</td><td class="num">277.4</td><td class="num">1.46</td><td class="num">4</td><td class="num">3</td><td class="num">2</td><td class="num hl">1</td><td class="">3SN6</td><td class="num">0.408</td></tr><tr><td class="">Z1615588740</td><td class="num">347.8</td><td class="num">1.92</td><td class="num">5</td><td class="num">4</td><td class="num">1</td><td class="num hl">0</td><td class="">—</td><td class="num">0.409</td></tr><tr><td class="">Z1143473143</td><td class="num">268.4</td><td class="num">1.73</td><td class="num">5</td><td class="num">1</td><td class="num">3</td><td class="num hl">0</td><td class="">—</td><td class="num">0.425</td></tr><tr><td class="">Z1103014617</td><td class="num">314.4</td><td class="num">1.03</td><td class="num">5</td><td class="num">3</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.402</td></tr><tr><td class="">Z1665328611</td><td class="num">295.4</td><td class="num">1.73</td><td class="num">5</td><td class="num">1</td><td class="num">2</td><td class="num hl">0</td><td class="">—</td><td class="num">0.402</td></tr><tr><td class="">Z1603852375</td><td class="num">311.4</td><td class="num">1.44</td><td class="num">5</td><td class="num">2</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.408</td></tr><tr><td class="">Z1602040720</td><td class="num">292.4</td><td class="num">1.91</td><td class="num">4</td><td class="num">2</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.425</td></tr><tr><td class="">Z4653436243</td><td class="num">334.5</td><td class="num">3.13</td><td class="num">5</td><td class="num">1</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.442</td></tr><tr><td class="">Z89283906</td><td class="num">290.8</td><td class="num">0.60</td><td class="num">5</td><td class="num">1</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.419</td></tr><tr><td class="">Z1127123109</td><td class="num">334.4</td><td class="num">1.91</td><td class="num">5</td><td class="num">1</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.406</td></tr><tr><td class="">Z238667892</td><td class="num">284.4</td><td class="num">2.33</td><td class="num">4</td><td class="num">1</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.404</td></tr><tr><td class="">Z1267881629</td><td class="num">335.2</td><td class="num">0.92</td><td class="num">3</td><td class="num">0</td><td class="num">1</td><td class="num hl">0</td><td class="">—</td><td class="num">0.408</td></tr><tr><td class="">Z763419830</td><td class="num">261.4</td><td class="num">1.77</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.458</td></tr><tr><td class="">Z644482104</td><td class="num">259.3</td><td class="num">1.70</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.448</td></tr><tr><td class="">Z246501828</td><td class="num">284.4</td><td class="num">2.33</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.435</td></tr><tr><td class="">Z244392816</td><td class="num">293.4</td><td class="num">2.10</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.434</td></tr><tr><td class="">Z244389600</td><td class="num">307.4</td><td class="num">2.49</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.417</td></tr><tr><td class="">Z1994304901</td><td class="num">296.4</td><td class="num">2.23</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.416</td></tr><tr><td class="">Z1097114727</td><td class="num">262.8</td><td class="num">0.64</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.415</td></tr><tr><td class="">Z401099414</td><td class="num">270.4</td><td class="num">1.42</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.415</td></tr><tr><td class="">Z46164009</td><td class="num">317.5</td><td class="num">2.39</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.413</td></tr><tr><td class="">Z31061805</td><td class="num">310.4</td><td class="num">1.96</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.413</td></tr><tr><td class="">Z50119799</td><td class="num">282.4</td><td class="num">1.86</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.412</td></tr><tr><td class="">Z367552022</td><td class="num">288.8</td><td class="num">1.15</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.411</td></tr><tr><td class="">Z839136924</td><td class="num">282.4</td><td class="num">1.96</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.410</td></tr><tr><td class="">Z2234833388</td><td class="num">290.4</td><td class="num">0.65</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.410</td></tr><tr><td class="">Z1157765434</td><td class="num">296.4</td><td class="num">2.00</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.409</td></tr><tr><td class="">Z1167043936</td><td class="num">318.8</td><td class="num">1.96</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.408</td></tr><tr><td class="">Z346104132</td><td class="num">269.4</td><td class="num">1.66</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.408</td></tr><tr><td class="">Z30958797</td><td class="num">301.4</td><td class="num">0.79</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.408</td></tr><tr><td class="">Z55621861</td><td class="num">293.4</td><td class="num">0.86</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.407</td></tr><tr><td class="">Z1910910652</td><td class="num">346.3</td><td class="num">2.06</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.407</td></tr><tr><td class="">Z916890328</td><td class="num">289.4</td><td class="num">1.43</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.402</td></tr><tr><td class="">Z1957770019</td><td class="num">302.4</td><td class="num">2.01</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.401</td></tr><tr><td class="">Z2993128924</td><td class="num">296.4</td><td class="num">0.93</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.400</td></tr><tr><td class="">Z826945446</td><td class="num">259.4</td><td class="num">1.53</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.455</td></tr><tr><td class="">Z1155820452</td><td class="num">274.3</td><td class="num">0.83</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.412</td></tr><tr><td class="">Z1491211436</td><td class="num">304.8</td><td class="num">0.64</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.410</td></tr><tr><td class="">Z56759051</td><td class="num">330.9</td><td class="num">1.90</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.408</td></tr><tr><td class="">Z1719365208</td><td class="num">347.5</td><td class="num">2.05</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.407</td></tr><tr><td class="">Z244392764</td><td class="num">307.4</td><td class="num">2.66</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.406</td></tr><tr><td class="">Z1459794167</td><td class="num">382.3</td><td class="num">1.17</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.403</td></tr><tr><td class="">Z227950862</td><td class="num">308.4</td><td class="num">0.79</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.401</td></tr><tr><td class="">Z31193774</td><td class="num">261.8</td><td class="num">1.22</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.422</td></tr><tr><td class="">Z285718596</td><td class="num">316.5</td><td class="num">2.90</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.422</td></tr><tr><td class="">Z445254130</td><td class="num">304.3</td><td class="num">1.49</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.416</td></tr><tr><td class="">Z285718610</td><td class="num">302.3</td><td class="num">2.19</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.410</td></tr><tr><td class="">Z397791332</td><td class="num">268.4</td><td class="num">1.11</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.407</td></tr><tr><td class="">Z644511712</td><td class="num">257.3</td><td class="num">1.08</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num hl">0</td><td class="">—</td><td class="num">0.419</td></tr></tbody></table>
+
+<h2>7 · 买什么，测什么</h2>
+
+<table>
+<thead><tr><th>项目</th><th class="num">数量</th><th>估算</th></tr></thead>
+<tbody>
+<tr><td>Enamine 目录化合物，5–10 mg</td><td class="num">50</td><td>$2,500–7,500</td></tr>
+<tr><td>β2-AR 放射性配体置换，单浓度</td><td class="num">50</td><td>$5,000–15,000</td></tr>
+<tr><td><strong>或：10 个，含 Z46204314</strong></td><td class="num">10</td><td><strong>$1,500–4,500</strong></td></tr>
+</tbody></table>
+
+<p class="small">单浓度 10 µM 回答的是"是否竞争"，不是"多紧"。n = 10 估不出命中率，交付的是对具体分子的判决。</p>
+
+<h2>8 · 写成可测的形式</h2>
+
+<div class="note">
+<p style="margin:0"><strong>主张：</strong>Z46204314 是一个可购买的 Enamine 化合物，无 β2-AR 活性记录，在五个 β2-AR 晶体构象中的三个里复现完整激动剂三联体（Asp113、Ser203、Ser207），预测在 10 µM 下可竞争 β2-AR 放射性配体。</p>
+<p style="margin:10px 0 0"><strong>通过：</strong>10 µM 下置换 ≥50%，并由 IC50 确认。<br><strong>失败：</strong>无置换 —— 在该分子上证伪"三联体可预测"这一假设，同时对整套排序方法是一个信息量很大的负结果。</p>
+</div>
+
+<h2>9 · 两条必须说明的限制</h2>
+
+<ul>
+<li><strong>三联体是按 4 Å 接触加极对代理判定的</strong>，不是五个构象里逐个测出的氢键几何。满足三个距离判据的 pose 仍可能在取向上是错的。</li>
+<li><strong>排序的验证只有 n = 2。</strong>见第 3 节。面板的可靠性来自化学筛选与机理检查，不来自分数。</li>
+</ul>
+
+<p class="small" style="margin-top:34px">
+数据来源：<code>followup_2026-12-08_discovery/</code> · <code>purchase_panel_final.csv</code> · <code>panel_mechanism.csv</code> · <code>selector_check.csv</code><br>
+<strong>cLogP 说明：</strong>表中 cLogP 是 RDKit Crippen 在<strong>质子化</strong>形式上算的值，也就是筛选时用的那个。Enamine 官方记录给的是<strong>中性</strong>形式，系统性地高约 1.4 个 log 单位（本面板差值 −0.55 到 +2.50，中位 +1.46）。两个值都在 CSV 里，列名分别是 <code>clogp</code> 与 <code>ClogP</code>。<br>
+供应商结构文件未入库：ZINC/Enamine 许可禁止再分发目录内容。<br>
+生成 2026-12-08 · 仓库 rrerax/Beta2AR_SupervisedEnOpt_Screening
+</p>
+
+</div></body></html>
