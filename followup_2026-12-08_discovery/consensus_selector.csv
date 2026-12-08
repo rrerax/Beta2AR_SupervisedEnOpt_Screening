@@ -1,0 +1,6 @@
+selector,auroc,n,n_active,ef1,ef5,ef10,actives_top20,actives_top50
+oriented five-conf mean (published),0.5527,1196,203,0.0,0.589,1.178,1,5
+4LDE alone (published best single),0.5835,1196,203,0.491,1.178,1.326,2,10
+consensus: min across conformations,0.5805,1196,203,0.982,1.473,1.473,2,13
+consensus: worst percentile rank,0.5805,1196,203,0.0,0.884,1.031,1,7
+consensus: count of confs in top 5%,0.4996,1196,203,0.0,0.786,1.08,1,7
