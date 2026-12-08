@@ -1,0 +1,222 @@
+# Pilot result: the contact description carries signal the docking score does not
+
+2026-12-09, 02:00
+
+The rule was fixed in `pilot_protocol.py` before any docking ran. It returned
+**pass**. This document reports the numbers, then reports what could have made the
+pass false and what was done about each.
+
+## The question
+
+The December work established that the five-score ensemble does not beat three
+descriptors on a property-matched pool. That conclusion was about an input that
+consists of five docking scores. The pilot asks a different question:
+
+> does a 44-feature contact description carry information the five scores do not?
+
+The pilot is deliberately cheap because both candidate extensions cost tens of
+thousands of docking runs. There are two, and they cost different amounts:
+
+| pool | molecules | runs | property spread |
+|---|---:|---:|---|
+| DUD-E validation set (206 actives + 2,978 decoys) | 3,184 | **15,920** | wide, logP alone gives AUROC 0.738 |
+| cap-50 caliper-matched library (198 + 6,365) | 6,563 | **32,815** | narrow, by construction |
+
+The pilot uses a 100 + 100 sample of the second kind, which is why it costs 1,000.
+It uses 100 actives and 100 matched negatives, 1,000 runs, and answers whether a
+larger run is worth starting.
+
+## Stage A
+
+| | |
+|---|---:|
+| ligands | 200 (100 active, 100 matched negative) |
+| docking runs | **1,000 / 1,000 succeeded** |
+| wall clock | 20,538 s (5.7 h) on 4 threads |
+| poses produced | 1,000 |
+
+### Reproducibility, stated because it bounds everything after it
+
+Every one of the 1,000 runs repeated an earlier stored docking of the same ligand
+into the same conformation, so the two can be compared directly:
+
+| statistic | value |
+|---|---:|
+| median \|Δscore\| | **0.164 kcal/mol** |
+| fraction within 0.1 kcal/mol | 36.1% |
+| mean signed difference | +0.019 kcal/mol |
+
+Vina with a fixed seed does not reproduce itself to the last decimal on this
+machine. The bias is negligible (+0.019) but the scatter is not: two runs of the
+same ligand disagree by about 0.16 kcal/mol at the median. The class separation
+reported below spans several kcal/mol, so this noise does not create it, but any
+future claim of the form "this ligand is 0.2 kcal/mol better than that one" is
+below the resolution of the method as configured.
+
+## Stage B, and the verdict
+
+Four models, identical folds (Bemis-Murcko grouped), 10 outer seeds, L2 logistic
+regression. Mean over seeds:
+
+| model | features | AUROC | EF 5% |
+|---|---|---:|---:|
+| B1 five docking scores | 5 | 0.6109 | 1.50 |
+| **B2 44 contact features** | **44** | **0.8400** | **1.92** |
+| B3 combined | 49 | 0.8344 | 1.96 |
+| B4 MW + logP + heavy atoms | 3 | 0.3844 | 0.50 |
+
+| rule | requirement | observed | result |
+|---|---|---|---|
+| P1 | B2 beats B1 by >1 SE on ≥8/10 seeds | **10/10** | pass |
+| **P2** | B2 beats B4 by >1 SE on ≥8/10 seeds | **10/10** | pass |
+| P3 | EF5 beats both on ≥8/10 seeds | 9/10 and 10/10 | pass |
+
+**Verdict: `pass`.** The declared interpretation is that the contact description
+carries information the docking score does not, and that extending to the full
+pool is justified.
+
+Two numbers in that table are not self-explanatory and would be misread without
+comment.
+
+**B4 at 0.3844 is below chance, and that is a property of the pool, not a finding.**
+The panel is caliper-matched, and it is matched very tightly: logP differs by
++0.009 (Mann-Whitney p = 0.956), MW by −1.4 (p = 0.936), heavy atoms by −0.16
+(p = 0.859). With no property difference left, a three-descriptor model has nothing
+to learn and fits noise; three collinear features on 200 molecules will sometimes
+land well away from 0.5. So P2 was passed against a baseline that this pool makes
+almost impossible to win. **P2 is a weaker validation here than the protocol's
+comment assumes**, and the protocol's comment says P2 is the rule that matters.
+
+**B3 does not improve on B2.** Adding the five docking scores to the 44 contacts
+moves AUROC from 0.840 to 0.834, i.e. nowhere. The docking scores contribute
+nothing the contacts do not already contain, which is consistent with the December
+result that the scores are largely a lipophilicity proxy.
+
+## Did the model fit something real? Three checks
+
+A 44-feature model reaching 0.84 on 200 molecules is high enough that the first
+question is not "is this good" but "how could this be false".
+
+### The first control attempt was invalid, and that matters
+
+The obvious control permutes labels **within scaffold**. It returned a null mean of
+0.838 against the real 0.840 — apparently destroying the result entirely.
+
+It was measuring itself. **150 of the 200 panel molecules sit on their own
+scaffold.** For three quarters of the panel a within-scaffold permutation cannot
+change a single label. Only 6 scaffolds are label-mixed, covering 30 molecules;
+the other 8 multi-molecule scaffolds are label-pure, so permuting inside them is a
+no-op on 20 more. The control was reported and then discarded rather than kept as
+evidence.
+
+### The controls that are valid
+
+| control | null mean | null p95 | null max | real | p |
+|---|---:|---:|---:|---:|---:|
+| C1 global label permutation | 0.4947 | 0.5932 | 0.6180 | 0.8400 | **<0.001** |
+| C2 scaffold-block permutation | 0.5041 | 0.5860 | 0.6945 | 0.8400 | **<0.001** |
+
+C2 is the one that bears on the pilot's claim. It moves each scaffold's labels as a
+block, so a model that memorises "this chemotype is active" cannot pass it. Nothing
+in 60 draws reached 0.84; the best was 0.695.
+
+### The features that separate the classes are the expected ones
+
+This is the check that makes the result interpretable rather than merely
+significant. Ranked by Mann-Whitney p over the panel:
+
+| feature | active mean | negative mean | p | is β2 pharmacophore |
+|---|---:|---:|---:|---|
+| `p_ASP113` | 0.758 | 0.500 | 1.4e-10 | **yes** |
+| `n_PHE290` | 3.91 | 2.72 | 6.8e-10 | no |
+| `d_SER207` | 4.25 | 5.63 | 3.0e-09 | (serine) |
+| `n_SER203` | 4.27 | 2.60 | 1.0e-08 | **yes** |
+| `d_SER203` | 3.65 | 4.59 | 1.7e-07 | (serine) |
+| `n_SER207` | 1.62 | 1.01 | 2.6e-07 | **yes** |
+| `d_ASP113` | 3.23 | 3.69 | 3.1e-07 | **yes** |
+| `p_SER203` | 0.502 | 0.316 | 2.2e-05 | **yes** |
+| `n_ASP113` | 7.81 | 6.45 | 2.6e-05 | **yes** |
+
+**Seven of the nine pharmacophore features tested appear among the fifteen most
+discriminating features.** The top two are the Asp113 polar contact and a serine
+contact, which is exactly the interaction pattern that defines a β2-AR ligand.
+
+Single-feature AUROC, with no model at all:
+
+| feature | AUROC alone |
+|---|---:|
+| `p_ASP113` | **0.757** |
+| `n_SER203` | 0.734 |
+| `n_SER207` | 0.710 |
+| `n_ASP113` | 0.672 |
+| `p_SER203` | 0.671 |
+
+So the honest decomposition of B2's 0.840 is: **about 0.76 comes from whether the
+pose makes the Asp113 polar contact, and the remaining 44-feature model adds about
+0.08.** That is a real gain, and it is smaller and more specific than "0.84 versus
+0.61" suggests.
+
+`d_ASP113` has a single-feature AUROC of 0.29, which is 0.71 after flipping for
+direction: distance is a "smaller is better" quantity, so a value below 0.5 confirms
+actives sit closer to Asp113 rather than contradicting it. Worth stating because
+0.29 in a table reads like a failure.
+
+## What this does and does not establish
+
+**Established.** On a pool where three descriptors are useless by construction, a
+44-feature contact description separates 100 known β2 ligands from 100
+property-matched non-ligands at AUROC 0.84, and the separation survives both
+permutation controls. The features doing the work are the known β2 pharmacophore.
+
+**Not established.**
+
+- **A hit rate.** 100 actives against 100 unlabelled library molecules is a
+  discrimination task, not a screen. No molecule in this panel has been measured.
+- **That it beats the descriptors for the right reason.** B4 lost to a pool that
+  removes its only inputs. P2 should be re-read on the DUD-E set, where logP alone
+  reaches AUROC 0.738, before anyone calls the descriptors beaten.
+- **That the contacts add much over one contact.** `p_ASP113` alone gives 0.757.
+  The full model gives 0.840. The marginal contribution of the other 43 features is
+  0.08, and whether that survives on a larger pool is untested.
+
+## Consequence
+
+The protocol's declared action for `pass` is: extend to the full pool and write it
+up as a positive result.
+
+**That extension is not started.** Two facts decide which pool it should be run on,
+and the second one reverses the obvious choice.
+
+**1. Choosing the pool.** The pilot ran on a caliper-matched panel, and that panel
+handed P2 to B2 almost for free: with logP matched to within 0.009, a descriptor
+model has nothing to learn. Extending on the same kind of pool would repeat the
+mistake at 32,815 runs. **The pool where P2 means something is the DUD-E validation
+set**, because there the descriptors are strong — logP alone reaches AUROC 0.738
+against 0.719 for the five-score mean. B2 beating B4 *there* is the claim worth
+making; B2 beating B4 on a matched pool is not.
+
+**2. Cost, corrected.** The DUD-E set is 3,184 ligands, so 15,920 runs. The pilot
+managed 1,000 in 20,538 s on 4 threads, i.e. about 175 runs/hour, so the extension
+is **~91 hours (3.8 days) at the same thread count**, or about 45 hours on 8
+threads. The earlier figure of 42 hours in this repository's planning documents
+assumed the higher thread count and should not be quoted without it.
+
+**3. What has to be rerun.** The October docking kept scores and discarded pose
+files — `work/docking` no longer exists. Contact features need geometry, so the
+extension re-runs docking this project has already done once, purely to recover
+poses. That is where the 15,920 goes; none of it buys a new score.
+
+Both facts should be on the table before the 91 hours are committed.
+
+## Files
+
+| file | contents |
+|---|---|
+| `pilot_protocol.py` | the rule, written before Stage A |
+| `pilot_verdict.json` | the rule applied |
+| `pilot_negative_control.py` | first control set, including the invalid within-scaffold one |
+| `pilot_controls_v2.py` | C1, C2, and the per-feature attribution |
+| `pilot_controls_v2.json` | numbers above |
+| `pilot_feature_discrimination.csv` | all 44 features ranked by p |
+| `pilot_features.csv`, `pilot_scores.csv` | Stage A outputs |
+| `finalize_pilot.py` | waits for a complete balanced panel, then runs Stage B |

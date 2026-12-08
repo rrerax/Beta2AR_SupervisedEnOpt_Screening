@@ -1,0 +1,180 @@
+{
+  "real_B2_auroc": 0.8399800000000001,
+  "C1_global": {
+    "mean": 0.4947099999999999,
+    "p95": 0.5932099999999999,
+    "max": 0.618,
+    "p": 0.0
+  },
+  "C2_scaffold_block": {
+    "mean": 0.5040706387259561,
+    "p95": 0.5859619379777938,
+    "max": 0.6945,
+    "p": 0.0,
+    "n_draws": 60
+  },
+  "scaffolds": {
+    "total": 164,
+    "singleton": 150
+  },
+  "top_features": [
+    {
+      "feature": "p_ASP113",
+      "active_mean": 0.758,
+      "negative_mean": 0.5,
+      "diff": 0.258,
+      "p": 1.440841198766097e-10,
+      "is_pharmacophore": true
+    },
+    {
+      "feature": "n_PHE290",
+      "active_mean": 3.908,
+      "negative_mean": 2.716,
+      "diff": 1.1919999999999997,
+      "p": 6.783468729597523e-10,
+      "is_pharmacophore": false
+    },
+    {
+      "feature": "d_SER207",
+      "active_mean": 4.24899555467294,
+      "negative_mean": 5.631165309533274,
+      "diff": -1.3821697548603336,
+      "p": 3.004969433992583e-09,
+      "is_pharmacophore": false
+    },
+    {
+      "feature": "n_SER203",
+      "active_mean": 4.27,
+      "negative_mean": 2.5979999999999994,
+      "diff": 1.6720000000000002,
+      "p": 1.00616508898355e-08,
+      "is_pharmacophore": true
+    },
+    {
+      "feature": "d_SER203",
+      "active_mean": 3.6521370919213108,
+      "negative_mean": 4.5872227440973194,
+      "diff": -0.9350856521760087,
+      "p": 1.6721699561289868e-07,
+      "is_pharmacophore": false
+    },
+    {
+      "feature": "n_SER207",
+      "active_mean": 1.624,
+      "negative_mean": 1.01,
+      "diff": 0.6140000000000001,
+      "p": 2.5826966413893473e-07,
+      "is_pharmacophore": true
+    },
+    {
+      "feature": "d_ASP113",
+      "active_mean": 3.226004232580466,
+      "negative_mean": 3.6873038669336973,
+      "diff": -0.4612996343532312,
+      "p": 3.093200551056536e-07,
+      "is_pharmacophore": true
+    },
+    {
+      "feature": "d_SER204",
+      "active_mean": 4.539076264395041,
+      "negative_mean": 5.372877823063424,
+      "diff": -0.8338015586683838,
+      "p": 2.2815780821086724e-06,
+      "is_pharmacophore": false
+    },
+    {
+      "feature": "p_SER203",
+      "active_mean": 0.502,
+      "negative_mean": 0.316,
+      "diff": 0.186,
+      "p": 2.18003553101106e-05,
+      "is_pharmacophore": true
+    },
+    {
+      "feature": "n_ASP113",
+      "active_mean": 7.808000000000002,
+      "negative_mean": 6.445999999999999,
+      "diff": 1.3620000000000028,
+      "p": 2.648274985285268e-05,
+      "is_pharmacophore": true
+    },
+    {
+      "feature": "n_VAL114",
+      "active_mean": 5.9159999999999995,
+      "negative_mean": 4.742,
+      "diff": 1.1739999999999995,
+      "p": 6.668753952329909e-05,
+      "is_pharmacophore": false
+    },
+    {
+      "feature": "d_TYR308",
+      "active_mean": 3.577900453433999,
+      "negative_mean": 3.4497014826980124,
+      "diff": 0.12819897073598652,
+      "p": 0.0001256159742741303,
+      "is_pharmacophore": false
+    },
+    {
+      "feature": "d_PHE290",
+      "active_mean": 3.9026260062408813,
+      "negative_mean": 4.547715422399945,
+      "diff": -0.6450894161590641,
+      "p": 0.00018610805789591087,
+      "is_pharmacophore": false
+    },
+    {
+      "feature": "p_SER207",
+      "active_mean": 0.30200000000000005,
+      "negative_mean": 0.14800000000000002,
+      "diff": 0.15400000000000003,
+      "p": 0.00021311538208548415,
+      "is_pharmacophore": true
+    },
+    {
+      "feature": "distinct_residues",
+      "active_mean": 17.432000000000002,
+      "negative_mean": 16.191999999999997,
+      "diff": 1.2400000000000055,
+      "p": 0.00023540432392527306,
+      "is_pharmacophore": false
+    }
+  ],
+  "pharmacophore_single": [
+    {
+      "feature": "n_ASP113",
+      "auroc": 0.6718999999999999
+    },
+    {
+      "feature": "p_ASP113",
+      "auroc": 0.7568999999999999
+    },
+    {
+      "feature": "d_ASP113",
+      "auroc": 0.2905
+    },
+    {
+      "feature": "n_SER203",
+      "auroc": 0.7344
+    },
+    {
+      "feature": "p_SER203",
+      "auroc": 0.67055
+    },
+    {
+      "feature": "n_SER207",
+      "auroc": 0.7101500000000001
+    },
+    {
+      "feature": "p_SER207",
+      "auroc": 0.6398999999999999
+    },
+    {
+      "feature": "n_ASN312",
+      "auroc": 0.6498
+    },
+    {
+      "feature": "p_ASN312",
+      "auroc": 0.5758999999999999
+    }
+  ]
+}

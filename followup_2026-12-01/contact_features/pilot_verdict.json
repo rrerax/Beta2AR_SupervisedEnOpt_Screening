@@ -1,0 +1,26 @@
+{
+  "panel": 200,
+  "actives": 100,
+  "n_contact_features": 44,
+  "beats_B1_seeds": 10,
+  "beats_B4_seeds": 10,
+  "ef5_beats_B1_seeds": 9,
+  "ef5_beats_B4_seeds": 10,
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "verdict": "pass",
+  "interpretation": "Contact description carries information the docking score does not. Extend to the full cap-50 pool and write it up as a positive result.",
+  "mean_auroc": {
+    "B1_docking5": 0.6109,
+    "B2_contacts44": 0.84,
+    "B3_combined49": 0.8344,
+    "B4_descriptors3": 0.3844
+  },
+  "mean_ef5": {
+    "B1_docking5": 1.5,
+    "B2_contacts44": 1.92,
+    "B3_combined49": 1.96,
+    "B4_descriptors3": 0.5
+  }
+}

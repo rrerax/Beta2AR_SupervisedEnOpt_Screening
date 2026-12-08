@@ -1,0 +1,20 @@
+panel: 200 ligands (100 active, 100 negative)
+preparing ligands ...
+  prepared 200 / 200
+docking 1000 jobs on 4 threads ...
+  100/1000  883s
+  200/1000  2050s
+  300/1000  3792s
+  400/1000  6161s
+  500/1000  8466s
+  600/1000  10732s
+  700/1000  12599s
+  800/1000  14624s
+  900/1000  17366s
+  1000/1000  20538s
+
+docked 1000 / 1000 successfully in 20538s
+reproduction check on 1000 overlapping runs:
+  median |difference| 0.164 kcal/mol
+  fraction within 0.1     0.361
+  mean signed difference  +0.019
