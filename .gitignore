@@ -3,4 +3,7 @@ __pycache__/
 logs/
 tools/vina.exe
 .DS_Store
-followup_2026-12-01/contact_features/work/poses/
+
+followup_2026-12-01/contact_features/work/
+followup_2026-12-01/contact_features/*_log.txt
+followup_2026-12-01/contact_features/*_err.txt

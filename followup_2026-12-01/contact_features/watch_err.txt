@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\repositories\Beta2AR_SupervisedEnOpt_Screening\followup_2026-12-01\contact_features\watch_features.py", line 106, in <module>
+    main()
+  File "D:\repositories\Beta2AR_SupervisedEnOpt_Screening\followup_2026-12-01\contact_features\watch_features.py", line 69, in main
+    for conf_dir in sorted(p for p in POSES.iterdir() if p.is_dir() and not p.name.startswith("_")):
+  File "D:\repositories\Beta2AR_SupervisedEnOpt_Screening\followup_2026-12-01\contact_features\watch_features.py", line 69, in <genexpr>
+    for conf_dir in sorted(p for p in POSES.iterdir() if p.is_dir() and not p.name.startswith("_")):
+  File "E:\Python\lib\pathlib.py", line 1017, in iterdir
+    for name in self._accessor.listdir(self):
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\repositories\\Beta2AR_SupervisedEnOpt_Screening\\followup_2026-12-01\\contact_features\\work\\poses'
