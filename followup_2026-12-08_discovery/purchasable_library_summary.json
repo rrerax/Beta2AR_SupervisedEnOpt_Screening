@@ -1,0 +1,7 @@
+{
+  "cir_sweep_total": 3668,
+  "resolved": 2377,
+  "vendors_found": 0,
+  "unresolved_pubchem_unavailable": 1291,
+  "note": "PubChem returned 503/429 under 12-way concurrency; unresolved is not no-vendor"
+}

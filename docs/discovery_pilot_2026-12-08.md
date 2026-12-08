@@ -41,7 +41,7 @@ step rather than at the end, because the step where it collapses is the finding.
 | PAINS/Brenk clean | 45 | 7,317 |
 | has a basic amine | 23 | 3,668 |
 | novel vs the 206 actives (Tanimoto < 0.4) | 23 | — |
-| **purchasable** | **0** | 3,668 sweep running |
+| **purchasable** | **0 / 23** | **0 / 2,377 resolved** |
 
 Method note: the top-200 alert count is 90/200 PAINS or Brenk flagged, matching
 the existing chemical review exactly, so this audit agrees with the October one.
@@ -51,6 +51,14 @@ checked against PubChem's chemical-vendor record; 22 return no vendor section
 and 1 returns the section with a false flag. The method was checked first on
 aspirin and propranolol, which return true, so a zero here is a real zero rather
 than a broken parser.
+
+The full-library sweep extends it: of the 3,668 cascade survivors, **2,377 were
+resolved and none has a supplier**. The remaining 1,291 are unresolved, not
+negative — PubChem returned 503 and 429 under 12-way concurrency and those
+lookups exhausted their retries. `retry_failed_purchasable.py` refetches them
+over POST at low concurrency when the service is available again. Reporting
+"0 of 3,668" would overstate the measurement; the defensible statement is
+"0 of 2,377, with 1,291 outstanding".
 
 The cause is structural, not a mistake in the screen: `source` is
 `ChEMBL37_chemreps` for all 30,000 rows. These are compounds someone already
@@ -151,7 +159,10 @@ error this repository already corrected once.
 - `audit_discovery_readiness.py` — the filter cascade above; `audit_top200.csv`,
   `audit_library.csv`.
 - `check_purchasable.py` — PubChem vendor check, validated on aspirin and
-  propranolol; 0/23 on the leaderboard survivors, 3,668-candidate sweep running.
+  propranolol; 0/23 on the leaderboard survivors, 0 of 2,377 resolved on the
+  full-library sweep.
+- `retry_failed_purchasable.py` — refetches the 1,291 lookups PubChem dropped
+  under load, over POST, at low concurrency. Run when the service is healthy.
 - `consensus_selector.py` — the five selectors, with the published baselines
   reproducing exactly; `consensus_selector.csv`.
 
