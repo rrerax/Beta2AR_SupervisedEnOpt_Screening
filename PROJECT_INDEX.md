@@ -4,6 +4,16 @@ This index lists the files needed to review or rerun the β2-AR supervised EnOpt
 
 Conclusion: after logP is controlled, the five-score model does not stably beat molecular weight, logP, and heavy-atom count. If a docking score must be given, use the oriented five-conformation mean. That mean follows logP and misses the classic phenylethanolamines.
 
+**Revision, 9 December 2026 — the first positive result.** The pre-registered pilot ran to completion: 1,000 of 1,000 docking runs, then the four-model comparison against a rule fixed on 8 December before any pose existed. **Verdict: pass.** The 44-feature contact description reaches AUROC **0.840** against **0.611** for the five docking scores and **0.384** for three descriptors, beating both on 10 of 10 seeds. Record: `docs/pilot_result_2026-12-09.md`.
+
+Three qualifications belong with that number, and the document carries all three:
+
+1. **B4's 0.384 is a property of the pool.** The pilot panel matches logP to within 0.009, MW to 1.4 Da, heavy atoms to 0.16, so a descriptor model has nothing to learn. P2 — the rule the protocol calls the one that matters — was passed against a baseline this pool makes almost impossible to win. **The pool where P2 means something is the DUD-E set**, where logP alone reaches 0.738.
+2. **About 0.76 of the 0.840 comes from one feature.** `p_ASP113` alone gives AUROC 0.757. The other 43 features add 0.08. Seven of the nine β2 pharmacophore features tested are among the fifteen most discriminating, which is what makes the result interpretable rather than merely significant.
+3. **The extension is not started.** It is 15,920 runs on the DUD-E set, ~91 hours at the measured 175 runs/hour, and it re-runs docking already done once because the October poses were discarded. That is a decision, not a step.
+
+Two controls were needed first. Permuting labels within scaffold appeared to destroy the result (null 0.838 against real 0.840) but was measuring itself — 150 of 200 panel molecules sit on their own scaffold, so the permutation cannot change their labels. The valid controls reject the null: global permutation peaks at 0.618, scaffold-block at 0.695, in 60 draws each.
+
 **Revision, 1 December 2026.** The matched exam was rerun with the pre-registered rule unchanged, in a pool large enough to carry it. Record: `followup_2026-12-01/exam_evaluable_2026-12-01`. Four results:
 
 1. The five-score ensemble still fails, now on an evaluable top-1% count (11 molecules, minimum 10). It beats the 4LDE score alone on **0 of 10 seeds** (AUROC 0.582 against 0.584). One conformation is enough.
@@ -35,7 +45,8 @@ Scoring the manual three-contact orciprenaline pose, without a new search, gives
 - `docs/method_notes.md` — method rationale and interpretation notes.
 - `docs/preprint_outline.md` — preprint outline bridging the β2-AR mainline with the FtsZ case study.
 - `docs/calibration_2026-12-01.md` — every claim made in this line of work, marked held / corrected / refuted after the 1 December runs.
-- `docs/purchase_panel_2026-12-08.md` — **the candidate list, as opposed to a ranking metric.** Fifty orderable Enamine GPCR compounds that pass the chemical cascade, are novel against the 206 actives, and carry a per-molecule contact hypothesis over the five conformations; two reproduce the canonical agonist triad, and `Z46204314` does so in three receptor states. Includes the size correction that moves two known β2 agonists from the bottom of the library to the top 0.3%, and states why that check is weak. Rendered as `docs/purchase_panel_2026-12-08.html`.
+- `docs/pilot_result_2026-12-09.md` — **the first positive result, and its three qualifications.** The 44 contact features pass the pre-registered rule at AUROC 0.840, the controls that were needed to believe it, the correction that invalidated the first control attempt, and why the extension should run on the DUD-E set rather than on another matched pool.
+- `docs/purchase_panel_2026-12-08.md` — **the candidate list, as opposed to a ranking metric.** Fifty orderable Enamine GPCR compounds that pass the chemical cascade, are novel against the 206 actives, and carry a per-molecule contact hypothesis over the five conformations; two reproduce the canonical agonist triad, and `Z46204314` does so in three receptor states. All 250 poses pass PoseBusters. Includes the size correction that moves two known β2 agonists from the bottom of the library to the top 0.3%, and states why that check is weak. Rendered as `docs/purchase_panel_2026-12-08.html`.
 - `docs/discovery_pilot_2026-12-08.md` — the four criteria a discovery result has to meet, the measured reason the ChEMBL library cannot meet them (0 of 23 chemically eligible leaderboard molecules are purchasable), and the three places the work can stop.
 - `docs/fep_handoff.md` — what has to be true before a relative free-energy calculation is worth starting, with the measured compute cost of this machine.
 - `followup_2026-12-01/exam_evaluable_2026-12-01/README.md` — the evaluable exam: same rule, larger pool, verdict instead of an arithmetic stop.
