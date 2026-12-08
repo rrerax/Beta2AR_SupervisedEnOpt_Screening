@@ -1,0 +1,6 @@
+loaded receptor active_bi167107_4LDE (offset +1000)
+loaded receptor active_gs_complex_3SN6 (offset +0)
+loaded receptor active_hbi_4LDL (offset +1000)
+loaded receptor inactive_carazolol_2RH1 (offset +0)
+loaded receptor inactive_carazolol_5D5A (offset +0)
++46 rows (46 this session, 46 total)

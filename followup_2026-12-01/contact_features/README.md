@@ -118,6 +118,126 @@ plus CHEMBL776:
 So this folder can build and validate the feature code, and that is done. It
 cannot fit a model. That needs decoy poses, which needs new docking.
 
+---
+
+# Stage A: the pilot panel
+
+Sections above describe the extractor, validated on the 1,005 poses that were
+already on disk. Everything below is the new docking run that gives the features
+something to be tested against.
+
+## The panel
+
+Two panels were drawn. The first was rejected.
+
+| | Actives logP | Negatives logP | Gap |
+|---|---:|---:|---:|
+| cap-50 pool | 2.969 | 2.964 | −0.005 |
+| **v1 draw** | 2.821 | 3.409 | **+0.588** |
+| **v2 draw** | 3.034 | 3.036 | **+0.003** |
+
+v1 drew 100 + 100 independently. The pool is well matched but the draw was not:
+`check_panel_fairness.py` puts it at **p = 0.008** against 500 uniform redraws, and
+the shift ran both ways at once. It was replaced before any comparison ran, because
+a 0.59 logP gap is the same confound the December work identified, reversed, and
+would make a negative result uninterpretable.
+
+v2 draws one negative per active with logP within 0.15 and MW within 30 Da, using
+the December greedy matcher with the caliper tightened: 196 of 198 actives found a
+partner, 100 pairs kept, same seed. Full record in `AMENDMENT_2_2026-12-08.md`.
+
+## Does the cap-50 recommendation hold up?
+
+The December report recommended raising the negatives-per-active cap from 5 to 50
+on the basis of AUROC alone. `cap_property_balance.py` asked the question that
+recommendation skipped: what happens to the pool's property balance?
+
+| Cap | Actives logP | Negatives logP | Gap | MW gap |
+|---:|---:|---:|---:|---:|
+| 5 | 2.991 | 2.965 | −0.026 | −1.0 |
+| 10 | 2.981 | 2.955 | −0.026 | −5.5 |
+| 20 | 2.981 | 2.958 | −0.023 | −6.9 |
+| **50** | **2.969** | **2.964** | **−0.005** | −19.0 |
+
+**The recommendation holds.** Widening the cap improves the logP match rather than
+degrading it, and logP alone on the cap-50 pool scores AUROC 0.513, which is chance.
+The one caveat is a widening MW gap (19 Da), which is small but is measured rather
+than assumed.
+
+## Docking
+
+Settings copied from `configs/beta2ar_screen.yml`: exhaustiveness 4, num_modes 3,
+seed 20260728, box centres from `receptor_manifest.csv`.
+
+| Quantity | Value |
+|---|---:|
+| Panel | 100 actives + 100 matched negatives |
+| Ligands × conformations | 200 × 5 = **1,000 runs** |
+| Measured cost per run | **~108 s** |
+| Observed rate | **~4 poses/minute** on 12 threads |
+| Expected wall clock | **~4 h** |
+
+Two cost estimates made earlier were both wrong (1–2 days, then 2.5 h); the
+measurement is in `AMENDMENT_2026-12-08.md`.
+
+## A preparation difference that limits what the pilot can claim
+
+The smoke test compared 15 new scores against the stored matrix for the same
+ligand and conformation:
+
+| Quantity | Value |
+|---|---:|
+| Median absolute difference | **0.170 kcal/mol** |
+| Fraction within 0.1 kcal/mol | 0.33 |
+| Mean signed difference | +0.041 |
+
+Identical settings and seed, so the difference is ligand preparation: this run uses
+RDKit ETKDGv3 plus meeko, the original used the same embedding with an
+OpenBabel-to-PDBQT route. **The pilot therefore compares feature sets within one
+preparation and its absolute AUROC must not be compared with the December per-pool
+AUROC.**
+
+## Resilience
+
+The pose directory vanished from disk once during this session; only processes were
+killed and no deletion exists in the code. Two changes followed:
+
+- `watch_features.py` extracts features incrementally while docking runs, so a lost
+  pose directory no longer discards the results. Output: `pilot_features_live.csv`.
+- Poses are untracked and gitignored: they are regenerable, and the finished set is
+  1,000 files.
+
+## Reproducing the pilot
+
+```bash
+# 1. draw the matched panel (done, on disk)
+python draw_pilot_panel_v2.py
+
+# 2. dock it; resumable, skips poses already on disk
+python dock_pilot.py --cores 12 --panel pilot_ligands_v2.csv --scores-out pilot_scores_v2.csv
+
+# 3. features (the watcher does this live; this is the final authoritative pass)
+python extract_pilot_features.py
+
+# 4. apply the pre-declared rule
+python run_pilot_comparison.py --panel pilot_ligands_v2.csv \
+    --features pilot_features.csv --scores pilot_scores_v2.csv
+```
+
+## Verifying the comparison before trusting it
+
+`run_pilot_comparison.py --selftest` fabricates three panels whose structure is
+known and checks that the pipeline recovers the expected verdict:
+
+| Synthetic case | Expected | Recovered |
+|---|---|---|
+| contacts carry the signal | pass | **pass** |
+| only descriptors carry it | fail_beats_docking_only | **fail_beats_docking_only** |
+| pure noise | fail_all | **fail_all** |
+
+Output in `pilot_selftest.json`. The rule and the metric plumbing are therefore
+verified before any real datum exists.
+
 ## Usage
 
 ```bash
