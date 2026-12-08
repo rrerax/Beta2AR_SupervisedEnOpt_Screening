@@ -41,7 +41,7 @@ step rather than at the end, because the step where it collapses is the finding.
 | PAINS/Brenk clean | 45 | 7,317 |
 | has a basic amine | 23 | 3,668 |
 | novel vs the 206 actives (Tanimoto < 0.4) | 23 | — |
-| **purchasable** | **0 / 23** | **0 / 2,377 resolved** |
+| **purchasable** | **0 / 23** | **0 / 3,664 resolved** |
 
 Method note: the top-200 alert count is 90/200 PAINS or Brenk flagged, matching
 the existing chemical review exactly, so this audit agrees with the October one.
@@ -52,13 +52,12 @@ and 1 returns the section with a false flag. The method was checked first on
 aspirin and propranolol, which return true, so a zero here is a real zero rather
 than a broken parser.
 
-The full-library sweep extends it: of the 3,668 cascade survivors, **2,377 were
-resolved and none has a supplier**. The remaining 1,291 are unresolved, not
-negative — PubChem returned 503 and 429 under 12-way concurrency and those
-lookups exhausted their retries. `retry_failed_purchasable.py` refetches them
-over POST at low concurrency when the service is available again. Reporting
-"0 of 3,668" would overstate the measurement; the defensible statement is
-"0 of 2,377, with 1,291 outstanding".
+The full-library sweep extends it: of the 3,668 cascade survivors, **3,664 were
+resolved and none has a supplier** (2,894 return no vendor section, 770 return it
+with a false flag). The remaining 4 are network errors, not negative results — a
+failed lookup is not evidence of anything, so they are counted separately rather
+than folded into the zero. The defensible statement is "0 of 3,664, with 4
+outstanding", and 4 cannot change the conclusion.
 
 The cause is structural, not a mistake in the screen: `source` is
 `ChEMBL37_chemreps` for all 30,000 rows. These are compounds someone already
@@ -159,10 +158,11 @@ error this repository already corrected once.
 - `audit_discovery_readiness.py` — the filter cascade above; `audit_top200.csv`,
   `audit_library.csv`.
 - `check_purchasable.py` — PubChem vendor check, validated on aspirin and
-  propranolol; 0/23 on the leaderboard survivors, 0 of 2,377 resolved on the
+  propranolol; 0/23 on the leaderboard survivors, 0 of 3,664 resolved on the
   full-library sweep.
-- `retry_failed_purchasable.py` — refetches the 1,291 lookups PubChem dropped
-  under load, over POST, at low concurrency. Run when the service is healthy.
+- `retry_failed_purchasable.py` — refetched the 1,291 lookups PubChem dropped
+  under load, over POST at low concurrency. 1,287 returned a verdict; 4 came back
+  as network errors and are recorded as outstanding rather than as negatives.
 - `consensus_selector.py` — the five selectors, with the published baselines
   reproducing exactly; `consensus_selector.csv`.
 

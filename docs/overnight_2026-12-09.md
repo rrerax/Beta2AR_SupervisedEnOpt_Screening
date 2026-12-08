@@ -71,6 +71,10 @@ If yes, one command starts it and it resumes after any interruption.
 
 ## 6. Still running
 
-PubChem refetch of the 1,291 lookups dropped under load: 175 of 1,287 done at 03:00. This only completes a completeness statement about the ChEMBL library; no conclusion depends on it.
+Nothing. The PubChem refetch finished at 04:00: of the 1,291 lookups that dropped
+under load, 1,287 returned a verdict and 4 came back as network errors. The
+full-library result is therefore **0 purchasable out of 3,664 resolved**, with 4
+outstanding — the sweep is complete and the zero is not an artefact of the outage.
 
-GitHub pushes have been failing intermittently (`github.com:443` connection resets) since 01:00. All commits are local and in order; a `git push` when the link is up will send them.
+GitHub is in sync; the intermittent `github.com:443` resets between 01:00 and 03:00
+cleared.
