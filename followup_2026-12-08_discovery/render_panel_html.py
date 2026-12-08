@@ -44,6 +44,10 @@ def table(rows, headers, numeric=(), classes=()):
 def main():
     sel = pd.read_csv(OUT / "selector_check.csv")
     panel = pd.read_csv(OUT / "purchase_panel_final.csv")
+    bust = pd.read_csv(OUT / "panel_posebusters_by_ligand.csv")
+    poseb = pd.read_csv(OUT / "panel_posebusters.csv")
+
+    panel = panel.merge(bust, on="ligand_id", how="left")
 
     total = 14586
     survivors = 1713
@@ -53,6 +57,10 @@ def main():
     n_207 = int(panel["confs_with_ser207"].gt(0).sum())
     n_triad = int(panel["confs_with_triad"].gt(0).sum())
     n_pair = int(panel["confs_with_pair"].gt(0).sum())
+
+    n_poses = len(poseb)
+    n_pass = int(poseb["all_pass"].sum(skipna=True))
+    n_lig_all5 = int(bust["all_pass"].sum())
 
     star = panel[panel["confs_with_triad"].gt(0)].sort_values("confs_with_triad", ascending=False)
 
@@ -80,11 +88,11 @@ def main():
             int(r.confs_with_ser207),
             int(r.confs_with_triad),
             (r.triad_in if isinstance(r.triad_in, str) else "—"),
+            f"{int(r.poses_passing)}/{int(r.poses_tested)}",
             f"{r.le_consensus:.3f}",
         ])
 
-    html = f"""<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+    html = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Purchase panel: 50 orderable beta-2 candidates (2026-12-08)</title>
 <style>
@@ -166,6 +174,28 @@ code{{font-family:var(--mono);font-size:12.5px;background:var(--ground);padding:
 
 <p>五构象 × 50 分子的 250 个 pose 是十月留下的，本次零新对接。</p>
 
+<h3>先过物理合法性这一关</h3>
+
+<p>接触有没有意义，前提是这个 pose 在物理上能存在。<strong>「结合模式对不对」和「原子排布是否可能」是两个问题</strong>——一个键长被压缩一半的 pose，照样可以同时满足三个距离判据。</p>
+
+<p>用 PoseBusters（config <code>dock</code>）跑全部 250 个 pose，受体作为条件分子一并检查穿插：</p>
+
+<div class="stats">
+<div class="stat"><b>{n_pass}/{n_poses}</b><span>通过全部配置测试</span></div>
+<div class="stat"><b>{n_lig_all5}/50</b><span>五个构象全部合法的分子</span></div>
+</div>
+
+<div class="okbox">
+<strong>我之前担心的失败没有发生。</strong>按配体效率排序会偏爱小分子，而小分子在 Vina 的软势场里容易被压进受体。实测体积重叠平均 0.004，没有一个 pose 产生穿插。<strong>尺寸校正没有以物理合法性为代价。</strong>
+</div>
+
+<div class="warnbox">
+<strong>这个检查本身是灵敏的，不是空过。</strong>把同一个 pose 绕质心拉伸三倍，立刻有五个测试失败：<code>bond_lengths</code>、<code>bond_angles</code>、<code>internal_energy</code>、<code>minimum_distance_to_protein</code>、<code>volume_overlap_with_protein</code>。<br><br>
+<strong>但要说清楚它证明了什么：</strong>全过只说明这些 pose 是该分子的合法排布，<strong>不说明它们是正确的结合模式</strong>。PoseBusters 无法区分对 pose 和错 pose——那是下面接触分析的活，而那是一件更弱的仪器。
+</div>
+
+<h3>接触</h3>
+
 <div class="stats">
 <div class="stat"><b>{n_asp}/50</b><span>五个构象全部接触 Asp113</span></div>
 <div class="stat"><b>{n_203}/50</b><span>任一构象触及 Ser203</span></div>
@@ -180,7 +210,7 @@ code{{font-family:var(--mono);font-size:12.5px;background:var(--ground);padding:
 
 <h2>6 · 面板（50 个，按机理优先排序）</h2>
 
-{table(rows, ["目录号", "MW", "cLogP", "Asp113", "Ser203", "Ser207", "三联体", "出现在", "LE(共识)"], numeric=(1, 2, 3, 4, 5, 6, 8), classes=(6,))}
+{table(rows, ["目录号", "MW", "cLogP", "Asp113", "Ser203", "Ser207", "三联体", "出现在", "物理合法", "LE(共识)"], numeric=(1, 2, 3, 4, 5, 6, 8, 9), classes=(6, 8))}
 
 <h2>7 · 买什么，测什么</h2>
 

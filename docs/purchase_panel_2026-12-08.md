@@ -67,6 +67,39 @@ Score rank is the weak part. The part that can be argued about is whether a
 molecule reaches the residues every known β2 agonist uses: the Asp113 ion pair,
 then Ser203 and Ser207.
 
+### Every pose is physically valid
+
+Before the contacts mean anything, the poses have to be physically realisable.
+`mechanism_cards.py` asks whether a pose is in the right binding mode; a separate
+question is whether it is a possible arrangement of atoms at all. A pose with a
+bond compressed to half its length can satisfy three distance criteria and still
+be meaningless.
+
+PoseBusters (config `dock`) was run on all 250 poses with the receptor as the
+conditioning molecule:
+
+| result | count |
+|---|---:|
+| poses parsed and evaluated | **250 / 250** |
+| pass every configured test | **250 / 250** |
+| ligands valid in all five conformations | **50 / 50** |
+
+Volume overlap with protein averages 0.004 and no pose produces a single
+interpenetration. The concern that motivated this check — that ranking by ligand
+efficiency would select small molecules that get crushed into the receptor by
+Vina's soft potential — does not materialise on this panel.
+
+Two notes on reading this. First, the check was verified to be sensitive rather
+than vacuous: the same pose stretched threefold around its centroid fails five
+tests (`bond_lengths`, `bond_angles`, `internal_energy`,
+`minimum_distance_to_protein`, `volume_overlap_with_protein`). Second, a clean
+sweep means these poses are legitimate arrangements of the molecules, **not** that
+they are correct binding modes. PoseBusters cannot distinguish a right pose from a
+wrong one; that is what the contact analysis below is for, and it is a weaker
+instrument.
+
+### The contacts
+
 | finding | count |
 |---|---:|
 | make the Asp113 contact in all five conformations | 32 / 50 |
@@ -79,7 +112,7 @@ then Ser203 and Ser207.
 
 | catalogue ID | MW | cLogP | full triad in | note |
 |---|---:|---:|---|---|
-| **Z46204314** | 316.4 | 1.17 | **4LDE, 4LDL, 3SN6** | the triad appears in three of five receptor states, including two active-state structures |
+| **Z46204314** | 316.4 | 1.17 | **4LDE, 4LDL, 3SN6** | the triad appears in three of five receptor states, including two active-state structures; physically valid in all five |
 | Z46173896 | 277.4 | 1.46 | 3SN6 | single state |
 
 **Z46204314 is the claim this project can stand behind.** The isoprenaline mode in
@@ -91,7 +124,6 @@ that can be ordered.
 Two caveats, both real: the triad is judged by 4 Å contact plus a polar-pair
 proxy, not by measured hydrogen-bond geometry across all five states, and a pose
 that satisfies three distance criteria can still be wrong about orientation.
-
 ## What to buy and what to measure
 
 | item | quantity | estimate |
@@ -127,6 +159,8 @@ molecule and is informative about the whole ranking method.
 | `mechanism_cards.py` | per-molecule contact summary over five conformations |
 | `panel_mechanism.csv` | the mechanism table |
 | `panel_contacts_*.csv` | 44-feature contact block per conformation |
+| `pose_geometry.py` | PDBQT → sanitized mol by transplanting bond orders from the SMILES; refuses on graph mismatch |
+| `posebusters_panel.py` | the physical-validity sweep; `panel_posebusters.csv`, `panel_posebusters_by_ligand.csv` |
 
 ## A logP detail that a reader will trip over
 
