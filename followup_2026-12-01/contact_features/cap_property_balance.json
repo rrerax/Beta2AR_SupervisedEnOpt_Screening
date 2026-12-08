@@ -1,0 +1,67 @@
+{
+  "caps": [
+    {
+      "cap": 5,
+      "actives": 203,
+      "negatives": 993,
+      "molecules": 1196,
+      "top1_slots": 11,
+      "actives_logp_median": 2.991,
+      "negatives_logp_median": 2.965,
+      "logp_gap": -0.026,
+      "actives_mw_median": 400.5,
+      "negatives_mw_median": 399.5,
+      "mw_gap": -1.0,
+      "actives_hac_median": 28.0,
+      "negatives_hac_median": 28.0
+    },
+    {
+      "cap": 10,
+      "actives": 200,
+      "negatives": 1886,
+      "molecules": 2086,
+      "top1_slots": 20,
+      "actives_logp_median": 2.981,
+      "negatives_logp_median": 2.955,
+      "logp_gap": -0.026,
+      "actives_mw_median": 399.4,
+      "negatives_mw_median": 393.9,
+      "mw_gap": -5.5,
+      "actives_hac_median": 28.0,
+      "negatives_hac_median": 28.0
+    },
+    {
+      "cap": 20,
+      "actives": 200,
+      "negatives": 3529,
+      "molecules": 3729,
+      "top1_slots": 37,
+      "actives_logp_median": 2.981,
+      "negatives_logp_median": 2.958,
+      "logp_gap": -0.023,
+      "actives_mw_median": 399.4,
+      "negatives_mw_median": 392.5,
+      "mw_gap": -6.9,
+      "actives_hac_median": 28.0,
+      "negatives_hac_median": 28.0
+    },
+    {
+      "cap": 50,
+      "actives": 198,
+      "negatives": 6365,
+      "molecules": 6563,
+      "top1_slots": 65,
+      "actives_logp_median": 2.969,
+      "negatives_logp_median": 2.964,
+      "logp_gap": -0.005,
+      "actives_mw_median": 399.4,
+      "negatives_mw_median": 380.4,
+      "mw_gap": -19.0,
+      "actives_hac_median": 28.0,
+      "negatives_hac_median": 27.0
+    }
+  ],
+  "cap50_logp_gap": -0.005,
+  "cap5_logp_gap": -0.026,
+  "note": "a negative gap means the negatives are greasier than the actives, which is the reverse of the unmatched pool and still a confound"
+}

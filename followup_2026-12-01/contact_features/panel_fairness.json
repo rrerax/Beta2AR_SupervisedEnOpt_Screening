@@ -1,0 +1,50 @@
+{
+  "pool": {
+    "actives": 198,
+    "negatives": 6365
+  },
+  "negatives_drawn_vs_pool": {
+    "logp": {
+      "pool_median": 2.964,
+      "drawn_median": 3.409
+    },
+    "mw": {
+      "pool_median": 380.429,
+      "drawn_median": 397.519
+    },
+    "hac": {
+      "pool_median": 27.0,
+      "drawn_median": 27.0
+    },
+    "hbd": {
+      "pool_median": 3.0,
+      "drawn_median": 2.0
+    }
+  },
+  "actives_drawn_vs_pool": {
+    "logp": {
+      "pool_median": 2.969,
+      "drawn_median": 2.821
+    },
+    "mw": {
+      "pool_median": 399.415,
+      "drawn_median": 378.122
+    },
+    "hac": {
+      "pool_median": 28.0,
+      "drawn_median": 26.0
+    },
+    "hbd": {
+      "pool_median": 4.0,
+      "drawn_median": 4.0
+    }
+  },
+  "uniform_draw_medians": {
+    "median": 2.96,
+    "sd": 0.17,
+    "min": 2.507,
+    "max": 3.56
+  },
+  "actual_draw_median": 3.409,
+  "p_value_one_sided": 0.008
+}

@@ -84,6 +84,11 @@ def parse_first_mode(path: Path) -> float | None:
 
 def dock(receptor_pdbqt: Path, ligand_pdbqt: Path, center, size, out_pdbqt: Path) -> float | None:
     out_pdbqt.parent.mkdir(parents=True, exist_ok=True)
+    # resume support: a pose that already exists is scored from the file rather
+    # than re-docked, so a pause never costs work twice
+    existing = parse_first_mode(out_pdbqt)
+    if existing is not None:
+        return existing
     cmd = [
         str(VINA),
         "--receptor", str(receptor_pdbqt),
@@ -111,9 +116,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cores", type=int, default=10)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--panel", default="pilot_ligands.csv",
+                    help="which panel csv to dock; use pilot_ligands_v2.csv for the "
+                         "logP-matched panel")
+    ap.add_argument("--scores-out", default="pilot_scores.csv")
     args = ap.parse_args()
 
-    panel = pd.read_csv(HERE / "pilot_ligands.csv")
+    panel = pd.read_csv(HERE / args.panel)
     if args.limit:
         panel = panel.head(args.limit)
     print(f"panel: {len(panel)} ligands "
@@ -138,16 +147,27 @@ def main() -> None:
     print(f"  prepared {len(prepared)} / {len(panel)}")
 
     # 2. dock
+    # Job order is ligand-major, conformation-minor. The previous order was
+    # conformation-major, which meant a stop at any point left one receptor with
+    # a full panel and the others with a handful, so nothing could be compared
+    # until the very end. Ligand-major means every completed ligand has all five
+    # scores, and the panel stays analysable if the run is interrupted.
     jobs = []
+    receptor_info = {}
     for row in manifest.itertuples(index=False):
         rec = RECEPTORS / f"{row.conformation_id}.pdbqt"
         if not rec.exists():
             print(f"  missing receptor {rec.name}")
             continue
-        center = (row.center_x, row.center_y, row.center_z)
-        size = (row.size_x, row.size_y, row.size_z)
-        for lid, lig in prepared.items():
-            jobs.append((row.conformation_id, lid, rec, lig, center, size))
+        receptor_info[row.conformation_id] = (
+            rec,
+            (row.center_x, row.center_y, row.center_z),
+            (row.size_x, row.size_y, row.size_z),
+        )
+
+    for lid, lig in prepared.items():
+        for conf, (rec, center, size) in receptor_info.items():
+            jobs.append((conf, lid, rec, lig, center, size))
 
     print(f"docking {len(jobs)} jobs on {args.cores} threads ...")
     t0 = time.time()
@@ -165,7 +185,7 @@ def main() -> None:
                 print(f"  {done}/{len(jobs)}  {time.time()-t0:.0f}s")
 
     new = pd.DataFrame(rows)
-    new.to_csv(HERE / "pilot_scores.csv", index=False)
+    new.to_csv(HERE / args.scores_out, index=False)
     got = new.new_score.notna().sum()
     print(f"\ndocked {got} / {len(new)} successfully in {time.time()-t0:.0f}s")
 

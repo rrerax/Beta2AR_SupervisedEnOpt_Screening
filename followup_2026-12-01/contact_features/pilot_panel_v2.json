@@ -1,0 +1,21 @@
+{
+  "seed": 20261208,
+  "design": "one negative per active, logP within 0.15, MW within 30 Da",
+  "caliper": {
+    "logp": 0.15,
+    "mw": 30.0,
+    "hbd": 1.0,
+    "hba": 1.0,
+    "charge": 0.0
+  },
+  "drawn_actives": 100,
+  "drawn_negatives": 100,
+  "logp_median_actives": 3.034,
+  "logp_median_negatives": 3.036,
+  "logp_gap": 0.003,
+  "mw_median_actives": 385.5,
+  "mw_median_negatives": 388.5,
+  "hac_median_actives": 27.0,
+  "hac_median_negatives": 27.0,
+  "runs_if_five_conformations": 1000
+}

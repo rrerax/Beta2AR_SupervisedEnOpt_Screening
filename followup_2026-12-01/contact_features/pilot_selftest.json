@@ -1,0 +1,40 @@
+{
+  "cases": {
+    "A_contacts_signal": {
+      "beats_B1": 10,
+      "beats_B4": 10,
+      "verdict": "pass",
+      "mean_auroc": {
+        "B1_docking5": 0.463,
+        "B2_contacts44": 0.998,
+        "B4_descriptors3": 0.481
+      }
+    },
+    "B_descriptors_only": {
+      "beats_B1": 9,
+      "beats_B4": 0,
+      "verdict": "fail_beats_docking_only",
+      "mean_auroc": {
+        "B1_docking5": 0.38,
+        "B2_contacts44": 0.488,
+        "B4_descriptors3": 0.997
+      }
+    },
+    "C_noise": {
+      "beats_B1": 2,
+      "beats_B4": 0,
+      "verdict": "fail_all",
+      "mean_auroc": {
+        "B1_docking5": 0.509,
+        "B2_contacts44": 0.507,
+        "B4_descriptors3": 0.566
+      }
+    }
+  },
+  "expected": {
+    "A_contacts_signal": "pass",
+    "B_descriptors_only": "fail_beats_docking_only",
+    "C_noise": "fail_all"
+  },
+  "selftest_passes": true
+}

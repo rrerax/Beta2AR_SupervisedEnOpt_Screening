@@ -1,0 +1,5 @@
+cap,actives,negatives,molecules,top1_slots,actives_logp_median,negatives_logp_median,logp_gap,actives_mw_median,negatives_mw_median,mw_gap,actives_hac_median,negatives_hac_median
+5,203,993,1196,11,2.991,2.965,-0.026,400.5,399.5,-1.0,28.0,28.0
+10,200,1886,2086,20,2.981,2.955,-0.026,399.4,393.9,-5.5,28.0,28.0
+20,200,3529,3729,37,2.981,2.958,-0.023,399.4,392.5,-6.9,28.0,28.0
+50,198,6365,6563,65,2.969,2.964,-0.005,399.4,380.4,-19.0,28.0,27.0

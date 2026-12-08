@@ -100,15 +100,114 @@ def enrich(scores, y, pct):
     return float(y[order[:k]].sum() / pos) / pct
 
 
+def selftest(proto) -> None:
+    """Fabricate a panel with a known signal and check the pipeline end to end.
+
+    Three cases, each constructed so the expected verdict is unambiguous:
+
+      A  contacts carry the signal          -> expect a pass
+      B  only descriptors carry it          -> expect fail_beats_docking_only
+      C  nothing carries it                 -> expect fail_all
+    """
+    rng = np.random.default_rng(7)
+    n_pairs = 100
+    seeds = proto.STAGE_B["outer_seeds"]
+    folds = proto.STAGE_B["folds"]
+
+    results = {}
+    for case in ("A_contacts_signal", "B_descriptors_only", "C_noise"):
+        labels, groups = [], []
+        contact, desc, score = [], [], []
+        for i in range(n_pairs):
+            for cls in (1, 0):
+                labels.append(cls)
+                groups.append(f"scaf{i % 27}")
+                base = rng.normal(0, 1, 4)
+                if case == "A_contacts_signal":
+                    contact.append(base + 2.2 * cls)
+                    desc.append(rng.normal(0, 1, 3))
+                    score.append(rng.normal(0, 1, 5))
+                elif case == "B_descriptors_only":
+                    contact.append(rng.normal(0, 1, 4))
+                    desc.append(rng.normal(0, 1, 3) + 2.2 * cls)
+                    score.append(rng.normal(0, 1, 5))
+                else:
+                    contact.append(rng.normal(0, 1, 4))
+                    desc.append(rng.normal(0, 1, 3))
+                    score.append(rng.normal(0, 1, 5))
+        y = np.array(labels)
+        g = np.array(groups)
+        sets = {
+            "B1_docking5": pd.DataFrame(np.array(score), columns=[f"s{j}" for j in range(5)]),
+            "B2_contacts44": pd.DataFrame(np.array(contact), columns=[f"c{j}" for j in range(4)]),
+            "B3_combined49": None,
+            "B4_descriptors3": pd.DataFrame(np.array(desc), columns=["mw", "logp", "hac"]),
+        }
+        sets["B3_combined49"] = pd.concat([sets["B1_docking5"], sets["B2_contacts44"]], axis=1)
+
+        rows = []
+        for name in ("B1_docking5", "B2_contacts44", "B4_descriptors3"):
+            for seed in seeds:
+                s = oof(sets[name], y, g, seed, folds)
+                rows.append(dict(model=name, seed=seed,
+                                 auroc=roc_auc_score(y, s),
+                                 ef5=enrich(s, y, 0.05)))
+        res = pd.DataFrame(rows)
+        piv = res.pivot(index="seed", columns="model", values="auroc")
+        se = res.groupby("model").auroc.std(ddof=1)
+        b1 = (piv["B2_contacts44"] > piv["B1_docking5"] + se["B2_contacts44"]).sum()
+        b4 = (piv["B2_contacts44"] > piv["B4_descriptors3"] + se["B2_contacts44"]).sum()
+        need = proto.PASS_RULE["seeds_required"]
+        if b1 >= need and b4 >= need:
+            verdict = "pass"
+        elif b1 >= need and b4 < need:
+            verdict = "fail_beats_docking_only"
+        elif b1 < need and b4 < need:
+            verdict = "fail_all"
+        else:
+            verdict = "mixed"
+        results[case] = {
+            "beats_B1": int(b1), "beats_B4": int(b4), "verdict": verdict,
+            "mean_auroc": res.groupby("model").auroc.mean().round(3).to_dict(),
+        }
+
+    expected = {
+        "A_contacts_signal": "pass",
+        "B_descriptors_only": "fail_beats_docking_only",
+        "C_noise": "fail_all",
+    }
+    ok = all(results[k]["verdict"] == v for k, v in expected.items())
+    out = {"cases": results, "expected": expected, "selftest_passes": bool(ok)}
+    (HERE / "pilot_selftest.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    print(json.dumps(out, indent=2))
+    if not ok:
+        raise SystemExit("selftest failed: the pipeline does not recover the known verdicts")
+
+
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--panel", default="pilot_ligands.csv")
+    ap.add_argument("--features", default="pilot_features.csv")
+    ap.add_argument("--scores", default="pilot_scores.csv")
+    ap.add_argument("--out-prefix", default="pilot")
+    ap.add_argument("--selftest", action="store_true",
+                    help="fabricate a two-class panel with known signal and check "
+                         "that the whole pipeline runs and the rule fires")
+    args = ap.parse_args()
+
     proto = load_protocol()
     rule = proto.PASS_RULE
     seeds = proto.STAGE_B["outer_seeds"]
     folds = proto.STAGE_B["folds"]
 
-    panel = pd.read_csv(HERE / "pilot_ligands.csv")
-    feats = pd.read_csv(HERE / "pilot_features.csv")
-    scores = pd.read_csv(HERE / "pilot_scores.csv").rename(columns={"new_score": "score"})
+    if args.selftest:
+        selftest(proto)
+        return
+
+    panel = pd.read_csv(HERE / args.panel)
+    feats = pd.read_csv(HERE / args.features)
+    scores = pd.read_csv(HERE / args.scores).rename(columns={"new_score": "score"})
     scores = scores.dropna(subset=["score"])
 
     matrix, feat_cols = build_matrix(feats, scores)
