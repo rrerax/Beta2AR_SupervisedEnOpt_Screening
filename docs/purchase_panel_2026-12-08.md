@@ -124,6 +124,34 @@ that can be ordered.
 Two caveats, both real: the triad is judged by 4 Å contact plus a polar-pair
 proxy, not by measured hydrogen-bond geometry across all five states, and a pose
 that satisfies three distance criteria can still be wrong about orientation.
+## A transfer that was tried and rejected
+
+The pilot's contact model was applied to this panel, on the reasoning that the
+panel is ordered by a quantity the pilot showed to be the weaker one. **It failed,
+and the panel keeps its docking-based ordering.**
+
+The two orderings are almost unrelated: Spearman 0.104, top-10 overlap 2 of 10.
+`Z46204314` — the molecule the claim rests on — falls from rank 13 to 45 of 50.
+The cause is a distribution shift rather than a chemical disagreement:
+
+| feature | model weight | pilot mean | panel mean | difference |
+|---|---:|---:|---:|---:|
+| `hydrophobic_fraction` | **+1.63** (largest) | 0.431 | 0.508 | +0.077 ≈ 1 SD |
+
+The most heavily weighted feature is the one that shifts most between the two
+libraries. The pilot's actives are ChEMBL β2 ligands; this panel is an Enamine GPCR
+catalogue filtered for a basic amine and is systematically more hydrophobic. The
+model learned "less hydrophobic contact means active", so it penalises the whole
+panel and then ranks within it mostly by that penalty. For `Z46204314` the single
+largest term is `hydrophobic_fraction` at −4.46 log-odds, larger than the entire
+score gap.
+
+**This does not weaken the triad analysis**, which is a geometric test against named
+residues and uses no model. It does mean the contact result is a within-library
+discrimination result: applying it elsewhere needs a model trained on the target
+library's own scores, not a transfer. Full account in
+`docs/pilot_result_2026-12-09.md`.
+
 ## What to buy and what to measure
 
 | item | quantity | estimate |

@@ -1,0 +1,36 @@
+{
+  "top_weight_features": {
+    "hydrophobic_fraction": 1.6268,
+    "polar_pairs": 1.1757,
+    "d_PHE290": 1.0643,
+    "distinct_residues": 0.9088,
+    "n_ILE309": 0.8222,
+    "d_TRP109": 0.8169,
+    "p_ASP113": 0.7962,
+    "d_PHE289": 0.7945,
+    "total_contacts": 0.7466,
+    "d_SER207": 0.7293
+  },
+  "triad_total_logodds": -3.3092527942854253,
+  "top_total_logodds": 3.124729212703348,
+  "biggest_losses": {
+    "hydrophobic_fraction": -4.46,
+    "p_VAL114": -2.029,
+    "d_TRP109": -1.057,
+    "n_PHE289": -0.577,
+    "p_ASP113": -0.553,
+    "distinct_residues": -0.542,
+    "n_TYR316": -0.521,
+    "p_TYR308": -0.395
+  },
+  "biggest_gains": {
+    "polar_pairs": 2.221,
+    "n_ASN312": 0.788,
+    "d_ILE309": 0.446,
+    "n_VAL114": 0.433,
+    "d_PHE289": 0.342,
+    "p_SER207": 0.286,
+    "n_ASP113": 0.213,
+    "d_TYR316": 0.202
+  }
+}

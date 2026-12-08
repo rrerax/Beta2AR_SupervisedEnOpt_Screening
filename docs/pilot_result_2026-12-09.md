@@ -161,6 +161,64 @@ direction: distance is a "smaller is better" quantity, so a value below 0.5 conf
 actives sit closer to Asp113 rather than contradicting it. Worth stating because
 0.29 in a table reads like a failure.
 
+## Why this result cannot be applied to the purchase panel
+
+The natural next move after a pass is to rescore the 50-compound purchase panel
+with the contact model, since that panel is currently ordered by `le_consensus`, a
+quantity this pilot has just shown to be the weaker one. That was tried, and it
+failed for a reason worth recording.
+
+**The two orderings are almost unrelated.** Spearman between the contact model's
+ranking and the docking-based ranking is **0.104**, and their top-10 lists share
+**2 of 10** molecules. More pointedly, `Z46204314` — the molecule the purchase
+document makes its claim about, and the only panel member reproducing the agonist
+triad in three conformations — falls from rank 13 to **rank 45 of 50**, with a
+contact score of 0.036.
+
+Decomposing the model's input explains it, and the explanation is a distribution
+problem rather than a chemical one.
+
+| feature | model weight (log-odds/SD) | pilot mean | panel mean | difference |
+|---|---:|---:|---:|---:|
+| `hydrophobic_fraction` | **+1.63** (largest) | 0.431 | 0.508 | **+0.077, ≈1 SD** |
+| `polar_pairs` | +1.18 | 6.70 | 3.17 | −3.53 |
+| `p_VAL114` | −4.0 | 0.107 nonzero | 0.040 nonzero | rare in both |
+
+The feature with the **largest weight is the feature with the largest shift between
+the two libraries.** The pilot's actives are ChEMBL β2 ligands; the panel is an
+Enamine GPCR catalogue filtered for a basic amine. The panel is systematically more
+hydrophobic by about one standard deviation, so the model — which learned "less
+hydrophobic contact means active" — penalises the entire panel, and then ranks
+within it mostly by that penalty.
+
+For `Z46204314` the single largest term is `hydrophobic_fraction` at −4.46 log-odds
+against the top-ranked molecule. That one feature accounts for more than the total
+score difference (−3.31 vs +3.13). **The model is not disagreeing with the triad
+analysis about chemistry; it is measuring a library-level offset.**
+
+Two secondary observations, both limiting:
+
+- `p_VAL114` carries weight −4.0 while being non-zero in only 10.7% of the pilot.
+  A rare binary feature can take an extreme coefficient without that coefficient
+  being estimable. It is not a bug — Val114's backbone carbonyl and amide are
+  genuinely polar, so the feature is real — but its weight is not trustworthy.
+- `hydrophobic_fraction` has a pilot SD of 0.082. A one-SD weight of +1.63 applied
+  to a quantity whose entire observed range is 0.15–0.70 makes small differences
+  dominate the prediction.
+
+**Conclusion: the contact model is not usable across libraries at this training
+size, and the purchase panel keeps its docking-based ordering.** The triad analysis
+is unaffected, because it is a geometric test against named residues and uses no
+model. What the pilot established is a within-library discrimination result, and
+applying it outside that library needs a model trained on the target library's own
+scored poses — i.e. the extension to 15,920 runs, not a transfer.
+
+This is the same class of error as the December finding, in a new costume: a model
+scoring well on a benchmark for a reason that does not travel. It was caught before
+the panel was reordered, but only because the two orderings disagreed loudly enough
+to be checked.
+
+
 ## What this does and does not establish
 
 **Established.** On a pool where three descriptors are useless by construction, a
@@ -220,3 +278,6 @@ Both facts should be on the table before the 91 hours are committed.
 | `pilot_feature_discrimination.csv` | all 44 features ranked by p |
 | `pilot_features.csv`, `pilot_scores.csv` | Stage A outputs |
 | `finalize_pilot.py` | waits for a complete balanced panel, then runs Stage B |
+| `pilot_controls_v2.py` | C1, C2, and the per-feature attribution |
+| `../../followup_2026-12-08_discovery/rescore_panel_with_contacts.py` | the cross-library transfer that failed |
+| `../../followup_2026-12-08_discovery/diagnose_contact_rank.py` | the decomposition that explains the failure |

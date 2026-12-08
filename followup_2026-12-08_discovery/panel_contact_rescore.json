@@ -1,0 +1,12 @@
+{
+  "train_n": 200,
+  "train_actives": 100,
+  "features": 44,
+  "in_sample_auroc": 0.9411,
+  "panel_n": 50,
+  "spearman_vina_vs_contact": 0.104,
+  "top10_overlap": 2,
+  "star_vina_rank": 13,
+  "star_contact_rank": 45,
+  "caveat": "trained on 200 ChEMBL-derived molecules and applied to an Enamine catalogue panel; a cross-library transfer, not a validated prediction"
+}
