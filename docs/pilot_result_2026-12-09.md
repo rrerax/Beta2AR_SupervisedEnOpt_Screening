@@ -253,11 +253,17 @@ set**, because there the descriptors are strong — logP alone reaches AUROC 0.7
 against 0.719 for the five-score mean. B2 beating B4 *there* is the claim worth
 making; B2 beating B4 on a matched pool is not.
 
-**2. Cost, corrected.** The DUD-E set is 3,184 ligands, so 15,920 runs. The pilot
-managed 1,000 in 20,538 s on 4 threads, i.e. about 175 runs/hour, so the extension
-is **~91 hours (3.8 days) at the same thread count**, or about 45 hours on 8
-threads. The earlier figure of 42 hours in this repository's planning documents
-assumed the higher thread count and should not be quoted without it.
+**2. Cost, corrected.** The DUD-E set is 3,184 ligands, so 15,920 runs. Of those,
+500 are already on disk: the pilot's 200 molecules overlap the DUD-E set by 100,
+and each overlap supplies five poses. **15,420 runs remain.** The pilot managed
+1,000 in 20,538 s on 4 threads, i.e. about 175 runs/hour, so the extension is
+**~88 hours (3.7 days) at the same thread count**, or about 44 hours on 8 threads.
+The 42 hours quoted in this repository's earlier planning notes assumed twice the
+threads and no reuse.
+
+`dock_full_run.py` is written for this and smoke-tested on three ligands: ligand-first
+queue, resume by pose file, and `--reuse-pilot` to count the pilot's poses as done.
+It is **not started**.
 
 **3. What has to be rerun.** The October docking kept scores and discarded pose
 files — `work/docking` no longer exists. Contact features need geometry, so the
