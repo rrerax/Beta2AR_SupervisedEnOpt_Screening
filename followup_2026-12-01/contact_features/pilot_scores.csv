@@ -1,0 +1,16 @@
+ligand_id,conformation_id,new_score
+CHEMBL1083668,inactive_carazolol_5D5A,-8.318
+CHEMBL1083668,inactive_carazolol_2RH1,-8.256
+CHEMBL1083668,active_gs_complex_3SN6,-7.287
+CHEMBL1085016,inactive_carazolol_2RH1,-10.269
+CHEMBL1085016,inactive_carazolol_5D5A,-10.481
+CHEMBL1085016,active_gs_complex_3SN6,-8.79
+CHEMBL1083368,inactive_carazolol_2RH1,-11.838
+CHEMBL1083368,inactive_carazolol_5D5A,-12.126
+CHEMBL1083668,active_bi167107_4LDE,-8.115
+CHEMBL1083668,active_hbi_4LDL,-8.312
+CHEMBL1083368,active_gs_complex_3SN6,-10.291
+CHEMBL1085016,active_bi167107_4LDE,-9.746
+CHEMBL1085016,active_hbi_4LDL,-9.407
+CHEMBL1083368,active_bi167107_4LDE,-10.823
+CHEMBL1083368,active_hbi_4LDL,-11.029

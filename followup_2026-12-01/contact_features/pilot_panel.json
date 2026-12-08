@@ -1,0 +1,13 @@
+{
+  "seed": 20261208,
+  "pool_cap": 50,
+  "pool_actives": 198,
+  "pool_negatives": 6365,
+  "drawn_actives": 100,
+  "drawn_negatives": 100,
+  "runs_if_five_conformations": 1000,
+  "logp_median_actives": 2.821,
+  "logp_median_negatives": 3.409,
+  "hac_median_actives": 26.0,
+  "hac_median_negatives": 27.0
+}
