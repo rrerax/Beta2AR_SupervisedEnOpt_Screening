@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prior art: pose-based ML rescoring and bias control (2026-12-08)</title>
+<style>
+  :root{
+    --ink:#1f2933; --muted:#6b7280; --rule:#d8dee9; --ground:#f7f9fc;
+    --blue:#1f4e9c; --blue-pale:#dce6f5; --blue-mist:#eef3fa;
+    --warn:#b45309; --warn-pale:#fdf3e7; --ok:#166534; --ok-pale:#ecf7f0;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#fff; color:var(--ink);
+    font:15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:56px 32px 96px}
+  header.head{border-bottom:2px solid var(--blue); padding-bottom:20px; margin-bottom:32px}
+  .kicker{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); font-weight:700; margin:0 0 10px}
+  h1{font-size:29px; line-height:1.25; margin:0 0 10px; font-weight:700}
+  .sub{color:var(--muted); font-size:14px; margin:0}
+  .meta{margin-top:16px; font-size:12.5px; color:var(--muted); font-family:var(--mono)}
+  h2{font-size:20px; margin:44px 0 14px; padding-bottom:7px; border-bottom:1px solid var(--rule)}
+  h3{font-size:15.5px; margin:26px 0 9px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px; padding-left:22px}
+  li{margin:5px 0}
+  table{width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13.5px}
+  th,td{border:1px solid var(--rule); padding:8px 10px; text-align:left; vertical-align:top}
+  th{background:var(--blue-mist); font-weight:600}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+  code{font-family:var(--mono); font-size:12.5px; background:var(--ground); padding:1px 5px; border-radius:3px}
+  a{color:var(--blue); text-decoration:none; border-bottom:1px solid var(--blue-pale)}
+  a:hover{border-bottom-color:var(--blue)}
+  .note{background:var(--blue-mist); border-left:3px solid var(--blue); padding:12px 16px; margin:16px 0; font-size:13.5px}
+  .warnbox{background:var(--warn-pale); border-left:3px solid var(--warn); padding:12px 16px; margin:16px 0; font-size:13.5px}
+  .okbox{background:var(--ok-pale); border-left:3px solid var(--ok); padding:12px 16px; margin:16px 0; font-size:13.5px}
+  .repo{border:1px solid var(--rule); border-radius:6px; padding:18px 20px; margin:18px 0; background:#fff}
+  .repo h3{margin-top:0; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .badge{font-size:10.5px; font-weight:700; letter-spacing:.06em; padding:2px 8px; border-radius:10px; background:var(--blue-pale); color:var(--blue)}
+  .badge.hot{background:var(--warn); color:#fff}
+  .badge.quiet{background:var(--ground); color:var(--muted)}
+  .repo .url{font-family:var(--mono); font-size:12px; margin:0 0 10px; word-break:break-all}
+  .quote{margin:10px 0; padding:10px 14px; border-left:2px solid var(--rule); color:#374151; font-size:13.5px; font-style:italic}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media (max-width:760px){ .grid2{grid-template-columns:1fr} .wrap{padding:32px 18px 64px} }
+  .small{font-size:12.5px; color:var(--muted)}
+  .tag{display:inline-block; font-size:11px; padding:1px 7px; border-radius:9px; background:var(--ground); color:var(--muted); margin-right:5px}
+  hr{border:0; border-top:1px solid var(--rule); margin:38px 0}
+  .toc{background:var(--ground); border:1px solid var(--rule); border-radius:6px; padding:16px 22px; margin:26px 0}
+  .toc ol{margin:6px 0 0; padding-left:20px}
+  .toc li{margin:3px 0; font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="head">
+  <p class="kicker">Prior art · Engineering note</p>
+  <h1>用 pose 特征迭代机器学习：五个已存在的问题，和它们各自的解法</h1>
+  <p class="sub">针对 β2-AR 系综对接项目中“数据被舍弃、ML 没有迭代方向”这两个具体困难的文献与代码检索</p>
+  <p class="meta">2026-12-08 · repo: rrerax/Beta2AR_SupervisedEnOpt_Screening · 检索方式：GitHub + 论文摘要，逐条核对 README</p>
+</header>
+
+<div class="toc">
+  <strong>目录</strong>
+  <ol>
+    <li>结论先行：你的方案可行，但缺三个检查</li>
+    <li>五个仓库，按与你方案的相似度排序</li>
+    <li>他们各自怎么处理“数据太少”</li>
+    <li>他们怎么解决“ML 没有迭代方向”</li>
+    <li>他们怎么验证 pose</li>
+    <li>你的原计划 vs 缺什么 vs 照抄谁</li>
+    <li>立刻能做的两件事</li>
+    <li>出处与可核实链接</li>
+  </ol>
+</div>
+
+<h2>1 · 结论先行</h2>
+
+<p>你的方案是：<strong>用对接 pose 抽交互特征，加上化合物性质，训练 ML，然后不断迭代优化打分。</strong></p>
+
+<p>这个方向有现成先例，不是空白。其中 <code>mukherjeesutanu/vina-rescore</code> 与你的方案几乎重合，并且<strong>独立得出了你 2025 年 12 月才测出的同一个结论</strong>：</p>
+
+<div class="quote">“the PLIF rescore is <strong>size-decorrelated</strong> (Spearman ρ = −0.07 vs heavy-atom count) whereas raw Vina is <strong>size-biased</strong> (ρ = +0.51)”</div>
+
+<p>即：交互指纹打分几乎与分子大小无关，而 Vina 原始分数与大小强相关。这正是你“尺寸校正”实验在做的事，只是你靠加特征抵消，它靠换特征。</p>
+
+<div class="note">
+<strong>但三处必须照抄，否则会重犯你已发现的错误：</strong>
+<ol style="margin-bottom:0">
+  <li><strong>pose 校验</strong>：用 PoseBusters，而不是只用自制几何规则。</li>
+  <li><strong>骨架切分</strong>：训练/测试按 Bemis–Murcko 骨架分开，否则性质会泄漏。</li>
+  <li><strong>逐交互位归因</strong>：看哪一位的权重变了，而不是只看总分涨没涨。</li>
+</ol>
+</div>
+
+<h2>2 · 五个仓库</h2>
+
+<div class="repo">
+  <h3><code>mukherjeesutanu/vina-rescore</code> <span class="badge hot">与你的方案重合度最高</span></h3>
+  <p class="url">https://github.com/mukherjeesutanu/vina-rescore</p>
+  <p>模块化流程，四步与你的构想一一对应：</p>
+  <table>
+    <tr><th style="width:26%">环节</th><th>它的做法</th><th style="width:30%">与你方案的对应</th></tr>
+    <tr><td>特征提取</td><td><code>prolif</code> + <code>MDAnalysis</code>，对每个 docked pose 生成<strong>二进制 PLIF</strong>：6.0 Å 内口袋残基的氢键供体/受体、疏水、π-堆积、阳离子-π</td><td>你的 44 维接触指纹，但它用成熟库而非手写</td></tr>
+    <tr><td>数据切分</td><td><strong>按 Bemis–Murcko 骨架分组</strong>，保证训练与测试不共享化学型</td><td><strong>你没有这一层</strong></td></tr>
+    <tr><td>模型</td><td>LightGBM（或 L1-logistic 对照）于交互位向量，含最小频次与零方差位过滤、类别权重平衡</td><td>你的 XGBoost</td></tr>
+    <tr><td>评估</td><td>ROC-AUC、BEDROC(α=20)、EF1%/EF5%，<strong>类别分层 bootstrap 置信区间</strong>，在完全相同的配体集上同时算 rescorer 与原始 Vina</td><td>你的十种子，但它用 bootstrap CI</td></tr>
+    <tr><td>可解释性</td><td>列出最有判别力的“残基–交互”位，给出逐位的活性/诱饵富集，<strong>并与已知 CDK2 ATP 位点决定因素对照</strong></td><td><strong>你完全没有这一层</strong></td></tr>
+  </table>
+  <p><strong>它报告的结论（DUD-E CDK2，骨架切分，50 活性 / 300 诱饵）：</strong></p>
+  <ul>
+    <li><strong>稳健的发现</strong>：PLIF rescore 与分子大小去相关（ρ = −0.07），原始 Vina 与大小强相关（ρ = +0.51）；最有判别力的位点是经典铰链区 <strong>Leu83 氢键受体</strong>，在活性中富集 3.2 倍。</li>
+    <li><strong>不显著的倾向</strong>：PLIF 的早期富集更好（BEDROC +0.13，EF5% +1.25），但<strong>没有任何对比指标达到 95% 显著性</strong>——50 个活性物不够。</li>
+    <li>两个打分器的 top-5% 列表只重叠 18 个分子中的 1 个，因此是互补的。</li>
+  </ul>
+  <div class="warnbox">
+    <strong>这一条对你的直接意义：</strong>它在 50 个活性物上也无法得到显著差异。你在 206 个活性物上 EF 不稳，不是方法差，是样本量的必然。结论应写成“方向一致但统计不显著”，而不是硬报一个 EF。
+  </div>
+</div>
+
+<div class="repo">
+  <h3><code>LIT-CCM-lab/InteractionOCSVM</code> <span class="badge">唯一面向 GPCR</span></h3>
+  <p class="url">https://github.com/LIT-CCM-lab/InteractionOCSVM</p>
+  <p>它把问题换了一个提法，而这个提法绕开了你最大的约束——缺标签。</p>
+  <table>
+    <tr><th style="width:26%"></th><th>你 / vina-rescore</th><th>InteractionOCSVM</th></tr>
+    <tr><td>任务</td><td>判别活性 vs 诱饵</td><td><strong>判别 pose 是否“像”参照结合模式</strong></td></tr>
+    <tr><td>需要的标签</td><td>已知活性物</td><td><strong>一个已知配体的 MD 轨迹即可</strong></td></tr>
+    <tr><td>模型</td><td>监督二分类</td><td>One-Class SVM（无需负样本）</td></tr>
+    <tr><td>输入</td><td>性质 + 分数</td><td>二进制交互指纹（IFP）或伪 3D 交互图（IG），由 IChem 生成</td></tr>
+  </table>
+  <p>其 README 明确写：在<strong>一组多样的 GPCR</strong> 上回溯测试，相对单纯对接提升了富集，同时引入了活性物之间的 efficacy bias。</p>
+  <p>打分方式：正分表示该 pose 的结合模式与参照可比，负分表示显著不同。</p>
+  <div class="note">
+    <strong>对你的意义：</strong>你已经有一条 3 × 50 ns 的火鸡 β1-AR MD 轨迹。这条轨迹不必只用来数氢键——它可以当作 OCSVM 的“参照结合模式集合”，用来给 β2 的 pose 打分。<strong>这是把你手上已有的数据变成标签的一种方式。</strong>
+  </div>
+</div>
+
+<div class="repo">
+  <h3><code>LinCompbio/SCORCH2</code> <span class="badge">工程实现最完整</span></h3>
+  <p class="url">https://github.com/LinCompbio/SCORCH2</p>
+  <p>特征来源四类，值得照抄它的组合：</p>
+  <table>
+    <tr><th style="width:24%">特征</th><th>内容</th></tr>
+    <tr><td><strong>ECIF</strong></td><td>Extended Connectivity Interaction Features：蛋白–配体交互指纹</td></tr>
+    <tr><td><strong>BINANA</strong></td><td>氢键、疏水接触、盐桥、π-堆积的细粒度计数</td></tr>
+    <tr><td><strong>Kier 柔性</strong></td><td>分子柔性指数</td></tr>
+    <tr><td><strong>RDKit</strong></td><td>分子性质描述符</td></tr>
+  </table>
+  <p>模型：两个 XGBoost（SC2-PS 与 SC2-PB），用不同数据集训练，加权共识。</p>
+  <p>评估：EF 0.5% / 1% / 2% / 5%、BEDROC、AUC-ROC、AUC-PR；亲和力排序用 Pearson / Spearman / Kendall。</p>
+  <p>它在 README 里主动声明了一个技术限制，恰好是你正在处理的那一层：</p>
+  <div class="quote">“DUD-E and part of DEKOIS 2.0 … do not support result aggregation (multi-pose consideration) since only one pose per compound is available.”</div>
+  <p>即：这些基准每个化合物只有一个 pose，无法做多 pose 聚合。你的仓库每个分子保留了多 mode（ex8 时是 20 个），这一点反而比它强。</p>
+</div>
+
+<div class="repo">
+  <h3><code>lan-codes/Benchmark_VS</code> <span class="badge">方法论最像你</span> <span class="badge quiet">JCIM 2025</span></h3>
+  <p class="url">https://github.com/lan-codes/Benchmark_VS</p>
+  <p>论文：Vu, Fooladi, Kirchmair, <em>Integrating Machine Learning-Based Pose Sampling with Established Scoring Functions for Virtual Screening</em>, J. Chem. Inf. Model. 2025, 65(10), 4833–4843.</p>
+  <p>它的分析链条就是你现在想搭的那条：</p>
+  <table>
+    <tr><th style="width:32%">检查</th><th>工具</th><th style="width:24%">你的对应</th></tr>
+    <tr><td>VS 性能</td><td>标准富集指标</td><td>有</td></tr>
+    <tr><td><strong>pose 物理合法性</strong></td><td><strong>PoseBusters</strong></td><td><strong>缺</strong></td></tr>
+    <tr><td><strong>交互指纹相似度</strong></td><td><strong>ProLIF + SIENA</strong> 收集参照配体</td><td><strong>缺</strong></td></tr>
+    <tr><td>2D 相似度</td><td>Morgan Tanimoto</td><td>有</td></tr>
+  </table>
+  <p>规模：43 个 DUDE-Z 靶点，同时用 DiffDock-L 与 AutoDock Vina 生成 pose，数据托管在 Zenodo。</p>
+  <div class="note">
+    <strong>对你的意义：</strong>它示范了“跨靶点汇总”而非“单靶点求显著”。你在 β2 一个靶点上想要的东西，它用 43 个靶点的方向一致性来给。
+  </div>
+</div>
+
+<div class="repo">
+  <h3><code>rareylab/MLValidation</code> <span class="badge">最早指出你的问题</span> <span class="badge quiet">JCIM 2019</span></h3>
+  <p class="url">https://github.com/rareylab/MLValidation</p>
+  <p>论文：Sieg, Flachsenberg, Rarey, <em>In Need of Bias Control: Evaluating Chemical Data for Machine Learning in Structure-Based Virtual Screening</em>, J. Chem. Inf. Model. 2019, 59(3), 947–961. DOI <code>10.1021/acs.jcim.8b00712</code></p>
+  <p>这篇是你在 2025 年 12 月重新发现的那件事的正式版本：</p>
+  <div class="quote">“we demonstrate on two examples from current literature that <strong>bias is learned implicitly and unnoticed</strong> from standard benchmarks”</div>
+  <p>而它的关键实验比你的更极端：</p>
+  <div class="quote">“the reimplemented CNNs are <strong>not based on molecular docking</strong>. Instead of using the protein structure in complex with a small molecule only small molecules are used while the protein is excluded completely … <strong>similar prediction performance can be achieved</strong>.”</div>
+  <p>即：把蛋白完全删掉、只用配体，性能相近。这是你“logP 单独追平整个对接系综”的极限版本。</p>
+  <p>代码内容：DeepVS 与 grid-based 3D-CNN 的重实现、描述符生成、leave-one-target-out 评估、聚类与折划分脚本。数据用 DUD 与 DUD-E。</p>
+</div>
+
+<h2>3 · “数据被舍弃”他们的处理方式</h2>
+
+<p>没有人解决了这个问题。他们做的是<strong>把损失显式量化，然后换评估单位</strong>。</p>
+
+<table>
+  <tr><th>项目</th><th class="num">规模</th><th>处理方式</th></tr>
+  <tr><td>vina-rescore</td><td class="num">50 活性 / 300 诱饵</td><td>明确写“不显著”，不硬报效应</td></tr>
+  <tr><td>Benchmark_VS</td><td class="num">43 个靶点</td><td><strong>跨靶点汇总</strong>，不依赖单靶点</td></tr>
+  <tr><td>SCORCH2</td><td class="num">三个基准集</td><td>多数据集取共识</td></tr>
+  <tr><td>InteractionOCSVM</td><td class="num">一组 GPCR</td><td>换任务（pose 相似而非活性判别）</td></tr>
+</table>
+
+<div class="warnbox">
+<strong>共同点：不在单靶点上要显著性。</strong>你 149,325 次对接最终只有 10.7% 进入标注池、4.0% 进入 cap-5 匹配池，这个损耗不是分析失误，而是“标签只存在于一小片有文献记录的角落”这一客观事实。所以正确的评估单位不是“β2 的 EF”，而是“多个条件（靶点 / 系列 / 构象）上方向是否一致”。
+</div>
+
+<h2>4 · “ML 没有迭代方向”他们怎么解决</h2>
+
+<p>这是本次检索里最有用的发现。四种做法，按可操作性排序：</p>
+
+<table>
+  <tr><th style="width:22%">做法</th><th style="width:20%">谁在用</th><th>具体内容</th></tr>
+  <tr>
+    <td><strong>逐交互位归因</strong></td><td>vina-rescore、SCORCH2</td>
+    <td>不看总分涨没涨，看<strong>哪个残基–交互位的权重变了</strong>，并给出逐位的活性/诱饵富集。<br>vina-rescore 因此发现最有判别力的是 CDK2 铰链区 Leu83 氢键受体（富集 3.2×）——一个已知的结合决定因素。</td>
+  </tr>
+  <tr>
+    <td><strong>骨架切分</strong></td><td>vina-rescore</td>
+    <td>训练/测试按 Bemis–Murcko 骨架分组，保证模型总在没见过的化学系列上被评估。</td>
+  </tr>
+  <tr>
+    <td><strong>pose 物理闸门</strong></td><td>Benchmark_VS</td>
+    <td>PoseBusters 先筛 pose，不合格的不进入打分。</td>
+  </tr>
+  <tr>
+    <td><strong>参照配体 PLIF</strong></td><td>Benchmark_VS</td>
+    <td>与已知参照配体的交互模式比相似度，而不是与诱饵比分数。</td>
+  </tr>
+</table>
+
+<div class="okbox">
+<strong>为什么这能给出迭代方向：</strong>当特征重要性可以对上一个已知机理（例如“铰链氢键是关键”），你就同时得到两件事——模型是对的，以及下一步该加什么特征。这正是你现在缺的：你的 AUROC 从 0.696 涨到 0.751 时，唯一能说的是“涨了”，而说不出为什么，所以无法判断下一步。
+</div>
+
+<h2>5 · “pose 没验证”他们的做法</h2>
+
+<p>Benchmark_VS 用 <strong>PoseBusters</strong>，是标准化检查套件，比你十月的自制三接触规则更基础。</p>
+
+<table>
+  <tr><th style="width:34%">检查项</th><th>PoseBusters</th><th>你的自制规则</th></tr>
+  <tr><td>键长 / 键角合理</td><td>✅</td><td>❌</td></tr>
+  <tr><td>配体内部原子冲突</td><td>✅</td><td>❌</td></tr>
+  <tr><td>立体化学合法性</td><td>✅</td><td>❌</td></tr>
+  <tr><td>与蛋白体积穿插</td><td>✅</td><td>❌</td></tr>
+  <tr><td>Asp113 盐桥 / Ser203·207 氢键几何</td><td>❌</td><td>✅</td></tr>
+</table>
+
+<p>两者不互相替代：<strong>PoseBusters 问“这个分子在物理上可能存在吗”，你的规则问“它是否在正确的结合模式里”。</strong>你的十月只做了后者，而前者的失败会让后者的检查失去意义——一个原子重叠的 pose，氢键几何本来就没有物理含义。</p>
+
+<div class="note">
+用法（<code>pip install posebusters</code>）：
+<pre style="background:var(--ground); padding:12px; border-radius:4px; overflow-x:auto; font-size:12.5px; margin:8px 0 0"><code>from posebusters import PoseBusters
+buster = PoseBusters(config="dock")
+df = buster.pose(filepath=pose_pdbqt, mol_pred=ligand_sdf)
+</code></pre>
+</div>
+
+<h2>6 · 你的原计划 vs 缺什么 vs 照抄谁</h2>
+
+<table>
+  <tr><th style="width:30%">你的原计划</th><th style="width:24%">缺什么</th><th>照抄谁的</th></tr>
+  <tr><td>pose → 交互特征</td><td><strong>pose 未经物理校验</strong></td><td>Benchmark_VS 的 PoseBusters</td></tr>
+  <tr><td>性质 + pose 一起训</td><td><strong>性质会泄漏进标签</strong>（你 12 月已发现）</td><td>vina-rescore 的骨架切分</td></tr>
+  <tr><td>看分数涨没涨</td><td><strong>无法归因，因此无法迭代</strong></td><td>vina-rescore 的逐位归因 + 对上已知机理</td></tr>
+  <tr><td>单靶点求显著</td><td><strong>样本不够</strong>（你自己的 EF 已证明）</td><td>Benchmark_VS 的跨靶点汇总</td></tr>
+  <tr><td>缺标签</td><td><strong>监督分类无法训练</strong></td><td>InteractionOCSVM 的参照模式思路</td></tr>
+</table>
+
+<h2>7 · 立刻能做的两件事</h2>
+
+<h3>① 装 PoseBusters，检查现有 pose（半天）</h3>
+<p>它可能改变你对“pose 失败”这个结论的理解。你目前的状态是“pose 没通过三接触规则”，这有两种可能：</p>
+<table>
+  <tr><th style="width:36%">如果 PoseBusters 也判失败</th><th>如果 PoseBusters 判通过</th></tr>
+  <tr>
+    <td>pose 在物理上就不成立——是流程 bug，不是方法局限。这种情况下后续所有打分都建立在无效几何上。</td>
+    <td>pose 物理合法但结合模式不对——是搜索或口袋定义的问题，而不是生成能力的问题。</td>
+  </tr>
+</table>
+<p>库存现状：仓库内 <code>examples/top_hit_poses</code>（100 个）、<code>followup_2026-10-16/week2_2026-10-16/poses</code>（25 个），以及 Codex 树下的 <code>work/local_redock/poses_ex8</code>（1,005 个）。</p>
+
+<h3>② 用骨架切分重跑现有学习模型（半天，零对接）</h3>
+<p>你现在用的是随机分层切分（<code>StratifiedKFold</code>）。若改成按 Bemis–Murcko 骨架分组切分后 AUROC 明显下降，就说明模型在记忆化学型——这正是“没有迭代方向”的根因：<strong>它在学化学系列的身份，而不是结合物理。</strong></p>
+
+<h2>8 · 出处</h2>
+
+<table>
+  <tr><th style="width:34%">资源</th><th>链接 / 标识</th></tr>
+  <tr><td>vina-rescore</td><td><code>https://github.com/mukherjeesutanu/vina-rescore</code></td></tr>
+  <tr><td>InteractionOCSVM</td><td><code>https://github.com/LIT-CCM-lab/InteractionOCSVM</code></td></tr>
+  <tr><td>SCORCH2</td><td><code>https://github.com/LinCompbio/SCORCH2</code></td></tr>
+  <tr><td>Benchmark_VS</td><td><code>https://github.com/lan-codes/Benchmark_VS</code><br>Vu, Fooladi, Kirchmair, JCIM 2025, 65(10), 4833–4843</td></tr>
+  <tr><td>MLValidation</td><td><code>https://github.com/rareylab/MLValidation</code><br>Sieg, Flachsenberg, Rarey, JCIM 2019, 59(3), 947–961 · DOI 10.1021/acs.jcim.8b00712</td></tr>
+  <tr><td>VSDS-VD（对照基准）</td><td><code>https://github.com/shukai1997/VSDS-VD</code><br>四种 AI 对接、四种物理对接、两种 AI 重打分的横向比较</td></tr>
+</table>
+
+<hr>
+
+<p class="small">
+本文件由检索结果整理，所有引文均可追溯到对应仓库的 README 或论文摘要。未在上述来源中出现的数字，本文件不采用。<br>
+生成时间 2026-12-08 · 对应仓库 rrerax/Beta2AR_SupervisedEnOpt_Screening
+</p>
+
+</div>
+</body>
+</html>
