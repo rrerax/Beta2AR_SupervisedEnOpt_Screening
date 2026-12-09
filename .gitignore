@@ -16,3 +16,6 @@ followup_2026-12-08_discovery/purchasable_library.log
 followup_2026-12-08_discovery/purchasable_library.cache.json
 
 followup_2026-12-08_discovery/busters_*.txt
+
+followup_2026-12-08_discovery/retry_*.txt
+followup_2026-12-08_discovery/*.cache.json

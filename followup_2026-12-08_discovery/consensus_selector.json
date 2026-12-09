@@ -1,0 +1,57 @@
+[
+  {
+    "selector":"oriented five-conf mean (published)",
+    "auroc":0.5527,
+    "n":1196,
+    "n_active":203,
+    "ef1":0.0,
+    "ef5":0.589,
+    "ef10":1.178,
+    "actives_top20":1,
+    "actives_top50":5
+  },
+  {
+    "selector":"4LDE alone (published best single)",
+    "auroc":0.5835,
+    "n":1196,
+    "n_active":203,
+    "ef1":0.491,
+    "ef5":1.178,
+    "ef10":1.326,
+    "actives_top20":2,
+    "actives_top50":10
+  },
+  {
+    "selector":"consensus: min across conformations",
+    "auroc":0.5805,
+    "n":1196,
+    "n_active":203,
+    "ef1":0.982,
+    "ef5":1.473,
+    "ef10":1.473,
+    "actives_top20":2,
+    "actives_top50":13
+  },
+  {
+    "selector":"consensus: worst percentile rank",
+    "auroc":0.5805,
+    "n":1196,
+    "n_active":203,
+    "ef1":0.0,
+    "ef5":0.884,
+    "ef10":1.031,
+    "actives_top20":1,
+    "actives_top50":7
+  },
+  {
+    "selector":"consensus: count of confs in top 5%",
+    "auroc":0.4996,
+    "n":1196,
+    "n_active":203,
+    "ef1":0.0,
+    "ef5":0.786,
+    "ef10":1.08,
+    "actives_top20":1,
+    "actives_top50":7
+  }
+]
