@@ -12,7 +12,7 @@ Written 03:00. One decision needed, at the end.
 
 Any one of these can fail without affecting the other two.
 
-## 1. The pilot passed
+## 1. The pilot passed, with one effective feature
 
 | model | AUROC | EF 5% |
 |---|---:|---:|
@@ -23,13 +23,16 @@ Any one of these can fail without affecting the other two.
 
 10 of 10 seeds on both P1 and P2. 1,000 of 1,000 docking runs succeeded in 5.7 h.
 
-**Three qualifications, all in the document:**
+**Then attribution found two things that change the reading, not the verdict.**
 
-- **B4's 0.384 is the pool, not a finding.** Properties are matched to within 0.009 logP units (p = 0.956), so a descriptor model has nothing to learn. P2 was passed against a baseline this pool makes almost impossible to win.
-- **About 0.76 of the 0.840 is one feature.** `p_ASP113` alone gives 0.757. The other 43 features add 0.08.
-- **The controls needed a correction first.** Within-scaffold permutation appeared to destroy the result (null 0.838 vs real 0.840) but was measuring itself — 150 of 200 molecules sit on their own scaffold. The valid controls reject the null: global max 0.618, scaffold-block max 0.695.
+**The panel was not matched on the pharmacophore.** All 100 actives carry a basic amine, only 54 of 100 negatives do (Fisher p = 3e-17), so the amine flag alone gives AUROC 0.730. Restricted to the 154 amine carriers: 44 features **0.7685**, `p_ASP113` alone **0.7650**. Gap 0.0035, inside the noise. Decomposition: 0.730 from having an amine, +0.04 from placing it on Asp113, ≈0.00 from everything else.
 
-**What makes it believable rather than merely significant:** seven of the nine β2 pharmacophore features tested are among the fifteen most discriminating, and the top ones are the known determinants — Asp113 polar contact (p = 1.4e-10), Ser203 (1.0e-08), Ser207 (2.6e-07).
+**Leave-one-out agrees**: removing any of 29 of 44 features helps or does nothing. The largest contributor is not a contact but `hydrophobic_fraction` (−0.045) — also the feature that broke the cross-library transfer.
+
+**The hand list is validated but incomplete**: ANOVA puts ASP113 first, then **PHE290**, which was never hand-picked and is the best starting feature. TRP109 has no signal.
+
+**Consequence: the extension needs a different panel, not a bigger one.** A bigger pool would spend most of its AUROC re-measuring a ligand property that needs no docking. Negatives must carry an amine and fail to place it on Asp113.
+
 
 ## 2. The purchase panel
 
@@ -56,25 +59,21 @@ This is the December error in a new costume, caught before it changed anything.
 
 ## 5. The one decision
 
-**Extend to the DUD-E validation set?**
+**Do not run the extension as specified.** Attribution showed it would spend most of its AUROC re-measuring a ligand property.
 
-| | |
-|---|---|
-| input | 3,184 ligands × 5 conformations |
-| runs needed | **15,420** (500 already on disk from the pilot) |
-| time at 4 threads | **~88 h (3.7 d)** |
-| cost | zero money, days of machine time |
-| script | `dock_full_run.py`, written and smoke-tested, **not started** |
-| what it buys | the only pool where beating the descriptors means anything, since logP alone reaches 0.738 there |
+| option | what it answers | cost |
+|---|---|---|
+| **Ship the single-feature finding** | "whether the amine reaches Asp113" predicts at 0.765 within amine carriers, and 43 other features add nothing | zero |
+| **Rebuild the panel amine-matched, then extend** | the contact hypothesis on a pool that can actually test it | panel work + docking |
+| Extend as originally specified | ~0.73 of the result would be a ligand property, no docking required | 88 h, low value |
 
-If yes, one command starts it and it resumes after any interruption.
+The middle option is the one worth 88 hours. It needs negatives that carry a basic amine and fail to place it on Asp113 — a harder set to assemble, and the only version that tests contacts rather than pharmacology.
+
+`dock_full_run.py` is written and smoke-tested, and would need its panel replaced before it means anything. Nothing is started.
 
 ## 6. Still running
 
-Nothing. The PubChem refetch finished at 04:00: of the 1,291 lookups that dropped
-under load, 1,287 returned a verdict and 4 came back as network errors. The
-full-library result is therefore **0 purchasable out of 3,664 resolved**, with 4
-outstanding — the sweep is complete and the zero is not an artefact of the outage.
+Nothing. All background work is complete.
 
 GitHub is in sync; the intermittent `github.com:443` resets between 01:00 and 03:00
 cleared.
