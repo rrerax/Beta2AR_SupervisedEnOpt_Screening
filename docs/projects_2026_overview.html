@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四个项目的完整记录（2026）</title>
+<style>
+:root{
+  --ink:#1f2933; --muted:#6b7280; --faint:#9aa3af; --rule:#d8dee9; --ground:#f7f9fc;
+  --blue:#1f4e9c; --blue-pale:#dce6f5; --blue-mist:#eef3fa;
+  --warn:#b45309; --warn-pale:#fdf3e7;
+  --ok:#166534; --ok-pale:#ecf7f0;
+  --red:#9b1c1c; --red-pale:#fdf0f0;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);
+  font:15px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:56px 34px 110px}
+
+header.head{border-bottom:2px solid var(--blue);padding-bottom:22px;margin-bottom:34px}
+.kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:0 0 10px}
+h1{font-size:30px;line-height:1.24;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14.5px;margin:0;max-width:62em}
+.meta{margin-top:16px;font-size:12.5px;color:var(--faint);font-family:var(--mono)}
+
+h2{font-size:21px;margin:52px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule);letter-spacing:-.01em}
+h3{font-size:16px;margin:28px 0 10px}
+h4{font-size:13.5px;margin:22px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+p{margin:0 0 13px}
+ul,ol{margin:0 0 15px;padding-left:22px}
+li{margin:6px 0}
+strong{font-weight:650}
+
+table{width:100%;border-collapse:collapse;margin:15px 0 20px;font-size:13.5px}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--blue-mist);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--ok-pale);font-weight:600}
+
+code{font-family:var(--mono);font-size:12.5px;background:var(--ground);padding:1px 5px;border-radius:3px}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue-pale)}
+a:hover{border-bottom-color:var(--blue)}
+
+.note{background:var(--blue-mist);border-left:3px solid var(--blue);padding:13px 17px;margin:17px 0;font-size:13.8px}
+.warnbox{background:var(--warn-pale);border-left:3px solid var(--warn);padding:13px 17px;margin:17px 0;font-size:13.8px}
+.okbox{background:var(--ok-pale);border-left:3px solid var(--ok);padding:13px 17px;margin:17px 0;font-size:13.8px}
+.errbox{background:var(--red-pale);border-left:3px solid var(--red);padding:13px 17px;margin:17px 0;font-size:13.8px}
+.note p:last-child,.warnbox p:last-child,.okbox p:last-child,.errbox p:last-child{margin-bottom:0}
+.note p:first-child,.warnbox p:first-child,.okbox p:first-child,.errbox p:first-child{margin-top:0}
+
+.small{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* project card */
+.proj{border:1px solid var(--rule);border-radius:7px;padding:0;margin:26px 0;overflow:hidden}
+.proj-head{padding:18px 22px 16px;background:var(--blue-mist);border-bottom:1px solid var(--rule)}
+.proj-head .n{font-family:var(--mono);font-size:11.5px;color:var(--blue);font-weight:700;letter-spacing:.1em}
+.proj-head h3{margin:5px 0 4px;font-size:19px}
+.proj-head .when{font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+.proj-body{padding:20px 22px 8px}
+.qbox{background:var(--ground);border-left:3px solid var(--faint);padding:11px 15px;margin:0 0 18px;font-size:14px}
+.qbox b{color:var(--muted);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px;margin:16px 0 20px}
+.stat{border:1px solid var(--rule);border-radius:5px;padding:11px 13px}
+.stat b{display:block;font-size:20px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+
+/* timeline */
+.tl{margin:26px 0 10px;border-left:2px solid var(--blue-pale);padding-left:0}
+.tl-item{position:relative;padding:0 0 22px 26px}
+.tl-item:before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid #fff}
+.tl-item .d{font-family:var(--mono);font-size:11.5px;color:var(--blue);font-weight:700}
+.tl-item .t{font-size:14.5px;font-weight:600;margin:2px 0 3px}
+.tl-item .x{font-size:13px;color:var(--muted);line-height:1.55}
+
+hr{border:0;border-top:1px solid var(--rule);margin:44px 0}
+
+.toc{background:var(--ground);border:1px solid var(--rule);border-radius:6px;padding:16px 24px;margin:28px 0}
+.toc strong{display:block;margin-bottom:7px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.toc ol{margin:0;padding-left:20px}
+.toc li{margin:4px 0;font-size:13.8px}
+
+@media (max-width:760px){
+  .wrap{padding:32px 18px 70px}
+  h1{font-size:24px}
+  table{font-size:12.5px}
+  th,td{padding:6px 7px}
+}
+@media print{
+  .wrap{max-width:none;padding:0}
+  .proj,.note,.warnbox,.okbox,.errbox{break-inside:avoid}
+  h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="head">
+  <p class="kicker">研究记录 · 2026</p>
+  <h1>四个项目：从重建、练习，到一次被自己推翻的阳性结果</h1>
+  <p class="sub">按时间顺序记录每个项目问了什么、跑了什么、得到了什么，以及没有得到什么。所有数字取自仓库内的结果文件，不取自已发表文字或记忆。</p>
+  <p class="meta">生成 2026-12-09 · 仓库 rrerax</p>
+</header>
+
+<div class="toc">
+  <strong>内容</strong>
+  <ol>
+    <li>FtsZ / 香豆素虚拟筛选重构（硕士项目的复现）</li>
+    <li>火鸡 β1-AR 膜 MD（2Y03）</li>
+    <li>β2-AR 系综对接（2026 年 10 月主线）</li>
+    <li>β2-AR 基准有效性（2026 年 12 月 1 日）</li>
+    <li>β2-AR 接触特征与采购面板（2026 年 12 月 8–9 日）</li>
+    <li>贯穿四个项目的一条线</li>
+    <li>文件位置</li>
+  </ol>
+</div>
+
+<h2>时间线</h2>
+
+<div class="tl">
+  <div class="tl-item">
+    <div class="d">2026 上半年</div>
+    <div class="t">FtsZ / 香豆素重构</div>
+    <div class="x">把硕士期间用 ezCADD + Protein Plus 做的 13 个库筛选，重建成可复现的 Vina 流程。90 个去盐结构、2 个口袋、5 构象系综。</div>
+  </div>
+  <div class="tl-item">
+    <div class="d">2026-10-26</div>
+    <div class="t">火鸡 β1-AR 膜 MD</div>
+    <div class="x">β2 膜 MD 成本太高，先用火鸡 β1-AR（2Y03）练整套流程：3 × 50 ns，回答「接触判定能不能跑通、结果稳不稳」。</div>
+  </div>
+  <div class="tl-item">
+    <div class="d">2026-07 → 10</div>
+    <div class="t">β2-AR 系综对接主线</div>
+    <div class="x">30,000 个 ChEMBL 配体 × 5 个晶体构象 = 149,325 次对接。用 EnOpt 思路做监督排序，再用 DUD-E 做诱饵验证。</div>
+  </div>
+  <div class="tl-item">
+    <div class="d">2026-12-01</div>
+    <div class="t">基准有效性</div>
+    <div class="x">在更大的匹配池上重跑预注册考试。结论：五分数系综没有可用信号，而原验证池本身是 logP 可分的。</div>
+  </div>
+  <div class="tl-item">
+    <div class="d">2026-12-08 → 09</div>
+    <div class="t">接触特征、采购面板、pilot</div>
+    <div class="x">先建采购面板，再跑预注册 pilot 检验「换输入」。pilot 判定通过，随后被自己的归因检查推翻。</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>1 · FtsZ / 香豆素虚拟筛选重构</h2>
+
+<div class="proj">
+  <div class="proj-head">
+    <div class="n">PROJECT 01</div>
+    <h3>把一次经验性的筛选，重建成可复现的流程</h3>
+    <div class="when">2026 上半年 · rrerax/FtsZ-Coumarin-Virtual-Screening-Reconstruction</div>
+  </div>
+  <div class="proj-body">
+
+    <div class="qbox">
+      <b>要回答的问题</b>
+      硕士期间做过一次 FtsZ / 香豆素的高通量虚拟筛选：用 ezCADD web 自带的 13 个小分子库，在 Protein Plus 里做后续分析，得到评分排序，再逐个解释入选化合物为什么可以。一年后大部分细节记不清。这套流程里每一个选择（口袋怎么定、怎么去盐、怎么生成构象）都是经验性的，能不能重建、重建后是否与原始结果一致？
+    </div>
+
+    <h4>跑了什么</h4>
+    <table>
+      <tr><th>环节</th><th>做法</th><th class="num">规模</th></tr>
+      <tr><td>表格解析</td><td>把 BP1 / BP2 两个旧的筛选工作簿转成规范化候选表</td><td class="num">204 条记录</td></tr>
+      <tr><td>SMILES 校验</td><td>RDKit 解析 + 规范化</td><td class="num">204 / 204</td></tr>
+      <tr><td>去盐与去重</td><td>保留最大片段，合并重复结构</td><td class="num">127 → 90 个唯一结构</td></tr>
+      <tr><td>口袋重建</td><td>从 ezPocket 输出还原盒子中心与大小</td><td class="num">2 个口袋</td></tr>
+      <tr><td>Vina 重对接</td><td>从清洗后的 SMILES 重新生成 3D 构象，exhaustiveness 4，seed 20260724</td><td class="num">90 / 90 完成</td></tr>
+      <tr><td>系综扩展</td><td>法向模式生成 5 个受体构象，多构象对接</td><td class="num">450 / 450 完成</td></tr>
+    </table>
+
+    <h4>两个口袋</h4>
+    <table>
+      <tr><th>口袋</th><th>来源</th><th class="num">盒子边长</th><th>锚定残基</th></tr>
+      <tr><td>BP1</td><td><code>ezPocket_fpocket3.tsv</code> / Pocket1</td><td class="num">22.5 Å</td>
+          <td>Ala39B, Asn41B, Leu47B, Met49B, Ser50B, Lys55B</td></tr>
+      <tr><td>BP2</td><td><code>ezPocket_fconv.tsv</code> / Pocket0</td><td class="num">22.5 Å</td>
+          <td>Met169B, Glu185B, Asn189B, Ile225B, Gly226B, Ser227B, Arg304B</td></tr>
+    </table>
+
+    <h4>旧结果与重跑的对应程度</h4>
+
+    <p>这是这个项目唯一能真正检验「重建对不对」的地方：同一批结构，旧工作簿里的 Vina 分数 vs 这次重跑的分数。</p>
+
+    <table>
+      <tr><th>范围</th><th class="num">n</th><th class="num">Pearson r</th><th class="num">Spearman ρ</th><th>读法</th></tr>
+      <tr><td>BP1</td><td class="num">37</td><td class="num">0.528</td><td class="num">0.543</td><td>中等相关</td></tr>
+      <tr class="hl"><td>BP2</td><td class="num">53</td><td class="num">0.743</td><td class="num">0.771</td><td>强相关</td></tr>
+      <tr><td>合并</td><td class="num">90</td><td class="num">0.737</td><td class="num">0.737</td><td></td></tr>
+    </table>
+
+    <h3>BP1 和 BP2 的差别，是这个过程暴露出来的第一件事</h3>
+
+    <table>
+      <tr><th>口袋</th><th class="num">记录数</th><th class="num">唯一结构</th><th class="num">最低分</th><th class="num">中位</th><th class="num">最高分</th></tr>
+      <tr><td>BP1</td><td class="num">101</td><td class="num">55</td><td class="num">−7.396</td><td class="num">−6.98</td><td class="num">−6.318</td></tr>
+      <tr><td>BP2</td><td class="num">103</td><td class="num">72</td><td class="num">−9.116</td><td class="num">−7.429</td><td class="num">−5.969</td></tr>
+    </table>
+
+    <p><strong>BP2 的分数跨度明显更宽（3.1 vs 1.1 kcal/mol），而且重跑与旧结果的相关性也更高（0.743 vs 0.528）。</strong>这两个现象同时出现，指向同一个解释：BP1 的口袋更「紧」，大部分化合物都被压到相近的分数；BP2 的口袋更「松」，结构差异能体现在分数上。</p>
+
+    <div class="warnbox">
+      <p><strong>这意味着对接分数的可分辨性依赖于口袋，而不只依赖化合物。</strong>同一个评分函数，在一个口袋里能把 55 个化合物拉开 1.1 kcal/mol，在另一个口袋里能把 72 个拉开 3.1 kcal/mol。所以「这批化合物里谁最好」这个结论，换一个口袋就会变。</p>
+      <p>这条观察在两个月后的 β2 项目里以另一种形式重现：那里的问题是同一个配体换五个受体构象，分数会变。</p>
+    </div>
+
+    <h4>EnOpt 式系综重排：加进来，但没带来新东西</h4>
+
+    <p>用 5 个法向模式构象，按构象加权重排。与旧分数的相关性：</p>
+
+    <table>
+      <tr><th>口袋</th><th>指标</th><th class="num">Pearson r</th><th class="num">Spearman ρ</th></tr>
+      <tr><td>BP1</td><td>系综均值</td><td class="num">0.530</td><td class="num">0.527</td></tr>
+      <tr><td>BP1</td><td>EnOpt 加权</td><td class="num">0.531</td><td class="num">0.527</td></tr>
+      <tr><td>BP2</td><td>系综均值</td><td class="num">0.747</td><td class="num">0.802</td></tr>
+      <tr><td>BP2</td><td>EnOpt 加权</td><td class="num">0.752</td><td class="num">0.804</td></tr>
+    </table>
+
+    <p><strong>加权和均值的相关性到小数点后三位几乎相同。加权没有改变排序，只是重新表达了一遍均值。</strong>这是第一次遇到「加了一层方法，但结果没动」。</p>
+
+    <h4>这个项目确立了什么</h4>
+    <ul>
+      <li>经验性流程<strong>可以</strong>重建到与旧结果强相关（合并 ρ = 0.737）。</li>
+      <li>可分辨性依赖于口袋选择，不依赖评分函数本身。</li>
+      <li>系综加权在这个规模上没有产生可检出的差异。</li>
+    </ul>
+
+    <h4>没有确立什么</h4>
+    <ul>
+      <li><strong>没有任何实验活性数据。</strong>对接分数不等于亲和力，仓库 README 明确写「不把对接分数解释为实验测量」。</li>
+      <li>13 个库的选择是「随便选的」（ezCADD 自带），不是按设计标准挑的，所以命中率无从估计。</li>
+      <li>n = 90 单口袋、单受体，无法区分「方法有效」和「这批化合物恰好如此」。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>2 · 火鸡 β1-AR 膜 MD（PDB 2Y03）</h2>
+
+<div class="proj">
+  <div class="proj-head">
+    <div class="n">PROJECT 02</div>
+    <h3>在人 β2 上做膜 MD 太贵，先用火鸡 β1 练流程</h3>
+    <div class="when">2026-10-26 · rrerax/turkey-beta1ar-2Y03-membrane-md</div>
+  </div>
+  <div class="proj-body">
+
+    <div class="qbox">
+      <b>要回答的问题</b>
+      这套膜 MD 流程和接触判定能不能跑通、结果稳不稳？<br>
+      <span class="small">明确不是：火鸡 β1 不是人 β2；沉积配体异丙肾上腺素不是对接 pose；不比较 CHEMBL776 与 CHEMBL434；不给亲和力。</span>
+    </div>
+
+    <h4>体系与参数</h4>
+    <table>
+      <tr><th>项目</th><th>设置</th></tr>
+      <tr><td>受体</td><td>PDB 2Y03 链 A，OPM 取向，<strong>火鸡 β1-AR</strong></td></tr>
+      <tr><td>配体</td><td>沉积的 5FW（异丙肾上腺素），<strong>不是对接 pose</strong></td></tr>
+      <tr><td>引擎</td><td>OpenMM，Amber14 ff14SB / Lipid17 / POPC / TIP3P / 0.15 M NaCl</td></tr>
+      <tr><td>积分</td><td>氢质量 1.5 u，步长 4 fs</td></tr>
+      <tr><td>重复</td><td>3 × 50 ns，同一最小化坐标，不同速度种子（20261026/27/28）</td></tr>
+      <tr><td>吞吐</td><td>约 69 ns/day，所以每次生产 50 ns</td></tr>
+    </table>
+
+    <div class="note">
+      <strong>接触判据是生产之前写定的：</strong>氢键 = 氢…受体 ≤ 2.5 Å 且 供体-氢…受体 角 ≥ 120°；一个接触「持续」= 至少两个重复里占据率 ≥ 0.20。平衡段不计。
+    </div>
+
+    <h4>结果</h4>
+    <table>
+      <tr><th>接触</th><th class="num">种子 1</th><th class="num">种子 2</th><th class="num">种子 3</th><th>持续?</th></tr>
+      <tr class="hl"><td>胺氢 → Asp121</td><td class="num">0.346</td><td class="num">0.327</td><td class="num">0.607</td><td>是</td></tr>
+      <tr class="hl"><td>酚羟基 OAB → Ser211</td><td class="num">0.233</td><td class="num">0.243</td><td class="num">0.004</td><td>是（勉强）</td></tr>
+      <tr class="hl"><td>酚羟基 OAC → Ser215</td><td class="num">0.227</td><td class="num">0.327</td><td class="num">0.266</td><td>是</td></tr>
+      <tr><td>桥接水（三对各自的）</td><td class="num">≤ 0.058</td><td class="num">≤ 0.058</td><td class="num">≤ 0.058</td><td><strong>否</strong></td></tr>
+    </table>
+
+    <h4>三个值得注意的细节</h4>
+
+    <p><strong>① 第三个重复里 OAB–Ser211 基本消失了（0.0036）。</strong>它之所以仍被判「持续」，是因为规则只要求三取二。这不是规则的漏洞，而是规则被设计成容忍单次失败——但前提是读者看到第三个数字。</p>
+
+    <p><strong>② 桥接水一个都没通过。</strong>这是负结果，而且是可发表的负结果：在这个体系、这个时长下，水桥不是稳定结构特征。</p>
+
+    <p><strong>③ 胺–天冬氨酸的占据率在三个重复里从 0.33 到 0.61，差近一倍。</strong></p>
+
+    <div class="okbox">
+      <p><strong>这个项目真实产出的，是一条可用的经验法则：</strong>同样一条氢键，在 50 ns × 3 的采样下占据率可以差一倍。所以「某条氢键稳定存在」这句话，在单次模拟里是说不出口的。</p>
+      <p>这条经验在两个月后被用上：pilot 的 Reproducibility 检查发现，同一个配体同一构象重复对接，分数中位差 0.164 kcal/mol，只有 36% 落在 0.1 以内。<strong>两个不同尺度、不同方法，给出同一类警告。</strong></p>
+    </div>
+
+    <h4>这个项目确立了什么</h4>
+    <ul>
+      <li>这套膜体系 + 接触判定流程<strong>可以</strong>跑通，3 × 50 ns 在这台机器上可行。</li>
+      <li>胺–Asp121 与两个酚羟基–丝氨酸是持续接触；桥接水不是。</li>
+      <li>接触占据率在重复之间波动很大，单次模拟不足以支撑「稳定」的表述。</li>
+    </ul>
+
+    <h4>没有确立什么</h4>
+    <ul>
+      <li><strong>不是人 β2-AR</strong>，不能直接迁移到 β2 的结论。</li>
+      <li><strong>不是亲和力。</strong>RMSD 平稳、配体留在口袋里，都不等于结合更强。</li>
+      <li>不比较任何两个配体。体系里只有一个配体。</li>
+      <li>50 ns 太短，看不到慢构象变化；仓库里 <code>what_50ns_does_not_show.md</code> 专门写这一点。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>3 · β2-AR 系综对接（2026 年 10 月主线）</h2>
+
+<div class="proj">
+  <div class="proj-head">
+    <div class="n">PROJECT 03</div>
+    <h3>用五个晶体构象去回答「柔性」，然后发现柔性不止在配体</h3>
+    <div class="when">2026-07 → 10 · rrerax/Beta2AR_SupervisedEnOpt_Screening</div>
+  </div>
+  <div class="proj-body">
+
+    <div class="qbox">
+      <b>要回答的问题</b>
+      起点是 EnOpt 的思路：既然对接受配体柔性干扰，那就让受体换几个姿态、多次对接，再学一个组合方式。这个思路在 GPCR 上可行吗？<br>
+      <span class="small">出发时的隐含假设：配体是柔性的，口袋是刚性的。跑完才发现这个假设本身有问题——GPCR 的口袋也在动。</span>
+    </div>
+
+    <h4>规模</h4>
+    <div class="stats">
+      <div class="stat"><b>30,000</b><span>输入 ChEMBL 配体</span></div>
+      <div class="stat"><b>29,865</b><span>准备完成</span></div>
+      <div class="stat"><b>5</b><span>受体构象</span></div>
+      <div class="stat"><b>149,325</b><span>完成的对接</span></div>
+    </div>
+
+    <table>
+      <tr><th>conformation_id</th><th>PDB</th><th>状态</th><th>共晶配体</th></tr>
+      <tr><td>inactive_carazolol_2RH1</td><td>2RH1</td><td>非活性</td><td>CAU（卡维地洛）</td></tr>
+      <tr><td>inactive_carazolol_5D5A</td><td>5D5A</td><td>非活性</td><td>CAU</td></tr>
+      <tr><td>active_gs_complex_3SN6</td><td>3SN6</td><td>活性（G 蛋白复合物）</td><td>P0G</td></tr>
+      <tr><td>active_bi167107_4LDE</td><td>4LDE</td><td>活性</td><td>P0G</td></tr>
+      <tr><td>active_hbi_4LDL</td><td>4LDL</td><td>活性</td><td>XQC</td></tr>
+    </table>
+
+    <h4>监督排序（Stage 2）</h4>
+    <table>
+      <tr><th>方法</th><th class="num">AUROC</th><th class="num">EF 1%</th><th class="num">EF 5%</th></tr>
+      <tr class="hl"><td>EnOpt（监督，OOF）</td><td class="num">0.6647</td><td class="num">4.167</td><td class="num">2.50</td></tr>
+      <tr><td>系综均值</td><td class="num">0.5867</td><td class="num">0.000</td><td class="num">0.417</td></tr>
+      <tr><td>系综最优</td><td class="num">0.5333</td><td class="num">0.000</td><td class="num">0.000</td></tr>
+    </table>
+
+    <p class="small">注：均值与最优这两行曾因 Vina 分数方向弄反而被误报为 0.4133 / 0.4667（低于随机）。修正后为 0.5867 / 0.5333。两对数字之和为 1，是纯符号翻转的特征。学习模型本身不受影响（XGBoost 会自己推断方向）。</p>
+
+    <h4>然后做了五项检查，每一项都削掉一点结论</h4>
+
+    <table>
+      <tr><th>检查</th><th>做法</th><th>结果</th></tr>
+      <tr><td>① 尺寸校正</td><td>把 logP 差压掉，再看模型是否还有优势</td><td>信号从 0.665 掉到约 0.58，<strong>没过门槛</strong></td></tr>
+      <tr><td>② 采样对照</td><td>exhaustiveness 4→8，num_modes 3→20</td><td><strong>两个指标都下降</strong>：搜得更狠不等于更准</td></tr>
+      <tr><td>③ 化学审阅</td><td>PAINS / Brenk 过滤 + 骨架聚类 + 与已知活性物的 Tanimoto</td><td>200 个里 90 个被 PAINS/Brenk 标记；143 个 Butina 簇、166 个骨架</td></tr>
+      <tr><td>④ 逐构象贡献</td><td>不用均值，每次只用一个构象</td><td><strong>4LDE 单独就达到或超过均值</strong></td></tr>
+      <tr><td>⑤ 胺质子化</td><td>pH 7.4 下把碱性脂肪胺质子化后重跑</td><td>CHEMBL776 排名 14,360、CHEMBL434 排名 14,362 / 14,586，<strong>仍然垫底</strong></td></tr>
+    </table>
+
+    <h4>十月得到的三个具体数字</h4>
+
+    <table>
+      <tr><th>信号</th><th class="num">AUROC</th><th class="num">EF 1%</th></tr>
+      <tr><td>logP 单独（无对接、无模型）</td><td class="num">0.738</td><td class="num">1.94</td></tr>
+      <tr><td>五构象对接均值</td><td class="num">0.719</td><td class="num">1.94</td></tr>
+      <tr><td>4LDE 单独</td><td class="num">0.725</td><td class="num">2.43</td></tr>
+    </table>
+
+    <div class="errbox">
+      <p><strong>这三个数字放在一起，就是这个项目第一次真正的挫败。</strong></p>
+      <p>一个描述符、零次对接、零训练，得到的 AUROC 与 15 万次对接的平均值相同（0.738 vs 0.719），富集完全相同（1.94 vs 1.94）。</p>
+      <p>所以「对接筛选有效」这句话在这个池子上是空的——它测出的主要是「活性物比诱饵更不油腻」（活性物 logP 中位 3.00，诱饵 1.91）。</p>
+    </div>
+
+    <h4>这个项目确立了什么</h4>
+    <ul>
+      <li>五构象系综在<b>平均</b>这个用法上，不比单独一个 4LDE 好。</li>
+      <li>加大搜索强度（exhaustiveness / num_modes）反而降低两个指标。</li>
+      <li>在这个验证池上，对接分数与 logP 高度混淆，不能归因于对接。</li>
+    </ul>
+
+    <h4>没有确立什么</h4>
+    <ul>
+      <li><strong>不能说「对接无用」。</strong>只能说这个池子无法把对接的贡献与 logP 分开。</li>
+      <li>没有实验数据，所以任何「命中率」都无从谈起。</li>
+      <li>5 个构象是晶体结构，不是溶液中的构象系综。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>4 · β2-AR 基准有效性（2026 年 12 月 1 日）</h2>
+
+<div class="proj">
+  <div class="proj-head">
+    <div class="n">PROJECT 04</div>
+    <h3>如果考卷有问题，那分数到底说明了什么</h3>
+    <div class="when">2026-12-01 · 主仓库 followup_2026-12-01 + 伴生仓库 Beta2AR_benchmark_validity</div>
+  </div>
+  <div class="proj-body">
+
+    <div class="qbox">
+      <b>要回答的问题</b>
+      12 月 1 日的考试在 178 和 702 个分子的池上因为「top 1% 不足 10 个」而算术性地停住了——从来没真正测过模型。那么把池子放大到能承载规则之后，预注册规则会给一个判定，还是又一个算术停止？<br>
+      <span class="small">关键：不动任何常数。卡钳、每活性最多几个阴性、四个方法、超参、通过规则、MIN_TOP1 = 10，全部不变。</span>
+    </div>
+
+    <h4>做法：只加一个阴性池，零新对接</h4>
+
+    <p>新池 <code>library_property_matched</code> 的阴性是<strong>已经对接过的</strong> ChEMBL 库非活性物，用同一套卡钳匹配，但去掉「同骨架」要求。<strong>没有跑任何新的对接。</strong></p>
+
+    <table>
+      <tr><th>池</th><th class="num">活性</th><th class="num">阴性</th><th class="num">分子</th><th class="num">top-1% 名额</th><th>可评估</th><th>判定</th></tr>
+      <tr><td>same_chemotype_library</td><td class="num">40</td><td class="num">138</td><td class="num">178</td><td class="num">1</td><td>否</td><td>未触及</td></tr>
+      <tr><td>dude_property_matched</td><td class="num">141</td><td class="num">561</td><td class="num">702</td><td class="num">7</td><td>否</td><td>未触及</td></tr>
+      <tr class="hl"><td>library_property_matched</td><td class="num">203</td><td class="num">993</td><td class="num">1196</td><td class="num">11</td><td><strong>是</strong></td><td><strong>不通过</strong></td></tr>
+    </table>
+
+    <h4>结果（10 个种子，seed 42）</h4>
+    <table>
+      <tr><th>方法</th><th class="num">AUROC</th><th class="num">95% CI</th><th class="num">EF 1%</th><th class="num">EF 5%</th></tr>
+      <tr><td>五分数系综（OOF）</td><td class="num">0.5616</td><td class="num">0.517–0.606</td><td class="num">2.46</td><td class="num">1.28</td></tr>
+      <tr><td>描述符 MW+logP+HA（OOF）</td><td class="num">0.4310</td><td class="num">0.389–0.473</td><td class="num">0.99</td><td class="num">0.89</td></tr>
+      <tr class="hl"><td><strong>4LDE 单独</strong></td><td class="num"><strong>0.5835</strong></td><td class="num">0.539–0.628</td><td class="num">0.49</td><td class="num">1.18</td></tr>
+      <tr><td>定向五构象均值</td><td class="num">0.5527</td><td class="num">0.508–0.597</td><td class="num">0.00</td><td class="num">0.59</td></tr>
+    </table>
+
+    <h4>四条结论，每一条都在削弱前一版</h4>
+
+    <div class="warnbox">
+      <p><strong>① 系综仍然失败，而且原因不是算术。</strong>它在 10 个种子里 <strong>0 个</strong>打赢 4LDE 单独（0.582 vs 0.584）。一个构象就够了，在四倍大的池子上复现。</p>
+      <p><strong>② 描述符基线低于随机（0.421）。</strong>所以「打赢描述符模型」在这个池上不构成能力证据。规则里唯一有信息量的比较是 4LDE，而那一条输了。</p>
+      <p><strong>③ 「排序跟随 logP」这个说法太强。</strong>卡钳窗口内原始 logP 掉到 0.507（即随机），而 4LDE 在同一个池里保持 0.584。<strong>亲脂性在窗口外抬高分数，在窗口内不再起作用。</strong></p>
+      <p><strong>④ 原来的验证池无法把任何东西归因给对接。</strong>206 / 2,978 池上 logP 单独 0.738、EF1% 1.94，对接均值 0.719、1.94，三描述符模型 0.785–0.800。所以十月的「top-1% 富集翻倍」在算术上是对的，在归因上是空的。</p>
+    </div>
+
+    <h4>修正的一个自身错误</h4>
+
+    <p>Stage-2 的共识基线在 <code>docs/final_run_summary.md</code> 里用反了的 Vina 方向计算，所以被报成低于随机（0.4133 / 0.4667）。正确值是 <strong>0.5867 / 0.5333</strong>。两对数字之和恰为 1，是纯符号翻转的特征。脚本 <code>06_train_supervised_enopt.py</code> 已修正，基线行已重写。<strong>实际效果是让 Stage-2 的差距从 0.25 变成 0.08，也就是进一步削弱 Stage 2，而不是挽救它。</strong></p>
+
+    <h4>这个项目确立了什么</h4>
+    <ul>
+      <li>预注册规则在足够大的池子上<strong>能给出判定</strong>，而不是算术停止。</li>
+      <li>五分数系综在可评估池上<strong>明确不通过</strong>。</li>
+      <li>原验证池的「成功」是 logP 可分的产物，不是对接的信息。</li>
+    </ul>
+
+    <h4>没有确立什么</h4>
+    <ul>
+      <li>新池的阴性是<strong>无标签</strong>的库分子，不是测过的非活性物。通过与否都只是关于「匹配性质范围内的排序」。</li>
+      <li>仍然是单靶点、单评分函数（Vina）。</li>
+      <li>仍然没有实验数据。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>5 · β2-AR 接触特征与采购面板（2026 年 12 月 8–9 日）</h2>
+
+<div class="proj">
+  <div class="proj-head">
+    <div class="n">PROJECT 05</div>
+    <h3>换输入能赢吗——试了，通过了，然后被自己的检查推翻</h3>
+    <div class="when">2026-12-08 → 09 · 主仓库 followup_2026-12-08_discovery + followup_2026-12-01/contact_features</div>
+  </div>
+  <div class="proj-body">
+
+    <div class="qbox">
+      <b>要回答的问题（两个，分开做的）</b>
+      <strong>A.</strong> 一个计算上的「优先级排序」要变成本文意义上的「发现」，还差什么？——这个问题导向采购面板。<br>
+      <strong>B.</strong> 十二月的结论是在<strong>输入是 5 个对接分数</strong>的条件下得到的。如果输入换成 44 个接触特征，会不会赢？——这个问题导向 pilot。
+    </div>
+
+    <h3>A · 采购面板：一份可以下单的名单</h3>
+
+    <h4>先确认卡点在哪</h4>
+
+    <p>把「可接受的结果」拆成四条可检查的标准，然后逐条量现有的榜单：</p>
+
+    <table>
+      <tr><th>标准</th><th>含义</th><th>前 200 的结果</th></tr>
+      <tr><td>① 买得到</td><td>有供应商货号</td><td><strong>0 / 23</strong></td></tr>
+      <tr><td>② 对 β2 未测过</td><td>不在 ChEMBL 里算 β2 配体</td><td>23 / 23 ✅</td></tr>
+      <tr><td>③ 化学上站得住</td><td>无 PAINS/Brenk、类药区间、带碱性胺</td><td>23 / 23 ✅</td></tr>
+      <tr><td>④ 能用一句话说清怎么证伪</td><td>一个测定、一个浓度、一个判据、一个价钱</td><td>可以做</td></tr>
+    </table>
+
+    <div class="errbox">
+      <p><strong>卡死在第一条，而且是全灭。</strong>23 个里 22 个在 PubChem 上没有任何供应商条目，1 个有条目但布尔值为 false。这个检查先在阿司匹林和普萘洛尔上验证过（都返回 true），所以 0 是测量结果，不是解析器坏了。全库 3,668 个通过化学筛选的分子也扫过：<strong>3,664 个查明，0 个可购买</strong>（4 个网络错误单独计）。</p>
+      <p>原因写在数据里：全部 30,000 行的 <code>source</code> 都是 <code>ChEMBL37_chemreps</code>——<strong>别人为发论文合成的化合物，不是目录库存品。</strong>卡点在上游，不在模型。</p>
+    </div>
+
+    <h4>换库：Enamine GPCR Library</h4>
+
+    <div class="stats">
+      <div class="stat"><b>14,586</b><span>五构象全部打分</span></div>
+      <div class="stat"><b>1,713</b><span>通过化学筛选</span></div>
+      <div class="stat"><b>970</b><span>独立骨架</span></div>
+      <div class="stat"><b>50</b><span>面板（≤2/骨架）</span></div>
+    </div>
+
+    <p>筛选规则与 ChEMBL 审计完全相同，故两者可比。50 个分子全部在 Enamine 官方目录中查到记录（45 个骨架）。</p>
+
+    <h4>排序必须先纠正，而纠正可以验证</h4>
+
+    <p>十月那次筛选把 CHEMBL434 与 CHEMBL776（两个已知 β2 激动剂）排到 14,586 名里的第 <strong>14,360 和 14,362 位</strong>，垫底。它们分别是 211 和 167 Da，而库里中位数 337 Da，Vina 奖励接触数。</p>
+
+    <table>
+      <tr><th>选择器</th><th class="num">CHEMBL434</th><th class="num">CHEMBL776</th></tr>
+      <tr><td>原始五构象均值</td><td class="num">14,362</td><td class="num">14,360</td></tr>
+      <tr><td>原始 ÷ 重原子数</td><td class="num">39</td><td class="num">38</td></tr>
+      <tr><td>共识（五构象取最小）</td><td class="num">13,991</td><td class="num">14,147</td></tr>
+      <tr class="hl"><td>共识 ÷ 重原子数</td><td class="num">13</td><td class="num">23</td></tr>
+      <tr><td>对 logP + 重原子数回归取残差</td><td class="num">9,521</td><td class="num">9,492</td></tr>
+    </table>
+
+    <div class="warnbox">
+      <strong>这个检查很弱，必须当弱证据读。</strong>两个参照物不足以验证一个选择器；而且它们本来就是库里最小的分子，按尺寸归一几乎必然会抬高它们。它排除的是相反的失效模式，不是技能证据。
+    </div>
+
+    <h4>真正的结果：不是分数，是接触</h4>
+
+    <p>50 × 5 = 250 个 pose 是十月留下的，<strong>零新对接</strong>。</p>
+
+    <div class="stats">
+      <div class="stat"><b>32/50</b><span>五个构象全部接触 Asp113</span></div>
+      <div class="stat"><b>15/50</b><span>任一构象触及 Ser203</span></div>
+      <div class="stat"><b>6/50</b><span>任一构象触及 Ser207</span></div>
+      <div class="stat"><b>2/50</b><span>同一 pose 三联体齐全</span></div>
+    </div>
+
+    <h4>两个三联体候选</h4>
+    <table>
+      <tr><th>目录号</th><th class="num">MW</th><th class="num">cLogP</th><th>三联体出现在</th></tr>
+      <tr class="hl"><td><strong>Z46204314</strong></td><td class="num">316.4</td><td class="num">1.17</td><td><strong>4LDE、4LDL、3SN6</strong>（三个构象）</td></tr>
+      <tr><td>Z46173896</td><td class="num">277.4</td><td class="num">1.46</td><td>3SN6（单构象）</td></tr>
+    </table>
+
+    <h4>物理合法性</h4>
+
+    <p>PoseBusters（config <code>dock</code>）跑全部 250 个 pose，受体作为条件分子：<strong>250/250 通过全部测试，50/50 个分子在五个构象全部合法</strong>。体积重叠平均 0.004，没有一个 pose 产生穿插。</p>
+
+    <div class="okbox">
+      <p><strong>这个检查验证过是灵敏的，不是空过。</strong>把同一个 pose 绕质心拉伸三倍，立刻有五个测试失败：<code>bond_lengths</code>、<code>bond_angles</code>、<code>internal_energy</code>、<code>minimum_distance_to_protein</code>、<code>volume_overlap_with_protein</code>。</p>
+      <p>但它证明的是这些 pose 是<b>合法排布</b>，不是<b>正确结合模式</b>。</p>
+    </div>
+
+    <h3>B · Pilot：预注册的「换输入」检验</h3>
+
+    <h4>设计（为什么这样设计）</h4>
+
+    <p>核心逻辑是一次<strong>归零</strong>：把 logP、MW、重原子数的组间差压到接近 0，让三个描述符没有任何可学的东西，这样「打赢描述符」才不是废话。</p>
+
+    <table>
+      <tr><th>参数</th><th>值</th><th>理由</th></tr>
+      <tr><td>样本</td><td>100 活性 + 100 配对阴性</td><td>1,000 次对接决定要不要花 15,420 次</td></tr>
+      <tr><td>匹配</td><td>1 阴性 / 1 活性，logP ±0.15，MW ±30 Da，HBD/HBA ±1，电荷相等</td><td>第一版独立抽的 logP 差 +0.588（p=0.008），带这种失衡跑，负结果不可解释</td></tr>
+      <tr><td>匹配后</td><td>logP 差 <strong>0.003</strong>，MW 差 <strong>3 Da</strong></td><td></td></tr>
+      <tr><td>四模型</td><td>B1 五分数 / B2 44 接触 / B3 合并 / B4 三描述符</td><td><strong>B4 是真正的对手</strong>，放进来而不是事后补</td></tr>
+      <tr><td>切分</td><td>Bemis–Murcko 骨架分组，5 折，10 个外层种子</td><td>测试集不含训练集化学型</td></tr>
+      <tr><td>分类器</td><td>L2 逻辑回归，含标准化</td><td>次要检查用 XGBoost depth 3</td></tr>
+      <tr><td>判定</td><td>P1 赢 B1、P2 赢 B4（各 ≥8/10 种子，超一个标准误）；P3 top 5% 富集</td><td>top 5% 而非 1%：200 个里 top 1% 只有 2 个</td></tr>
+    </table>
+
+    <h4>Stage A：对接</h4>
+    <div class="stats">
+      <div class="stat"><b>1,000 / 1,000</b><span>对接全部成功</span></div>
+      <div class="stat"><b>20,538 s</b><span>约 5.7 小时，4 线程</span></div>
+      <div class="stat"><b>0.164</b><span>重复跑的中位 \|Δ分数\| kcal/mol</span></div>
+      <div class="stat"><b>36.1%</b><span>落在 0.1 kcal/mol 以内</span></div>
+    </div>
+
+    <div class="note">
+      <strong>复现性本身是一个结果。</strong>Vina 在这台机器上、固定种子，重复跑同一个配体同一构象，中位差 0.164 kcal/mol。偏差可忽略（+0.019），但散度不小。<strong>任何「这个配体比那个好 0.2 kcal/mol」的说法都在方法分辨率之下。</strong>
+    </div>
+
+    <h4>Stage B：判定通过</h4>
+
+    <table>
+      <tr><th>模型</th><th class="num">AUROC</th><th class="num">EF 5%</th></tr>
+      <tr><td>B1 五个对接分数</td><td class="num">0.6109</td><td class="num">1.50</td></tr>
+      <tr class="hl"><td>B2 44 个接触特征</td><td class="num"><strong>0.8400</strong></td><td class="num">1.92</td></tr>
+      <tr><td>B3 合并 49 个</td><td class="num">0.8344</td><td class="num">1.96</td></tr>
+      <tr><td>B4 三个描述符</td><td class="num">0.3844</td><td class="num">0.50</td></tr>
+    </table>
+
+    <p>P1 <strong>10/10</strong>、P2 <strong>10/10</strong>、P3 9/10 与 10/10。<strong>判定：pass。</strong></p>
+
+    <h4>然后是三轮检查</h4>
+
+    <h4>第一轮：置换对照</h4>
+
+    <table>
+      <tr><th>对照</th><th class="num">零假设均值</th><th class="num">p95</th><th class="num">最大</th><th class="num">真实值</th><th class="num">p</th></tr>
+      <tr><td>C1 全局打乱标签</td><td class="num">0.4947</td><td class="num">0.5932</td><td class="num">0.6180</td><td class="num">0.8400</td><td class="num">&lt;0.001</td></tr>
+      <tr><td>C2 骨架块打乱</td><td class="num">0.5041</td><td class="num">0.5860</td><td class="num">0.6945</td><td class="num">0.8400</td><td class="num">&lt;0.001</td></tr>
+    </table>
+
+    <div class="warnbox">
+      <strong>第一版对照是坏的，必须记下来。</strong>在 scaffold 内部打乱标签，给出零假设均值 0.838 vs 真实 0.840——看起来把结果彻底摧毁了。但它在测量自己：<strong>200 个分子里 150 个位于单分子 scaffold 上</strong>，打乱对四分之三的分子完全不改变标签。这个对照被报告为无效，而不是悄悄丢掉。
+    </div>
+
+    <h4>第二轮：vina-rescore 启发的尺寸去相关诊断</h4>
+
+    <table>
+      <tr><th></th><th class="num">vs logP</th><th class="num">vs MW</th><th class="num">vs 重原子</th><th class="num">vs TPSA</th></tr>
+      <tr class="hl"><td>接触模型</td><td class="num">−0.014</td><td class="num">−0.001</td><td class="num">−0.000</td><td class="num">−0.220</td></tr>
+      <tr><td>五分数对接均值</td><td class="num">+0.502</td><td class="num">+0.508</td><td class="num">+0.587</td><td class="num">+0.245</td></tr>
+    </table>
+
+    <p>接触模型 vs logP：ρ = −0.014，95% CI [−0.155, +0.125]（2,000 次 bootstrap）。<strong>这两个数字与 vina-rescore 报告的（+0.51 / −0.07）几乎一样，而那个项目与本项目无关，用的是 CDK2。</strong></p>
+
+    <p>这一步的意义：pilot 的 0.840 <strong>有可能</strong>只是同一个尺寸混杂换了说法。检查说不是。</p>
+
+    <h4>第三轮：归因，然后结果是假的</h4>
+
+    <div class="errbox">
+      <p><strong>面板按 logP、MW、重原子数匹配了，但没有按药效团匹配。</strong></p>
+      <div class="stats" style="margin:14px 0 10px">
+        <div class="stat"><b>100/100</b><span>活性带碱性胺</span></div>
+        <div class="stat"><b>54/100</b><span>阴性带碱性胺</span></div>
+        <div class="stat"><b>3.2e-17</b><span>Fisher 精确检验</span></div>
+        <div class="stat"><b>0.711</b><span>仅「有无碱性胺」的 AUROC</span></div>
+      </div>
+      <p><strong>一个子结构查询、不需要任何结构信息，就能到 0.711。</strong>这是十二月那个错误换了一个维度：logP 控住了，碱性胺没控。</p>
+    </div>
+
+    <p>把所有基线重算在同一批 <strong>154 个带碱性胺的分子</strong>上：</p>
+
+    <table>
+      <tr><th>模型</th><th class="num">全池 200</th><th class="num">仅胺携带者 154</th></tr>
+      <tr class="hl"><td>B1 五个对接分数</td><td class="num">0.611</td><td class="num"><strong>0.7685</strong></td></tr>
+      <tr class="hl"><td>B2 44 个接触特征</td><td class="num">0.840</td><td class="num"><strong>0.7685</strong></td></tr>
+      <tr><td><code>p_ASP113</code> 单个二值特征</td><td class="num">0.744</td><td class="num">0.7650</td></tr>
+      <tr><td>4LDE 单独</td><td class="num">0.603</td><td class="num">0.5471</td></tr>
+      <tr><td>三个描述符</td><td class="num">0.384</td><td class="num">0.4329</td></tr>
+      <tr><td>胺标记单独</td><td class="num">0.711</td><td class="num">0.4876（必然恒等）</td></tr>
+    </table>
+
+    <div class="errbox">
+      <p><strong>接触特征 − 对接分数 = +0.0000。</strong></p>
+      <p>两个不同的输入、两个不同的分类器，落在同一个小数点后四位。这不是「接近」，是两个方法收敛到同一个比特上——也就是 <code>p_ASP113</code> 所测的那一个（0.7650 几乎是全部）。</p>
+      <p><strong>所以预注册规则通过的那个池子，含有一个规则本身没有控制的混杂。</strong>规则精确地做了它被写下来要做的事；它没有被写成去防「池子本身被某个配体属性可分」，因为当时面板被相信是匹配过的。</p>
+    </div>
+
+    <h4>留一法：44 个特征里，去掉 29 个会变好或不变</h4>
+
+    <table>
+      <tr><th>特征</th><th class="num">单独 AUROC</th><th class="num">去掉后</th><th class="num">降幅</th></tr>
+      <tr><td><code>hydrophobic_fraction</code></td><td class="num">0.590</td><td class="num">0.795</td><td class="num">+0.045</td></tr>
+      <tr><td><code>n_ILE309</code></td><td class="num">0.551</td><td class="num">0.831</td><td class="num">+0.009</td></tr>
+      <tr><td><code>p_ASP113</code></td><td class="num">0.740</td><td class="num">0.833</td><td class="num">+0.007</td></tr>
+      <tr><td><code>polar_pairs</code></td><td class="num">0.626</td><td class="num">0.833</td><td class="num">+0.007</td></tr>
+    </table>
+
+    <p><strong>贡献最大的不是任何残基接触，而是 <code>hydrophobic_fraction</code>（一个整体比例）——而这个特征恰好也是让跨库迁移失败的那一个。</strong>两件独立的事指向同一个特征，而它跟结合几何无关。</p>
+
+    <h4>手工残基列表：对了 5 个，漏了第 2 名</h4>
+
+    <table>
+      <tr><th>残基</th><th class="num">最高 F</th><th>在手工列表里</th><th>备注</th></tr>
+      <tr class="hl"><td>ASP113</td><td class="num">49.7</td><td>是</td><td>药效团锚点</td></tr>
+      <tr class="hl"><td><strong>PHE290</strong></td><td class="num"><strong>45.2</strong></td><td><strong>否</strong></td><td>第二强，从未被手工选中；芳香笼的一部分</td></tr>
+      <tr><td>SER203</td><td class="num">38.1</td><td>是</td><td></td></tr>
+      <tr><td>SER207</td><td class="num">38.0</td><td>是</td><td></td></tr>
+      <tr><td>SER204</td><td class="num">26.6</td><td>是</td><td></td></tr>
+      <tr><td>ASN312</td><td class="num">16.0</td><td>是</td><td></td></tr>
+      <tr><td>VAL114</td><td class="num">16.0</td><td>否</td><td></td></tr>
+      <tr><td>TRP109</td><td class="num">0.40</td><td>是</td><td><strong>完全无信号</strong>，却带着非零模型权重</td></tr>
+    </table>
+
+    <h4>两个顺便得到的结果（零对接成本）</h4>
+
+    <p><strong>多种 pose 聚合：均值本来就是对的。</strong></p>
+
+    <table>
+      <tr><th>聚合方式</th><th class="num">AUROC</th></tr>
+      <tr class="hl"><td>均值（原选择）</td><td class="num">0.8400</td></tr>
+      <tr><td>堆叠 220 列</td><td class="num">0.8108</td></tr>
+      <tr><td>max</td><td class="num">0.7724</td></tr>
+      <tr><td>min</td><td class="num">0.7176</td></tr>
+      <tr><td>std</td><td class="num">0.7055</td></tr>
+    </table>
+
+    <p><strong>这和对接分数相反</strong>——对接分数里取最小比均值好（0.5805 vs 0.5527）。原因合理：Vina 分数是单一量，它的「五选一最优」有意义；接触计数本身就是聚合量，取最差会被一个坏 pose 支配。</p>
+
+    <h4>这个项目最终确立了什么</h4>
+
+    <div class="okbox">
+      <ol>
+        <li><strong><code>p_ASP113</code> 是真的。</strong>在胺携带者内部 Fisher p = 1e-4，单特征 0.765，而 44 个特征 0.7685。</li>
+        <li><strong>对接分数其实有可用信号（0.7685），比十二月读到的 0.611 高。</strong>那个更低的数字也是在有胺混杂的池上测的——这是一个反转。</li>
+        <li><strong>另外 43 个接触特征不加分。</strong>去掉 29 个会变好或不变。</li>
+        <li><strong>手工残基列表对了 5/6，漏了 PHE290。</strong>TRP109 应删除。</li>
+        <li><strong>250/250 个 pose 物理合法</strong>，且检查被验证过是灵敏的。</li>
+        <li><strong>有一个分子（Z46204314）可以下单、可测、有三构象的结构学主张。</strong></li>
+      </ol>
+    </div>
+
+    <h4>没有确立什么</h4>
+    <ul>
+      <li><strong>没有任何实验数据。</strong>100 个活性 vs 100 个无标签库分子是判别任务，不是筛选。这个面板里没有一个分子被测过。</li>
+      <li><strong>不能说接触特征优于对接分数。</strong>在匹配子集上完全打平。</li>
+      <li><strong>不能说「44 个特征有效」。</strong>有效的是一个比特。</li>
+      <li>15,420 次对接的扩展<strong>没有启动</strong>，而且按原设计不该启动——那样建的池子约 85% 的 AUROC 会花在测一个不需要对接的配体属性上。它需要阴性分子带碱性胺但放不到 Asp113。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>6 · 贯穿四个项目的一条线</h2>
+
+<p>把四个项目放在一起看，有一个反复出现的结构：</p>
+
+<div class="tl">
+  <div class="tl-item">
+    <div class="d">FtsZ</div>
+    <div class="t">加了一层系综加权，排序没变</div>
+    <div class="x">加权与均值的相关性到小数点后三位相同（BP1 0.527 vs 0.527，BP2 0.802 vs 0.804）。<strong>多一层方法，零个新结论。</strong></div>
+  </div>
+  <div class="tl-item">
+    <div class="d">火鸡 β1-AR</div>
+    <div class="t">同一条氢键，重复之间占据率差一倍</div>
+    <div class="x">OAB–Ser211 在三个重复里是 0.233 / 0.243 / 0.004。<strong>单次模拟说不出「稳定」。</strong></div>
+  </div>
+  <div class="tl-item">
+    <div class="d">β2 十月</div>
+    <div class="t">15 万次对接，被一个描述符追平</div>
+    <div class="x">logP 单独 0.738 / EF 1.94，五构象均值 0.719 / 1.94。<strong>模型测的是化合物油腻度，不是结合。</strong></div>
+  </div>
+  <div class="tl-item">
+    <div class="d">β2 十二月</div>
+    <div class="t">把池子放大，判定变成明确不通过</div>
+    <div class="x">系综 0/10 种子打赢 4LDE 单独。而同一个月还发现：Stage-2 基线报反了方向，让差距从 0.25 变 0.08，也就是<strong>进一步削弱</strong>而不是挽救。</div>
+  </div>
+  <div class="tl-item">
+    <div class="d">β2 十二月底</div>
+    <div class="t">预注册通过，然后被自己的归因推翻</div>
+    <div class="x">0.840 → 胺匹配后 0.7685，与对接分数<strong>完全相同</strong>。而 pilot 的设计本身就是为了排除混杂——它排除了自己想到的那个（logP），没排掉没想到的那个（碱性胺）。</div>
+  </div>
+</div>
+
+<div class="note">
+  <p><strong>这条线可以概括成一句话：每一个项目里，最先被测量到的都是代理指标的偏误，而不是它想测的那个东西。</strong></p>
+  <p>FtsZ：测到的是口袋松紧，不是化合物好坏。<br>
+  火鸡：测到的是采样波动，不是接触稳定性。<br>
+  β2 十月：测到的是亲脂性，不是对接能力。<br>
+  β2 十二月底：测到的是有没有碱性胺，不是胺有没有碰到 Asp113。</p>
+  <p><strong>四个项目、四种方法、四个尺度，同一个失效模式。</strong></p>
+</div>
+
+<h3>到目前为止真正站得住的结论</h3>
+
+<table>
+  <tr><th>结论</th><th>证据</th><th>强度</th></tr>
+  <tr>
+    <td>对接与接触特征在这个规模上携带<strong>同一个</strong>信号，就是「胺有没有放到 Asp113 上」</td>
+    <td>匹配子集上两者都是 0.7685；<code>p_ASP113</code> 单特征 0.7650</td>
+    <td>强</td>
+  </tr>
+  <tr>
+    <td>DUD-E / 无过滤 ChEMBL 池上的富集不能归因给对接</td>
+    <td>logP 单独 0.738 vs 对接 0.719</td>
+    <td>强</td>
+  </tr>
+  <tr>
+    <td>任何富集面板必须先检查配体侧药效团，而不只是性质</td>
+    <td>胺标记单独 0.711；成本为一次子结构查询</td>
+    <td>强</td>
+  </tr>
+  <tr>
+    <td>五个晶体构象的均值不比 4LDE 单独好</td>
+    <td>可评估池上 0.5527 vs 0.5835，0/10 种子</td>
+    <td>强</td>
+  </tr>
+  <tr>
+    <td>刚性对接在这个输入规模上到顶了</td>
+    <td>换了 44 维输入、换了库、换了模型容量，都收敛到同一个比特</td>
+    <td>中——只在一个靶点、一个评分函数上测过</td>
+  </tr>
+  <tr>
+    <td>Z46204314 是可行的候选</td>
+    <td>三构象三联体、250/250 pose 合法、可下单</td>
+    <td>中——没有任何实验数据</td>
+  </tr>
+</table>
+
+<h3>下一步只有三个选项</h3>
+
+<table>
+  <tr><th>选项</th><th>能回答什么</th><th>成本</th></tr>
+  <tr>
+    <td><strong>发布修正后的结论</strong></td>
+    <td>对接和接触都只携带 Asp113 一位，都不超过 0.7685；胺匹配是任何富集面板的前置检查</td>
+    <td><strong>0</strong></td>
+  </tr>
+  <tr>
+    <td><strong>重建面板：阴性带碱性胺但放不到 Asp113</strong></td>
+    <td>在配体侧药效团受控的条件下，接触特征是否优于分数——唯一能真正检验假设的池子</td>
+    <td>面板工作 + 15,420 次对接（约 88 小时）</td>
+  </tr>
+  <tr>
+    <td><strong>买 Z46204314 做一次置换实验</strong></td>
+    <td>一个具体分子是否在 10 µM 下竞争 β2 放射性配体</td>
+    <td>约 $1,500–4,500</td>
+  </tr>
+</table>
+
+<p class="small">按原方案扩池（不重建面板）不应该做：约 85% 的 AUROC 会花在测一个不需要对接的配体属性上。</p>
+
+<hr>
+
+<h2>7 · 文件位置</h2>
+
+<table>
+  <tr><th>项目</th><th>仓库 / 路径</th><th>入口文档</th></tr>
+  <tr>
+    <td>FtsZ 重构</td>
+    <td><code>D:\repositories\_ftsZ_read</code></td>
+    <td><code>README.md</code>、<code>PROJECT_INDEX.md</code>、<code>docs/technical_report.md</code></td>
+  </tr>
+  <tr>
+    <td>火鸡 β1-AR MD</td>
+    <td>rrerax/turkey-beta1ar-2Y03-membrane-md</td>
+    <td><code>PROTOCOL.md</code>、<code>what_50ns_does_not_show.md</code>、<code>contact_result.json</code></td>
+  </tr>
+  <tr>
+    <td>β2 十月主线</td>
+    <td>rrerax/Beta2AR_SupervisedEnOpt_Screening</td>
+    <td><code>README.md</code>、<code>followup_2026-10-16/README.md</code></td>
+  </tr>
+  <tr>
+    <td>β2 十二月基准</td>
+    <td>同上 + rrerax/Beta2AR_benchmark_validity</td>
+    <td><code>followup_2026-12-01/exam_evaluable_2026-12-01/README.md</code>、<code>docs/calibration_2026-12-01.md</code></td>
+  </tr>
+  <tr>
+    <td>采购面板</td>
+    <td>同上 <code>followup_2026-12-08_discovery/</code></td>
+    <td><code>docs/purchase_panel_2026-12-08.md</code> 与 <code>.html</code></td>
+  </tr>
+  <tr>
+    <td>Pilot</td>
+    <td>同上 <code>followup_2026-12-01/contact_features/</code></td>
+    <td><code>docs/pilot_result_2026-12-09.md</code>、<code>pilot_verdict.json</code>、<code>pilot_amine_matched_baselines.csv</code></td>
+  </tr>
+  <tr>
+    <td>领域先例</td>
+    <td>同上 <code>docs/</code></td>
+    <td><code>prior_art_pose_ml_2026-12-08.html</code></td>
+  </tr>
+  <tr>
+    <td>过夜简报</td>
+    <td>同上 <code>docs/</code></td>
+    <td><code>overnight_2026-12-09.md</code></td>
+  </tr>
+</table>
+
+<p class="small" style="margin-top:34px">
+本文件所有数字取自仓库内的结果文件（CSV / JSON），不取自已发表文字或记忆。凡标「没有确立」的项目，都是原作者未能验证的部分。<br>
+生成 2026-12-09 · rrerax
+</p>
+
+</div>
+</body>
+</html>
