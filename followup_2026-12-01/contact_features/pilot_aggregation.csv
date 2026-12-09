@@ -1,0 +1,6 @@
+aggregation,auroc_mean,auroc_sd
+mean,0.84,0.0089
+stacked (220 cols),0.8108,0.0133
+max,0.7724,0.0139
+min,0.7176,0.0195
+std,0.7055,0.0189

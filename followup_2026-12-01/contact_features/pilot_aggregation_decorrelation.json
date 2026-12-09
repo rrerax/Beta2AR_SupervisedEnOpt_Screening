@@ -1,0 +1,49 @@
+{
+  "panel": 200,
+  "aggregation": [
+    {
+      "aggregation": "mean",
+      "auroc_mean": 0.84,
+      "auroc_sd": 0.0089
+    },
+    {
+      "aggregation": "stacked (220 cols)",
+      "auroc_mean": 0.8108,
+      "auroc_sd": 0.0133
+    },
+    {
+      "aggregation": "max",
+      "auroc_mean": 0.7724,
+      "auroc_sd": 0.0139
+    },
+    {
+      "aggregation": "min",
+      "auroc_mean": 0.7176,
+      "auroc_sd": 0.0195
+    },
+    {
+      "aggregation": "std",
+      "auroc_mean": 0.7055,
+      "auroc_sd": 0.0189
+    }
+  ],
+  "best_aggregation": "mean",
+  "spearman_vs_properties": {
+    "contact_model": {
+      "logp": -0.0141,
+      "mw": -0.0014,
+      "hac": -0.0005,
+      "tpsa": -0.2203
+    },
+    "docking_mean": {
+      "logp": 0.502,
+      "mw": 0.5076,
+      "hac": 0.5872,
+      "tpsa": 0.2446
+    }
+  },
+  "contact_vs_logp_ci95": [
+    -0.1553,
+    0.1249
+  ]
+}

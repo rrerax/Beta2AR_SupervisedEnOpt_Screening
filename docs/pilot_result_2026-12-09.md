@@ -161,7 +161,66 @@ direction: distance is a "smaller is better" quantity, so a value below 0.5 conf
 actives sit closer to Asp113 rather than contradicting it. Worth stating because
 0.29 in a table reads like a failure.
 
+## Two checks suggested by the field, run on data already on disk
+
+Both come from reading what other projects do, and neither cost a docking run.
+`pilot_aggregation_and_decorrelation.py`.
+
+### Multi-pose aggregation: the mean was already right, which is not what the docking scores do
+
+SCORCH2's README states that DUD-E cannot support multi-pose aggregation because it
+supplies one pose per compound. This repository has five contact vectors per
+molecule throughout and had only ever averaged them, without testing whether that
+was the right choice.
+
+| aggregation | AUROC | SD over seeds |
+|---|---:|---:|
+| **mean (the existing choice)** | **0.8400** | 0.0089 |
+| stacked, all 44 × 5 columns | 0.8108 | 0.0133 |
+| max across conformations | 0.7724 | 0.0139 |
+| min across conformations | 0.7176 | 0.0195 |
+| std across conformations | 0.7055 | 0.0189 |
+
+**The mean wins, and the minimum is second worst.** That is the opposite of the
+docking scores, where the minimum across conformations beat the mean (0.5805 against
+0.5527) and the mean was empty at the top of the list. The contrast has a plausible
+cause: a Vina score is a single quantity whose best-of-five is informative, while a
+contact count is already a small aggregate that averages sensibly and whose
+worst case is dominated by one bad pose. Stacking 220 columns on 200 molecules
+loses 0.03, which is the expected cost of 220 features on 200 rows.
+
+So the existing choice was correct, and now it is known rather than assumed.
+
+### Size decorrelation: the contact model escapes the confound the docking score has
+
+vina-rescore's headline claim is that its PLIF score is decorrelated from heavy-atom
+count (Spearman −0.07) while raw Vina is strongly correlated (+0.51). Applied here:
+
+| | vs logP | vs MW | vs heavy atoms | vs TPSA |
+|---|---:|---:|---:|---:|
+| **contact model** | **−0.014** | **−0.001** | **−0.000** | −0.220 |
+| five-score docking mean | **+0.502** | **+0.508** | **+0.587** | +0.245 |
+
+Contact model vs logP: ρ = −0.014, 95% CI [−0.155, +0.125], from 2,000 bootstrap
+resamples.
+
+**This is the independent reproduction of vina-rescore's result, and the numbers are
+almost identical to theirs** (+0.51 there, +0.502 to +0.587 here; −0.07 there,
+−0.014 here). Their project had no connection to this one and used a CDK2 benchmark.
+
+**What it changes.** The pilot's 0.840 could have been another size effect in a new
+costume — that is precisely the failure this repository has already made once. It is
+not: the contact model's score has essentially zero rank correlation with molecular
+size, while the docking score it replaces has +0.59. The pilot's result is therefore
+the first quantity measured in this project that is **not** explained by
+lipophilicity or mass.
+
+−0.220 against TPSA is the one non-zero correlation and is not a confound: polar
+surface area is chemically related to the polar contacts the model is built on, so a
+mild inverse relationship is the mechanism working, not a leak.
+
 ## Why this result cannot be applied to the purchase panel
+
 
 The natural next move after a pass is to rescore the 50-compound purchase panel
 with the contact model, since that panel is currently ordered by `le_consensus`, a
@@ -284,6 +343,6 @@ Both facts should be on the table before the 91 hours are committed.
 | `pilot_feature_discrimination.csv` | all 44 features ranked by p |
 | `pilot_features.csv`, `pilot_scores.csv` | Stage A outputs |
 | `finalize_pilot.py` | waits for a complete balanced panel, then runs Stage B |
-| `pilot_controls_v2.py` | C1, C2, and the per-feature attribution |
+| `pilot_aggregation_and_decorrelation.py` | multi-pose aggregation test and the size-decorrelation check |
 | `../../followup_2026-12-08_discovery/rescore_panel_with_contacts.py` | the cross-library transfer that failed |
 | `../../followup_2026-12-08_discovery/diagnose_contact_rank.py` | the decomposition that explains the failure |
