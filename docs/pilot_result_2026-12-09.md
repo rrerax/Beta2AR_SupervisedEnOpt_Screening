@@ -161,7 +161,124 @@ direction: distance is a "smaller is better" quantity, so a value below 0.5 conf
 actives sit closer to Asp113 rather than contradicting it. Worth stating because
 0.29 in a table reads like a failure.
 
+## Correction: the panel had an unmatched ligand-side pharmacophore
+
+Found while running the attribution below, and it changes how the 0.840 should be
+read. The panel was matched on logP, MW and heavy-atom count. **It was not matched on
+the pharmacophore.**
+
+| | count |
+|---|---:|
+| actives carrying a basic amine | **100 / 100** |
+| negatives carrying a basic amine | **54 / 100** |
+| Fisher exact | **p = 3.2e-17** |
+| AUROC of the amine flag alone, no structure at all | **0.730** |
+
+A single ligand-side substructure query reaches 0.730 on this panel. That is the same
+class of error this repository corrected in December, one dimension over: logP was
+controlled, the amine was not.
+
+**Restricting everything to the 154 molecules that do carry an amine**, where the
+confound has no variance left:
+
+| model | full panel (200) | amine-carriers only (154) |
+|---|---:|---:|
+| all 44 contact features | 0.8400 ± 0.0089 | **0.7685 ± 0.0142** |
+| `p_ASP113` alone | 0.7436 ± 0.0047 | **0.7650 ± 0.0045** |
+| `n_PHE290` alone | 0.7492 | 0.7159 ± 0.0049 |
+| three descriptors | 0.3844 ± 0.0320 | 0.4329 ± 0.0296 |
+
+**On the matched subset the 44-feature model and the single Asp113 bit are the same
+number**: 0.7685 against 0.7650, a gap of 0.0035 with per-seed SDs of 0.014 and 0.005.
+The model has one effective feature.
+
+So the honest decomposition of the headline is:
+
+| component | contribution |
+|---|---:|
+| ligand carries a basic amine at all | ~0.730 |
+| the pose puts that amine on Asp113 | +0.04 |
+| the other 43 contact features | **≈ 0.00** |
+
+**The verdict of the pre-registered rule is unchanged** — 0.7685 still beats the five
+docking scores at 0.611 and three descriptors at 0.433 on the matched subset, and
+`p_ASP113` shows a clean association (Fisher p = 1e-4 within amine carriers). What
+changes is the claim: this is not "44 contact features work", it is **"whether the
+amine reaches Asp113 works, and nothing else in the feature set adds to it."**
+
+## Per-feature attribution
+
+`pilot_attribution.py`, on the full pooled features.
+
+### Leave-one-out: 29 of 44 features contribute nothing or worse
+
+| feature | AUROC alone | AUROC without it | drop |
+|---|---:|---:|---:|
+| `hydrophobic_fraction` | 0.590 | 0.795 | **+0.045** |
+| `n_ILE309` | 0.551 | 0.831 | +0.009 |
+| `p_ASP113` | 0.740 | 0.833 | +0.007 |
+| `polar_pairs` | 0.626 | 0.833 | +0.007 |
+| `p_VAL114` | 0.401 | 0.834 | +0.006 |
+| `n_PHE290` | 0.749 | 0.836 | +0.004 |
+
+**Removing any of 29 features makes the model better or leaves it unchanged.** The
+largest single contributor is not a residue contact at all — it is
+`hydrophobic_fraction`, whose removal costs 0.045. That is a global ratio, not a
+pharmacophore feature, and it is also the feature that broke the cross-library
+transfer. Two independent observations now point at it.
+
+Take the leave-one-out and the amine correction together: **44 features, one effective
+bit, and the second-most-important term is a bulk property that does not transfer.**
+
+### Greedy forward selection reaches 0.88 — and that number should be distrusted
+
+| n | added | AUROC |
+|---:|---|---:|
+| 1 | `n_PHE290` | 0.7496 |
+| 2 | `p_ASP113` | 0.8154 |
+| 3 | `hydrophobic_fraction` | 0.8370 |
+| 4 | `n_SER203` | 0.8516 |
+| 5 | `d_TRP109` | 0.8607 |
+| 6 | `distinct_residues` | 0.8660 |
+| 12 | `p_SER207` | 0.8804 |
+
+Twelve features give 0.880, above the full set's 0.840. **This is selection performed
+on the same 200 molecules and the same folds it is evaluated on, so it is optimistic
+and cannot be quoted as an achieved AUROC.** It is useful only as evidence that the
+information is sparse: a dozen features reach the ceiling, and the other thirty-two
+are along for the ride.
+
+### Data-driven residue ranking against the hand-picked list
+
+ANOVA F over all 44 features, grouped by residue:
+
+| residue | best F | hand-picked | note |
+|---|---:|---|---|
+| ASP113 | 49.7 | yes | the pharmacophore anchor |
+| **PHE290** | **45.2** | **no** | second strongest, absent from the hand list |
+| SER203 | 38.1 | yes | |
+| SER207 | 38.0 | yes | |
+| SER204 | 26.6 | yes | |
+| ASN312 | 16.0 | yes | |
+| VAL114 | 16.0 | no | |
+| PHE289 | 13.9 | no | |
+| PHE193 | 12.3 | no | |
+| TYR308 | 11.2 | no | |
+| TYR316 | 10.1 | no | |
+| ILE309 | 2.8 | no | |
+| TRP109 | 0.40 | no | no signal at all |
+
+**The five hand-picked β2 residues rank 1st, 3rd, 4th, 5th and 6th.** The hand list was
+right about which residues matter. But `PHE290` at rank 2 was not on it, and it is the
+single best starting feature in forward selection. PHE290 is part of the aromatic
+cage near the orthosteric site, so this is chemically sensible, but it was not in the
+thirteen-residue list this project chose by reading the literature.
+
+`TRP109` produces F = 0.40, i.e. no signal, and carries a non-zero model weight. It
+should be dropped.
+
 ## Two checks suggested by the field, run on data already on disk
+
 
 Both come from reading what other projects do, and neither cost a docking run.
 `pilot_aggregation_and_decorrelation.py`.
@@ -329,7 +446,33 @@ files — `work/docking` no longer exists. Contact features need geometry, so th
 extension re-runs docking this project has already done once, purely to recover
 poses. That is where the 15,920 goes; none of it buys a new score.
 
-Both facts should be on the table before the 91 hours are committed.
+**4. The extension as designed would mostly measure the amine.** This is the
+consequence of the correction above and it is not a small one. If the panel is
+matched on properties but not on the pharmacophore, then a 44-feature model applied
+to it will spend most of its AUROC on "has a basic amine", which is a ligand-side
+fact requiring no docking at all. Measured here: 0.730 of the 0.840.
+
+**So the extension needs a different panel, not just a bigger one.** The negatives
+must be matched on the pharmacophore as well: molecules that carry a basic amine and
+fail to place it on Asp113, rather than molecules that have no amine to place. That
+is a harder set to assemble and it is the only version of the experiment that tests
+the contact hypothesis.
+
+Three options for how to proceed, in increasing cost:
+
+| option | what it answers | cost |
+|---|---|---|
+| Ship the single-feature finding | "whether the amine reaches Asp113" predicts, to 0.765 within amine carriers, and 43 other features add nothing | zero |
+| Rebuild the panel amine-matched, then extend | the contact hypothesis on a pool that can test it | panel work + docking |
+| Extend as originally specified | ~0.73 of the result would be re-measuring a ligand property | 88 hours, low value |
+
+The middle option is the one that would make the extension worth its 88 hours. The
+third should not be run.
+
+Nothing is started. `dock_full_run.py` sits ready and would need its panel replaced
+before it means anything.
+
+Both facts should be on the table before the 88 hours are committed.
 
 ## Files
 
@@ -344,5 +487,7 @@ Both facts should be on the table before the 91 hours are committed.
 | `pilot_features.csv`, `pilot_scores.csv` | Stage A outputs |
 | `finalize_pilot.py` | waits for a complete balanced panel, then runs Stage B |
 | `pilot_aggregation_and_decorrelation.py` | multi-pose aggregation test and the size-decorrelation check |
+| `pilot_attribution.py` | leave-one-out, forward selection, residue ranking |
+| `pilot_amine_confound.py` | the amine correction and the matched-subset comparison |
 | `../../followup_2026-12-08_discovery/rescore_panel_with_contacts.py` | the cross-library transfer that failed |
 | `../../followup_2026-12-08_discovery/diagnose_contact_rank.py` | the decomposition that explains the failure |

@@ -1,0 +1,13 @@
+n_features,added,auroc
+1,n_PHE290,0.7496
+2,p_ASP113,0.8154
+3,hydrophobic_fraction,0.837
+4,n_SER203,0.8516
+5,d_TRP109,0.8607
+6,distinct_residues,0.866
+7,n_ILE309,0.8743
+8,d_SER204,0.8753
+9,d_SER207,0.8783
+10,n_SER204,0.879
+11,n_ASN312,0.8799
+12,p_SER207,0.8804

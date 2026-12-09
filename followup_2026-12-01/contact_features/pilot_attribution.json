@@ -1,0 +1,306 @@
+{
+  "panel": 200,
+  "actives": 100,
+  "n_features": 44,
+  "baseline_auroc": 0.84,
+  "leave_one_out": [
+    {
+      "feature": "hydrophobic_fraction",
+      "solo_auroc": 0.5895,
+      "without_auroc": 0.7947500000000001,
+      "loo_drop": 0.04522999999999999
+    },
+    {
+      "feature": "n_ILE309",
+      "solo_auroc": 0.550775,
+      "without_auroc": 0.8311,
+      "loo_drop": 0.00888000000000011
+    },
+    {
+      "feature": "p_ASP113",
+      "solo_auroc": 0.7402000000000002,
+      "without_auroc": 0.8328,
+      "loo_drop": 0.007180000000000075
+    },
+    {
+      "feature": "polar_pairs",
+      "solo_auroc": 0.6263750000000001,
+      "without_auroc": 0.8330500000000001,
+      "loo_drop": 0.006929999999999992
+    },
+    {
+      "feature": "p_VAL114",
+      "solo_auroc": 0.400825,
+      "without_auroc": 0.8342,
+      "loo_drop": 0.005780000000000007
+    },
+    {
+      "feature": "distinct_residues",
+      "solo_auroc": 0.6414000000000001,
+      "without_auroc": 0.8351999999999999,
+      "loo_drop": 0.0047800000000001175
+    },
+    {
+      "feature": "n_PHE290",
+      "solo_auroc": 0.7492,
+      "without_auroc": 0.8363,
+      "loo_drop": 0.0036800000000000166
+    },
+    {
+      "feature": "d_PHE290",
+      "solo_auroc": 0.6468,
+      "without_auroc": 0.83675,
+      "loo_drop": 0.003230000000000066
+    },
+    {
+      "feature": "d_TRP109",
+      "solo_auroc": 0.46685,
+      "without_auroc": 0.8368,
+      "loo_drop": 0.0031800000000000717
+    },
+    {
+      "feature": "n_SER204",
+      "solo_auroc": 0.61825,
+      "without_auroc": 0.83795,
+      "loo_drop": 0.0020300000000000873
+    },
+    {
+      "feature": "d_PHE289",
+      "solo_auroc": 0.58995,
+      "without_auroc": 0.83815,
+      "loo_drop": 0.0018300000000001093
+    },
+    {
+      "feature": "n_PHE289",
+      "solo_auroc": 0.5874,
+      "without_auroc": 0.8382499999999999,
+      "loo_drop": 0.0017300000000001203
+    },
+    {
+      "feature": "n_ASN312",
+      "solo_auroc": 0.6405000000000001,
+      "without_auroc": 0.83925,
+      "loo_drop": 0.0007300000000000084
+    },
+    {
+      "feature": "d_SER207",
+      "solo_auroc": 0.7403,
+      "without_auroc": 0.83935,
+      "loo_drop": 0.0006300000000000194
+    },
+    {
+      "feature": "p_TYR308",
+      "solo_auroc": 0.60565,
+      "without_auroc": 0.8394999999999999,
+      "loo_drop": 0.000480000000000147
+    }
+  ],
+  "forward_curve": [
+    {
+      "n_features": 1,
+      "added": "n_PHE290",
+      "auroc": 0.7496
+    },
+    {
+      "n_features": 2,
+      "added": "p_ASP113",
+      "auroc": 0.8154
+    },
+    {
+      "n_features": 3,
+      "added": "hydrophobic_fraction",
+      "auroc": 0.837
+    },
+    {
+      "n_features": 4,
+      "added": "n_SER203",
+      "auroc": 0.8516
+    },
+    {
+      "n_features": 5,
+      "added": "d_TRP109",
+      "auroc": 0.8607
+    },
+    {
+      "n_features": 6,
+      "added": "distinct_residues",
+      "auroc": 0.866
+    },
+    {
+      "n_features": 7,
+      "added": "n_ILE309",
+      "auroc": 0.8743
+    },
+    {
+      "n_features": 8,
+      "added": "d_SER204",
+      "auroc": 0.8753
+    },
+    {
+      "n_features": 9,
+      "added": "d_SER207",
+      "auroc": 0.8783
+    },
+    {
+      "n_features": 10,
+      "added": "n_SER204",
+      "auroc": 0.879
+    },
+    {
+      "n_features": 11,
+      "added": "n_ASN312",
+      "auroc": 0.8799
+    },
+    {
+      "n_features": 12,
+      "added": "p_SER207",
+      "auroc": 0.8804
+    }
+  ],
+  "p_asp113_alone": 0.7436,
+  "best_addition_to_p": [
+    {
+      "feature": "n_PHE290",
+      "auroc_with_p": 0.8153666666666667,
+      "gain_over_p": 0.07181666666666664
+    },
+    {
+      "feature": "d_SER207",
+      "auroc_with_p": 0.7961999999999999,
+      "gain_over_p": 0.052649999999999864
+    },
+    {
+      "feature": "n_SER203",
+      "auroc_with_p": 0.7954,
+      "gain_over_p": 0.05184999999999995
+    },
+    {
+      "feature": "hydrophobic_fraction",
+      "auroc_with_p": 0.7927333333333334,
+      "gain_over_p": 0.04918333333333336
+    },
+    {
+      "feature": "d_SER203",
+      "auroc_with_p": 0.7813333333333334,
+      "gain_over_p": 0.03778333333333339
+    },
+    {
+      "feature": "n_SER207",
+      "auroc_with_p": 0.7766666666666667,
+      "gain_over_p": 0.03311666666666668
+    },
+    {
+      "feature": "d_SER204",
+      "auroc_with_p": 0.7707333333333333,
+      "gain_over_p": 0.027183333333333226
+    },
+    {
+      "feature": "n_VAL114",
+      "auroc_with_p": 0.7694666666666666,
+      "gain_over_p": 0.025916666666666588
+    },
+    {
+      "feature": "p_SER203",
+      "auroc_with_p": 0.7665333333333333,
+      "gain_over_p": 0.022983333333333245
+    },
+    {
+      "feature": "distinct_residues",
+      "auroc_with_p": 0.7660666666666667,
+      "gain_over_p": 0.02251666666666663
+    }
+  ],
+  "residue_ranking": [
+    {
+      "residue": "ASP113",
+      "best_F": 49.68361530806094,
+      "min_p": 2.935354084252344e-11,
+      "n_feats": 3,
+      "hand_picked": true
+    },
+    {
+      "residue": "PHE290",
+      "best_F": 45.217281283752726,
+      "min_p": 1.8440289058834555e-10,
+      "n_feats": 3,
+      "hand_picked": false
+    },
+    {
+      "residue": "SER203",
+      "best_F": 38.05505083671819,
+      "min_p": 3.804058759668493e-09,
+      "n_feats": 3,
+      "hand_picked": true
+    },
+    {
+      "residue": "SER207",
+      "best_F": 38.00574128474397,
+      "min_p": 3.885550321575877e-09,
+      "n_feats": 3,
+      "hand_picked": true
+    },
+    {
+      "residue": "SER204",
+      "best_F": 26.64942838076195,
+      "min_p": 5.91464563105498e-07,
+      "n_feats": 3,
+      "hand_picked": true
+    },
+    {
+      "residue": "ASN312",
+      "best_F": 16.029205998366887,
+      "min_p": 8.815718393921944e-05,
+      "n_feats": 3,
+      "hand_picked": true
+    },
+    {
+      "residue": "VAL114",
+      "best_F": 16.02650276368942,
+      "min_p": 8.827365006065757e-05,
+      "n_feats": 3,
+      "hand_picked": false
+    },
+    {
+      "residue": "PHE289",
+      "best_F": 13.927697082121291,
+      "min_p": 0.00024817166517155406,
+      "n_feats": 3,
+      "hand_picked": false
+    },
+    {
+      "residue": "PHE193",
+      "best_F": 12.30125619975724,
+      "min_p": 0.0005600422430420825,
+      "n_feats": 3,
+      "hand_picked": false
+    },
+    {
+      "residue": "TYR308",
+      "best_F": 11.247941126355983,
+      "min_p": 0.0009551248342122286,
+      "n_feats": 3,
+      "hand_picked": false
+    },
+    {
+      "residue": "TYR316",
+      "best_F": 10.077264626078826,
+      "min_p": 0.0017408376104319876,
+      "n_feats": 3,
+      "hand_picked": false
+    },
+    {
+      "residue": "ILE309",
+      "best_F": 2.7628944516571443,
+      "min_p": 0.09805585084805822,
+      "n_feats": 3,
+      "hand_picked": false
+    },
+    {
+      "residue": "TRP109",
+      "best_F": 0.3971081998277785,
+      "min_p": 0.5293130703297727,
+      "n_feats": 3,
+      "hand_picked": false
+    }
+  ]
+}

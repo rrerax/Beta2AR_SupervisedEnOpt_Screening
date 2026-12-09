@@ -1,0 +1,43 @@
+{
+  "panel": 200,
+  "amine_crosstab": {
+    "0": {
+      "0": 46,
+      "1": 54
+    },
+    "1": {
+      "0": 0,
+      "1": 100
+    }
+  },
+  "amine_flag_auroc": 0.73,
+  "full_panel": {},
+  "amine_only": {
+    "all 44 contacts": {
+      "auroc": 0.7685,
+      "sd": 0.0142,
+      "seeds": 10
+    },
+    "p_ASP113 only": {
+      "auroc": 0.765,
+      "sd": 0.0045,
+      "seeds": 10
+    },
+    "n_PHE290 only": {
+      "auroc": 0.7159,
+      "sd": 0.0049,
+      "seeds": 10
+    },
+    "contacts + amine-free descriptors": {
+      "auroc": 0.7685,
+      "sd": 0.0142,
+      "seeds": 10
+    },
+    "ligand descriptors": {
+      "auroc": 0.4329,
+      "sd": 0.0296,
+      "seeds": 10
+    }
+  },
+  "p_asp113_single_amine_only": 0.7771
+}
