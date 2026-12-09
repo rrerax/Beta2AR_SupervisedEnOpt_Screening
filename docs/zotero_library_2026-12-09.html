@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zotero 文献整理（2026-12-09）</title>
+<style>
+:root{
+  --ink:#1f2933; --muted:#6b7280; --faint:#9aa3af; --rule:#d8dee9; --ground:#f7f9fc;
+  --blue:#1f4e9c; --blue-pale:#dce6f5; --blue-mist:#eef3fa;
+  --warn:#b45309; --warn-pale:#fdf3e7; --ok:#166534; --ok-pale:#ecf7f0;
+  --red:#9b1c1c; --red-pale:#fdf0f0; --violet:#5b21b6; --violet-pale:#f3eefc;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);
+  font:15px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:54px 34px 108px}
+header.head{border-bottom:2px solid var(--blue);padding-bottom:22px;margin-bottom:30px}
+.kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:0 0 10px}
+h1{font-size:29px;line-height:1.24;margin:0 0 11px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14.5px;margin:0}
+.meta{margin-top:15px;font-size:12.5px;color:var(--faint);font-family:var(--mono)}
+h2{font-size:20px;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+h3{font-size:15.5px;margin:26px 0 9px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:13px}
+th,td{border:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--blue-mist);font-weight:600}
+code{font-family:var(--mono);font-size:12.3px;background:var(--ground);padding:1px 5px;border-radius:3px}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue-pale)}
+a:hover{border-bottom-color:var(--blue)}
+.small{font-size:12.4px;color:var(--muted);line-height:1.6}
+.note{background:var(--blue-mist);border-left:3px solid var(--blue);padding:12px 16px;margin:16px 0;font-size:13.6px}
+.warnbox{background:var(--warn-pale);border-left:3px solid var(--warn);padding:12px 16px;margin:16px 0;font-size:13.6px}
+.okbox{background:var(--ok-pale);border-left:3px solid var(--ok);padding:12px 16px;margin:16px 0;font-size:13.6px}
+.errbox{background:var(--red-pale);border-left:3px solid var(--red);padding:12px 16px;margin:16px 0;font-size:13.6px}
+.note p:first-child,.warnbox p:first-child,.okbox p:first-child,.errbox p:first-child{margin-top:0}
+.note p:last-child,.warnbox p:last-child,.okbox p:last-child,.errbox p:last-child{margin-bottom:0}
+
+/* paper card */
+.paper{border:1px solid var(--rule);border-radius:6px;padding:14px 17px;margin:13px 0}
+.paper.key{border-left:4px solid var(--ok);background:#fcfefd}
+.paper.gap{border-left:4px solid var(--red);background:#fffafa}
+.paper .t{font-size:14.5px;font-weight:650;line-height:1.4;margin:0 0 3px}
+.paper .a{font-size:12.4px;color:var(--muted);margin:0 0 2px}
+.paper .j{font-size:12px;color:var(--faint);font-family:var(--mono);margin:0 0 9px}
+.paper .why{font-size:13.4px;margin:0}
+.paper .why b{color:var(--blue)}
+.badges{margin:0 0 8px}
+.b{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:1px 7px;border-radius:9px;margin-right:5px;vertical-align:middle}
+.b-src{background:var(--blue-pale);color:var(--blue)}
+.b-inf{background:var(--ground);color:var(--muted)}
+.b-read{background:var(--ok);color:#fff}
+.b-skip{background:var(--ground);color:var(--faint)}
+.b-dup{background:var(--warn);color:#fff}
+.b-pdf{background:var(--violet-pale);color:var(--violet)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:11px;margin:16px 0 20px}
+.stat{border:1px solid var(--rule);border-radius:5px;padding:11px 13px}
+.stat b{display:block;font-size:20px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.4px;color:var(--muted);display:block;margin-top:3px;line-height:1.4}
+.toc{background:var(--ground);border:1px solid var(--rule);border-radius:6px;padding:15px 23px;margin:26px 0}
+.toc strong{display:block;margin-bottom:6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.toc ol{margin:0;padding-left:20px}
+.toc li{margin:3px 0;font-size:13.6px}
+hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+@media (max-width:760px){ .wrap{padding:30px 17px 70px} h1{font-size:23px} table{font-size:12.2px} th,td{padding:5px 6px} }
+@media print{ .wrap{max-width:none;padding:0} .paper{break-inside:avoid} h2{break-after:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="head">
+  <p class="kicker">文献整理 · Zotero</p>
+  <h1>30 篇论文，按它们能回答的四个项目里的哪个问题重新排列</h1>
+  <p class="sub">不是按年份、不是按期刊，而是按「这篇能替哪个项目解决什么」排列。每篇标注结论的依据强度：摘要原文、还是仅标题推断。</p>
+  <p class="meta">读取自 C:\Users\victor_rax\Zotero\zotero.sqlite · 2026-12-09 · 30 篇论文 + 19 个附件</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>30</b><span>期刊/会议论文</span></div>
+  <div class="stat"><b>18</b><span>有本地 PDF</span></div>
+  <div class="stat"><b>9</b><span>有摘要文本</span></div>
+  <div class="stat"><b>2</b><span>重复条目</span></div>
+  <div class="stat"><b>4</b><span>主题簇</span></div>
+</div>
+
+<div class="warnbox">
+  <p><strong>阅读这份文件时请先看徽标。</strong></p>
+  <p><span class="b b-src">摘要</span> 该篇的 Zotero 条目里有摘要原文，下面的总结直接来自它。<br>
+  <span class="b b-inf">推断</span> 没有摘要，总结来自标题和领域常识。<strong>这类总结可能不准确，读原文前不要引用。</strong></p>
+</div>
+
+<div class="toc">
+  <strong>目录</strong>
+  <ol>
+    <li>簇 0 · 历史源头：整个系综对接在反驳什么</li>
+    <li>簇 A · 系综对接：你的主线方法，也是你的第一个问题</li>
+    <li>簇 B · 评分函数与共识打分：为什么分数不可信</li>
+    <li>簇 C · 机器学习与主动学习：你现在站的位置</li>
+    <li>簇 D · 自由能计算：你说走不通的那条路</li>
+    <li>重复条目与清理建议</li>
+    <li>图书馆缺什么（按四个项目的需要反推）</li>
+    <li>建议的阅读顺序</li>
+  </ol>
+</div>
+
+<!-- ========================================================== -->
+## 簇 0 · 历史源头：整个系综对接在反驳什么
+
+<p>库里最早的两篇不是方法论文，但把它们和簇 A 放在一起看，你的整个项目就有了一个一百年的问题背景。</p>
+
+<div class="paper key">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-read">必读</span></div>
+  <p class="t">Einfluss der Configuration auf die Wirkung der Enzyme<br><span class="small">（构型对酶作用的影响）</span></p>
+  <p class="a">Fischer, Emil</p>
+  <p class="j">Berichte der deutschen chemischen Gesellschaft 1894 · DOI 10.1002/cber.18940270364</p>
+  <p class="why"><b>「锁与钥匙」的原始出处，1894 年。</b>这个比喻说的是：酶有一个固定形状的凹槽，底物必须精确匹配。<br>
+  <strong>你整个系综对接项目，本质上是在论证这个比喻不成立</strong>——GPCR 的口袋不是固定形状，五个晶体构象就是五个不同的「锁」。<br>
+  <strong>而你的结果给了一个更尖锐的版本：</strong>五个锁并不比最好的那一个（4LDE）更好（0.5527 vs 0.5835）。所以「锁在动」这个事实成立，但「所以要用多把锁」这个推论不成立。<strong>这是一句可以放进论文开头的话，而且它有 1894 年的对手。</strong></p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-read">读</span></div>
+  <p class="t">A geometric approach to macromolecule-ligand interactions</p>
+  <p class="a">Kuntz, Irwin D.; Blaney, Jeffrey M.; Oatley, Stuart J.; Langridge, Robert; Ferrin, Thomas E.</p>
+  <p class="j">J Mol Biol 1982 · DOI 10.1016/0022-2836(82)90153-X</p>
+  <p class="why">分子对接的算法起点（DOCK 的前身）：用几何互补来枚举配体在受体里的摆放。<br>
+  <strong>值得注意的不是它能做什么，而是它没有做什么：</strong>1982 年的版本不含能量、不含柔性、不含溶剂。<strong>你现在的流水线是它的四十代后代，但根本假设没变——把配体放进一个静态的、由几何定义的口袋里。</strong>这就是为什么换 44 维特征、换模型容量，都收敛到同一个比特。</p>
+</div>
+
+<!-- ========================================================== -->
+<h2>簇 A · 系综对接</h2>
+
+<p>这是你 β2 主线的直接方法祖先。共 8 篇，其中 <strong>3 篇直接预言了你测得的结果</strong>。</p>
+
+<div class="paper key">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">必读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Teaching old docks new tricks with machine learning enhanced ensemble docking</p>
+  <p class="a">Bhatt, Roshni; Wang, Ann; Durrant, Jacob D.</p>
+  <p class="j">Scientific Reports 2024 · DOI 10.1038/s41598-024-71699-3</p>
+  <p class="why"><b>这就是 EnOpt 原文。</b>你整个 β2 项目的起点。摘要原文说它「提高系综虚拟筛选的准确性与可解释性」。<br>
+  <strong>你现在的位置是：把它的方法照搬过来，在自己搭的池子上测，结果它没有可归因的优势。</strong>这篇的「可解释性」主张值得回去核对——它解释的是哪一层？是构象权重，还是特征归因？如果是前者，你测出来的东西它根本没主张过，这不矛盾；如果是后者，那你的结果是反例。</p>
+</div>
+
+<div class="paper key">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">必读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Improving database enrichment through ensemble docking</p>
+  <p class="a">Rao, Shashidhar; Sanschagrin, Paul C.; Greenwood, Jeremy R.; et al.</p>
+  <p class="j">J Comput Aided Mol Des 2008 · DOI 10.1007/s10822-008-9182-y</p>
+  <p class="why"><b>这篇是你十月结果的 16 年前版本。</b>摘要原文：<em>「用受体的多个构象看起来必然提高富集，但在 p38 MAP kinase 模型系统上，结果并非如此。」</em><br>
+  你在 β2 上测到的是同一个现象：五构象均值（0.5527）不如单独一个 4LDE（0.5835）。<strong>这不是你的方法有问题，这个方法本身就有已知的失败模式，而且 2008 年就被写下来了。</strong></p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">读</span></div>
+  <p class="t">Ensemble docking of multiple protein structures: Considering protein structural variations in molecular docking</p>
+  <p class="a">Huang, Sheng‐You; Zou, Xiaoqin</p>
+  <p class="j">Proteins 2007 · DOI 10.1002/prot.21214</p>
+  <p class="why">摘要点出核心矛盾：<em>「对大量蛋白结构逐个对接，计算上太贵，无法做大规模筛选。」</em>所以你选择「五个构象 × 全部配体」而不是「更多构象」，是有文献支持的取舍。这篇能替你回答答辩时「为什么只有五个构象」。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">读</span></div>
+  <p class="t">Ensemble Docking in Drug Discovery</p>
+  <p class="a">Amaro, Rommie E.; Baudry, Jerome; Chodera, John; Demir, Özlem; et al.</p>
+  <p class="j">Biophysical Journal 2018 · DOI 10.1016/j.bpj.2018.02.038</p>
+  <p class="why">Perspective 文章，定义系综对接的「构象从哪来」：晶体结构、NMR、或者 MD。你用的是晶体结构，这是三种里最便宜的一种，也是唯一不是「溶液中真实分布」的一种。这篇能给你的限制条件一个出处。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">读</span></div>
+  <p class="t">Emerging Methods for Ensemble-Based Virtual Screening</p>
+  <p class="a">Amaro, Rommie; Li, Wilfred</p>
+  <p class="j">Curr Top Med Chem 2010 · DOI 10.2174/156802610790232279</p>
+  <p class="why">较早的综述，讲系综虚拟筛选的方法谱系。适合用来定位「我做的是这个谱系里的哪一格」。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Improving Structure-Based Virtual Screening with Ensemble Docking and Machine Learning</p>
+  <p class="a">Ricci-Lopez, Joel; Aguila, Sergio A.; Gilson, Michael K.; Brizuela, Carlos A.</p>
+  <p class="j">JCIM 2021 · DOI 10.1021/acs.jcim.1c00511</p>
+  <p class="why"><b>这篇和你的项目最像。</b>摘要：「SBVS 的主要挑战之一是纳入受体柔性，每个对接都显式表示它代价太高。」它做的就是「系综对接 + 机器学习」。<br>
+  <strong>这是你最应该拿来对照的一篇：</strong>它怎么处理训练/测试切分？怎么报基线？有没有检查性质混杂？如果没有，你的工作正好补上这一块。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">读</span></div>
+  <p class="t">Assessing an Ensemble Docking-Based Virtual Screening Strategy for Kinase Targets by Considering Protein Flexibility</p>
+  <p class="a">Tian, Sheng; Sun, Huiyong; Pan, Peichen; Li, Dan; et al.</p>
+  <p class="j">JCIM 2014 · DOI 10.1021/ci500414b</p>
+  <p class="why">用朴素贝叶斯把多构象结果组合起来，在三个激酶靶点上评估。摘要：「为纳入受体柔性，基于多个受体构象，用朴素贝叶斯分类开发了一个新的系综对接协议。」<br>
+  <strong>它用的组合方式是学习方法，和你的 Stage-2 同构。</strong>可以对照它的基线选择。<br>
+  <span class="b b-dup">重复</span> <span class="small">Zotero 里有两条相同 DOI 的条目，见清理建议。</span></p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-read">读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Molecular Docking to Ensembles of Protein Structures</p>
+  <p class="a">Knegtel, R. M. A.; Kuntz, I. D.; Oshiro, C. M.</p>
+  <p class="j">J Mol Biol 1997 · 无 DOI（条目缺年份与期刊）</p>
+  <p class="why">系综对接最早的方法学论文之一。你手上这条线的源头。Zotero 条目缺 metadata（年份、期刊都空），建议手动补。</p>
+</div>
+
+<!-- ========================================================== -->
+<h2>簇 B · 评分函数与共识打分</h2>
+
+<p>这一簇回答的是：<strong>为什么「分数」这件事本身不可信。</strong>三篇，都是你十二月那批结论的祖先。</p>
+
+<div class="paper">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">必读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Consensus Scoring: A Method for Obtaining Improved Hit Rates from Docking Databases of Three-Dimensional Structures into Proteins</p>
+  <p class="a">Charifson, Paul S.; Corkery, Joseph J.; Murcko, Mark A.; Walters, W. Patrick</p>
+  <p class="j">J Med Chem 1999 · DOI 10.1021/jm990352k</p>
+  <p class="why"><b>你的「系综取均值」这个选择的祖先。</b>共识打分的原始动机是：不同评分函数的误差不相关，所以组合能降方差。<br>
+  <strong>你测出来的结果是：这个假设在「同一评分函数的五个构象」上不成立</strong>——因为五个构象的误差高度相关（同一个 Vina 打分函数）。这是一个可以写进论文的具体批评。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">必读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">MILCDock: Machine Learning Enhanced Consensus Docking for Virtual Screening in Drug Discovery</p>
+  <p class="a">Morris, Connor J.; Stern, Jacob A.; Stark, Brenden; Christopher, et al.</p>
+  <p class="j">JCIM 2022 · DOI 10.1021/acs.jcim.2c00705</p>
+  <p class="why">摘要原句直接命中你的问题：<em>「对接工具受困于不准确的评分函数，而且在不同蛋白上表现差异很大。」</em>它用机器学习做共识打分来提高活性/非活性的排序。<br>
+  <strong>你的十二月结论是「跨靶点方差大」，这篇是同一个诊断的另一个解法。</strong></p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-read">必读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">AutoDock Vina: Improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading</p>
+  <p class="a">Trott, Oleg; Olson, Arthur J.</p>
+  <p class="j">J Comput Chem 2010 · DOI 10.1002/jcc.21334</p>
+  <p class="why">你整个流水线的引擎。摘要（原文）：「比 AutoDock 4 快约两个数量级，同时显著提高准确性。」<br>
+  <strong>必读的理由不是方法，是它承认的局限：</strong>它的打分是经验的、以接触为主的，所以「奖励分子大小」不是 bug，是设计。<strong>你测出的 logP 0.738 / 尺寸相关 +0.59，是它的设计属性，不是实现缺陷。</strong></p>
+</div>
+
+<!-- ========================================================== -->
+<h2>簇 C · 机器学习与主动学习</h2>
+
+<p>这一簇是「用 ML 改进入库筛选」——你十二月那批工作所属的领域。共 9 篇。</p>
+
+<div class="paper key">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-read">必读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Deep Docking: A Deep Learning Platform for Augmentation of Structure Based Drug Discovery</p>
+  <p class="a">Gentile, Francesco; Agrawal, Vibudh; Hsing, Michael; Ton, Anh-Tien; et al.</p>
+  <p class="j">ACS Central Science 2020 · DOI 10.1021/acscentsci.0c00229</p>
+  <p class="why"><b>直接对标你「149,325 次对接」这个规模问题。</b>Deep Docking 的做法是：只对接一小部分，用模型预测其余，逐年迭代。<br>
+  <strong>这正好是你 pilot 的经济逻辑的成熟版本</strong>——花 1,000 次决定要不要花 15,420 次。区别是它把这件事做成了一百倍的加速，你只做了一次判定。<strong>评估你的结果时，这篇是最恰当的对照物。</strong></p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Accelerating high-throughput virtual screening through molecular pool-based active learning</p>
+  <p class="a">Graff, David E.; Shakhnovich, Eugene I.; Coley, Connor W.</p>
+  <p class="j">Chemical Science 2021 · DOI 10.1039/d0sc06805e</p>
+  <p class="why">MolPAL。池式主动学习，用于高通量虚拟筛选。<strong>和上篇同类，但更强调「池」的构造。</strong>你现在的 pilot 面板就是一个手工构造的池——这篇有系统化的池构造方法。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-read">读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Reaction-Based Enumeration, Active Learning, and Free Energy Calculations To Rapidly Explore Synthetically Tractable Chemical Space</p>
+  <p class="a">Konze, Kyle D.; Bos, Pieter H.; Dahlgren, Markus K.; Leswing, Karl; et al.</p>
+  <p class="j">JCIM 2019 · DOI 10.1021/acs.jcim.9b00367</p>
+  <p class="why">把「可合成性」「主动学习」「自由能」三件事串起来的一条流水线。<strong>对你现在的价值：它是「买不到的分子怎么办」的一个完整答案</strong>——不去买，从反应出发枚举。<strong>你的采购面板被 ChEMBL 库卡住（0/23 可购买），这篇提供了一个不同的出路。</strong></p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-read">读</span></div>
+  <p class="t">Active Learning with Support Vector Machines in the Drug Discovery Process</p>
+  <p class="a">Warmuth, Manfred K.; Liao, Jun; Rätsch, Gunnar; Mathieson, Michael; et al.</p>
+  <p class="j">J Chem Inf Comput Sci 2003 · DOI 10.1021/ci025620t</p>
+  <p class="why">主动学习在药物发现里最早的论文之一。用 SVM。时间上早于深度学习十几年，<strong>值得读的原因是：你的 pilot 用逻辑回归，而 2003 年的这篇已经讨论了同样的问题——标注预算有限时怎么选下一个测什么。</strong></p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-read">读</span></div>
+  <p class="t">Benchmarking Sets for Molecular Docking</p>
+  <p class="a">Huang, Niu; Shoichet, Brian K.; Irwin, John J.</p>
+  <p class="j">J Med Chem 2006 · DOI 10.1021/jm0608356</p>
+  <p class="why"><strong>DUD 原文（DUD-E 的前身）。</strong>你整个验证体系的来源。诱饵的生成规则就是在这里定的。<br>
+  <strong>必读理由是它的局限性，而不是它的方法：</strong>诱饵是按「性质相似但拓扑不同」生成的，而「性质」的定义决定了你的池子会在哪个维度上可分。你测出 logP 0.738，本质是在说这份 2006 年的诱饵生成规则在 β2 上泄漏。<strong>DUD-E 原文（Mysinger 2012）不在你的库里——这是一个缺口。</strong></p>
+</div>
+
+<h3>生成分子（4 篇，与当前四个项目关系最远）</h3>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-skip">暂缓</span></div>
+  <p class="t">Pocket2Mol: Efficient Molecular Sampling Based on 3D Protein Pockets</p>
+  <p class="a">Peng, Xingang; Luo, Shitong; Guan, Jiaqi; Xie, Qi; et al.</p>
+  <p class="j">ICML 2022 · 无 DOI</p>
+  <p class="why">基于口袋的三维生成模型。<strong>和你的项目有一个真实接口：</strong>你现在的产物是「从库里挑」，它是「按口袋造」。如果采购面板走不通，这是另一条路。但那是另一个项目，不是这个。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-skip">暂缓</span></div>
+  <p class="t">Molecular de-novo design through deep reinforcement learning</p>
+  <p class="a">Olivecrona, Marcus; Blaschke, Thomas; Engkvist, Ola; Chen, Hongming</p>
+  <p class="j">J Cheminform 2017 · DOI 10.1186/s13321-017-0235-x</p>
+  <p class="why">REINVENT。强化学习生成分子。标签是「生成分子」「阅读清单」。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-skip">暂缓</span></div>
+  <p class="t">Automatic Chemical Design Using a Data-Driven Continuous Representation of Molecules</p>
+  <p class="a">Gómez-Bombarelli, Rafael; Wei, Jennifer N.; Duvenaud, David; et al.</p>
+  <p class="j">ACS Central Science 2018 · DOI 10.1021/acscentsci.7b00572</p>
+  <p class="why">VAE 做分子隐空间。<strong>和你的 pilot 有一个概念联系：</strong>它的「连续性」假设后来被 GuacaMol 那篇质疑——这正是「代理指标看似有效实则不然」的又一个例子。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-skip">暂缓</span></div>
+  <p class="t">GuacaMol: Benchmarking Models for de Novo Molecular Design</p>
+  <p class="a">Brown, Nathan; Fiscato, Marco; Segler, Marwin H.S.; Vaucher, Alain C.</p>
+  <p class="j">JCIM 2019 · DOI 10.1021/acs.jcim.8b00839</p>
+  <p class="why"><strong>这篇和你的方法论最像，虽然主题不同。</strong>它的核心贡献是指出：之前的生成模型用「与训练集相似」当指标，模型只要复现训练集就能拿高分。<strong>这是「代理指标被自己的作弊路径填满」的标准案例，和你的 logP 0.738、胺 0.711 是同一类问题。</strong>值得为这个理由读一遍。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-skip">暂缓</span></div>
+  <p class="t">The Synthesizability of Molecules Proposed by Generative Models</p>
+  <p class="a">Gao, Wenhao; Coley, Connor W.</p>
+  <p class="j">JCIM 2020 · DOI 10.1021/acs.jcim.0c00174</p>
+  <p class="why">生成分子的可合成性。连到你的采购问题上：<strong>「能生成」和「能下单」之间隔着合成可行性，正如「能排序」和「值得买」之间隔着可购买性。</strong></p>
+</div>
+
+<!-- ========================================================== -->
+<h2>簇 D · 自由能计算</h2>
+
+<p>你自己说过「FEP 走不通」。这一簇 6 篇，其中两篇是 <strong>正面的成本证据</strong>，一篇是必须反驳的对象。</p>
+
+<div class="paper key">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">必读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Large-Scale Assessment of Binding Free Energy Calculations in Active Drug Discovery Projects</p>
+  <p class="a">Schindler, Christina E. M.; Baumann, Hannah; Blum, Andreas; et al.</p>
+  <p class="j">JCIM 2020 · DOI 10.1021/acs.jcim.0c00900</p>
+  <p class="why"><b>这篇决定了你对 FEP 的判断是不是有依据。</b>它是「在真实药物发现项目里大规模评估自由能计算」的产业界报告。<br>
+  <strong>你判断 FEP 走不通的理由（成本、需要 congeneric series、需要实验锚点）如果和这篇的结论一致，那你的判断可以引用它；如果不一致，你要修正判断。</strong>这是唯一能检验这件事的一篇。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-src">摘要</span><span class="b b-read">必读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Advancing Drug Discovery through Enhanced Free Energy Calculations</p>
+  <p class="a">Abel, Robert; Wang, Lingle; Harder, Edward D.; Berne, B. J.; Friesner, Richard A.</p>
+  <p class="j">Acc Chem Res 2017 · DOI 10.1021/acs.accounts.7b00083</p>
+  <p class="why">Schrödinger 团队的方法综述。<strong>重点读它是怎么把「需要什么前置条件」写清楚的：</strong>同系物系列、晶体结构、已知活性锚点。<strong>你在 <code>docs/fep_handoff.md</code> 里列的前置清单，应该和这篇对齐。</strong></p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-read">必读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Relative Binding Free Energy Calculations in Drug Discovery: Recent Advances and Practical Considerations</p>
+  <p class="a">Cournia, Zoe; Allen, Bryce; Sherman, Woody</p>
+  <p class="j">JCIM 2017 · DOI 10.1021/acs.jcim.7b00564</p>
+  <p class="why">实践指南：什么情况下 RBFE 能给可信结果，什么情况下不能。<strong>如果你要在论文里写「FEP 需要什么」，引这篇比引任何二手总结都合适。</strong></p>
+</div>
+
+<div class="paper key">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-read">必读</span><span class="b b-pdf">PDF</span></div>
+  <p class="t">Accurate and Reliable Prediction of Relative Ligand Binding Potency in Prospective Drug Discovery by Way of a Modern Free-Energy Calculation Protocol and Force Field</p>
+  <p class="a">Wang, Lingle; Wu, Yujie; Deng, Yuqing; Kim, Byungchan; et al.</p>
+  <p class="j">JACS 2015 · DOI 10.1021/ja512751q</p>
+  <p class="why"><b>你问过的第一篇文献。</b>你当时的判断是「这是一篇好文献，但我想知道它之前是怎么样的」。<br>
+  <strong>现在你手上有能力重新回答这个问题：</strong>它之前的状态就是簇 A 和簇 B——系综对接、共识打分、经验评分函数。它之所以重要，是因为它是第一个「前瞻性」地证明 FEP 在真实项目里能排序的。而你的项目测出的，正是它要绕开的那个问题：经验分数不可归因。</p>
+</div>
+
+<div class="paper">
+  <div class="badges"><span class="b b-inf">推断</span><span class="b b-skip">方法论参考</span></div>
+  <p class="t">Calculation of the Relative Change in Binding Free Energy of a Protein-Inhibitor Complex</p>
+  <p class="a">Bash, Paul A.; Singh, U. Chandra; Brown, Frank K.; Langridge, Robert; Kollman, Peter A.</p>
+  <p class="j">Science 1987 · DOI 10.1126/science.3810157</p>
+  <p class="why">自由能微扰的经典早期工作，1987 年。<strong>读它的理由是历史：</strong>FEP 不是新方法，它比 Vina 早 23 年。所以「为什么大家还在用 Vina」这个问题，答案不在方法本身，在成本。<strong>这句话可以放进你的讨论部分。</strong></p>
+</div>
+
+<!-- ========================================================== -->
+<h2>重复条目与清理建议</h2>
+
+<table>
+  <tr><th>问题</th><th>条目</th><th>建议</th></tr>
+  <tr>
+    <td>同一 DOI 两条</td>
+    <td>Tian 2014（<code>10.1021/ci500414b</code>）<br>作者列表末尾不同：一条是 "Et., Al"，一条是 "Zhen, Xuec…"</td>
+    <td>保留作者完整的那条，删另一条。<strong>注意</strong>：其中一条的 "Et., Al" 不是作者，是被错误录入的占位符。</td>
+  </tr>
+  <tr>
+    <td>同一 DOI 两条</td>
+    <td>Bhatt 2024（<code>10.1038/s41598-024-71699-3</code>）</td>
+    <td>保留有摘要/附件的那条</td>
+  </tr>
+  <tr>
+    <td>metadata 缺失</td>
+    <td>Knegtel 1997：年份、期刊都空，只有标题和作者</td>
+    <td>手动补：<em>J Mol Biol</em> 1997, 266, 424–440</td>
+  </tr>
+  <tr>
+    <td>非文献条目</td>
+    <td>19 个 attachment、3 个 annotation、1 个 webpage</td>
+    <td>不是问题，但导出引用时会被带出来，注意过滤</td>
+  </tr>
+</table>
+
+<!-- ========================================================== -->
+<h2>图书馆缺什么</h2>
+
+<p>这是这份整理最有用的部分：<strong>按四个项目遇到过的具体问题反推，你的库里缺的正是那几篇能判你结论对错的。</strong></p>
+
+<div class="paper gap">
+  <div class="badges"><span class="b b-read">必补</span></div>
+  <p class="t">Sieg, Flachsenberg, Rarey — In Need of Bias Control: Evaluating Chemical Data for Machine Learning in Structure-Based Virtual Screening</p>
+  <p class="j">JCIM 2019, 59(3), 947–961 · DOI 10.1021/acs.jcim.8b00712</p>
+  <p class="why"><b>缺这篇是这份库里最大的空洞。</b>它的核心句是「bias is learned implicitly and unnoticed」，极限实验是把蛋白完全删掉、只用配体，性能几乎不变。<br>
+  <strong>你十二月和十二月底测出的每一个混杂（logP 0.738、胺 0.711），都是这篇 2019 年就写下的东西。</strong>没有它，你的工作看起来像发现；有它，你的工作是确认加一个具体靶点上的量化。<strong>这两种定位的可发表性差别很大。</strong></p>
+</div>
+
+<div class="paper gap">
+  <div class="badges"><span class="b b-read">必补</span></div>
+  <p class="t">Mysinger et al. — Directory of Useful Decoys, Enhanced (DUD-E)</p>
+  <p class="j">J Med Chem 2012, 55(14), 6582–6594 · DOI 10.1021/jm300687e</p>
+  <p class="why">你整个验证池（206 活性 / 2,978 诱饵）的来源。库里有 DUD 原文（2006），但<strong>没有 DUD-E</strong>。<br>
+  而你测出的 logP 可分性，恰恰是 DUD-E 相对 DUD 的改动引入的——它按性质匹配了诱饵，匹配的维度选错，就产生了你的结果。<strong>不引这篇，你无法说清「这个池子为什么会在 logP 上可分」。</strong></p>
+</div>
+
+<div class="paper gap">
+  <div class="badges"><span class="b b-read">必补</span></div>
+  <p class="t">Bemis &amp; Murcko — The Properties of Known Drugs. 1. Molecular Frameworks</p>
+  <p class="j">J Med Chem 1996, 39(15), 2887–2893 · DOI 10.1021/jm9602928</p>
+  <p class="why">你从十二月开始一直用 <strong>Bemis–Murcko 骨架分组</strong>做交叉验证。这是那个定义的原始出处。<strong>引方法必须引原始定义，不能引 RDKit 文档。</strong></p>
+</div>
+
+<div class="paper gap">
+  <div class="badges"><span class="b b-read">必补</span></div>
+  <p class="t">Baell &amp; Holloway — New Substructure Filters for Removal of Pan Assay Interference Compounds (PAINS)</p>
+  <p class="j">J Med Chem 2010, 53(7), 2719–2740 · DOI 10.1021/jm901137j</p>
+  <p class="why">你十月做的化学审阅里，200 个里有 90 个被 PAINS/Brenk 标记。<strong>PAINS 的原始定义不在库里。</strong>Brenk 那篇（2008, ChemMedChem）也缺。</p>
+</div>
+
+<div class="paper gap">
+  <div class="badges"><span class="b b-read">必补</span></div>
+  <p class="t">Butina — Unsupervised Data Base Clustering Based on Daylight's Fingerprint and Tanimoto Similarity</p>
+  <p class="j">J Chem Inf Comput Sci 1999, 39(4), 747–750 · DOI 10.1021/ci9803381</p>
+  <p class="why">你的化学审阅用的 Butina 聚类（143 个簇）。同上，方法要引原始定义。</p>
+</div>
+
+<div class="paper gap">
+  <div class="badges"><span class="b b-read">建议补</span></div>
+  <p class="t">Sturm et al. — PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences</p>
+  <p class="j">Chem Sci 2020 / 2024 版本 · 你十二月用的 PoseBusters 套件的出处</p>
+  <p class="why">你跑了 250/250 通过，并验证了检查是灵敏的。<strong>引这个工具时要引它的原始论文，而不是 pip 包。</strong></p>
+</div>
+
+<div class="paper gap">
+  <div class="badges"><span class="b b-read">建议补</span></div>
+  <p class="t">GPCR 构象系综 / β2-AR 结构与药理（例如 4LDE、5D5A、3SN6 的原始结构论文）</p>
+  <p class="j">你用的五个 PDB（2RH1 / 5D5A / 3SN6 / 4LDE / 4LDL）的原始文献一篇都不在库里</p>
+  <p class="why"><strong>这是一个显眼的缺口。</strong>你用五个晶体构象，但库里没有任何一篇解释这些构象是什么状态、为什么这样选、它们的共晶配体是谁。<strong>任何审稿人都会问「为什么是这五个」。</strong></p>
+</div>
+
+<div class="paper gap">
+  <div class="badges"><span class="b b-read">建议补</span></div>
+  <p class="t">FtsZ / 香豆素相关的任何一篇</p>
+  <p class="j">库里 30 篇，<strong>没有一篇和第一个项目有关</strong></p>
+  <p class="why">FtsZ 项目是「复现硕士期间的工作」，但库里的文献全是 β2 和计算方法。<strong>如果那个项目要写进论文或面试材料，需要补 FtsZ 抑制剂的代表性工作</strong>（例如 FtsZ 作为抗菌靶点的综述、香豆素类 FtsZ 抑制剂的原始文献）。</p>
+</div>
+
+<!-- ========================================================== -->
+<h2>建议的阅读顺序</h2>
+
+<div class="note">
+  <p><strong>不是按重要性，是按「读完之后你能修正哪一个当前结论」。</strong></p>
+</div>
+
+<table>
+  <tr><th class="num">#</th><th>读什么</th><th>读完之后修正什么</th><th class="num">时长</th></tr>
+  <tr>
+    <td class="num">1</td>
+    <td><strong>Sieg &amp; Rarey 2019</strong>（需补）</td>
+    <td>把你的工作从「发现」重新定位成「确认 + 一个靶点上的量化」。<strong>这一步决定论文怎么写。</strong></td>
+    <td class="num">1 天</td>
+  </tr>
+  <tr>
+    <td class="num">2</td>
+    <td><strong>Rao 2008</strong>（系综对接不必然提高富集）</td>
+    <td>你的十月结论从「我的方法失败」变成「这个方法有已知失败模式」。这是完全不同的一句话。</td>
+    <td class="num">2 小时</td>
+  </tr>
+  <tr>
+    <td class="num">3</td>
+    <td><strong>Ricci-Lopez 2021</strong>（系综 + ML）</td>
+    <td>找到最像你工作的对照物，检查它有没有做你做了的混杂检查。这决定你的新颖性主张放在哪。</td>
+    <td class="num">半天</td>
+  </tr>
+  <tr>
+    <td class="num">4</td>
+    <td><strong>DUD-E 原文</strong>（需补）</td>
+    <td>说清「为什么你的池子在 logP 上可分」——是诱饵生成规则的必然结果，不是偶然。</td>
+    <td class="num">3 小时</td>
+  </tr>
+  <tr>
+    <td class="num">5</td>
+    <td><strong>Bhatt 2024</strong>（EnOpt 原文，你有 PDF）</td>
+    <td>核对它说的「可解释性」是哪一层。如果是特征层，你的结果是它的反例；如果是构象权重层，你测的不是它主张的东西。</td>
+    <td class="num">半天</td>
+  </tr>
+  <tr>
+    <td class="num">6</td>
+    <td><strong>Schindler 2020</strong>（大规模 FEP 评估）</td>
+    <td>检验你「FEP 走不通」的判断对不对。如果这篇说通了，你的判断要改。</td>
+    <td class="num">半天</td>
+  </tr>
+  <tr>
+    <td class="num">7</td>
+    <td><strong>Deep Docking 2020</strong>（主动学习加速）</td>
+    <td>把你 88 小时扩池的计划和它的做法对照：也许不需要 15,420 次全跑。</td>
+    <td class="num">半天</td>
+  </tr>
+</table>
+
+<div class="okbox">
+  <p><strong>一句话总结这份库里最值得注意的结构性事实：</strong></p>
+  <p>你在库里收藏的 30 篇，绝大多数是<strong>「怎么做得更好」</strong>——更好的系综、更好的打分、更好的生成。</p>
+  <p>但你过去两个月的实际产出，全部是<strong>「怎么知道做得好不好」</strong>——logP 的可分性、胺的混杂、pilot 通过后被推翻。</p>
+  <p><strong>这两件事之间，库里只有 3 篇在讲后者（Rao 2008、GuacaMol、DUD），而它们都不是你的主参考文献。</strong>这个缺口，比补任何一篇新方法论文都重要。</p>
+</div>
+
+<hr>
+
+<p class="small">
+数据来源：<code>followup_2026-12-09_zotero/zotero_items.csv</code>（由 <code>read_zotero.py</code> 从 zotero.sqlite 只读导出，原库未被修改）。<br>
+标注<b>摘要</b>的条目，其总结直接取自 Zotero 内的摘要字段；标注<b>推断</b>的条目没有摘要，总结基于标题与领域常识，<strong>引用前请核对原文</strong>。<br>
+「建议补」的条目不在你的库中，其卷期页码来自记忆，<strong>录入 Zotero 时请用 DOI 自动抓取核对</strong>。<br>
+生成 2026-12-09
+</p>
+
+</div>
+</body>
+</html>
