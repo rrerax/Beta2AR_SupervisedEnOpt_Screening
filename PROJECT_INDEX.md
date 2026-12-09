@@ -4,16 +4,25 @@ This index lists the files needed to review or rerun the β2-AR supervised EnOpt
 
 Conclusion: after logP is controlled, the five-score model does not stably beat molecular weight, logP, and heavy-atom count. If a docking score must be given, use the oriented five-conformation mean. That mean follows logP and misses the classic phenylethanolamines.
 
-**Revision, 9 December 2026, second pass — one effective feature, and an unmatched pharmacophore.** Attribution and a confound check changed what the pilot's number means, not whether it passed. Record: `docs/pilot_result_2026-12-09.md`.
+**Revision, 9 December 2026, third pass — the pilot's pass was the confound, and does not survive it.** Record: `docs/pilot_result_2026-12-09.md`.
 
-1. **The panel was not matched on the pharmacophore.** All 100 actives carry a basic amine; only 54 of 100 negatives do (Fisher p = 3e-17), so the amine flag alone reaches AUROC 0.730 with no structure. Restricted to the 154 amine carriers, the 44-feature model gives **0.7685** and `p_ASP113` alone gives **0.7650** — a gap of 0.0035 inside the noise. The honest decomposition is 0.730 from having an amine, +0.04 from placing it on Asp113, ≈0.00 from the other 43 features.
-2. **Leave-one-out: removing any of 29 of the 44 features helps or does nothing.** The largest contributor is not a contact at all but `hydrophobic_fraction` (−0.045), which is also the feature that broke the cross-library transfer.
-3. **The hand-picked residue list is validated but incomplete.** ANOVA ranks ASP113 first as expected, and PHE290 second — PHE290 was never on the hand list and is the best single starting feature. TRP109 returns no signal while carrying weight.
-4. **Consequence for the extension: it needs a different panel, not a bigger one.** A larger pool would spend most of its AUROC re-measuring a ligand property that requires no docking. Negatives must be matched on the pharmacophore — molecules that carry an amine and fail to place it on Asp113.
+1. **The panel was not matched on the pharmacophore.** All 100 actives carry a basic amine; 54 of 100 negatives do (Fisher p = 3e-17). The amine flag alone reaches AUROC **0.711** on 200 molecules with no docking.
+2. **Every baseline recomputed on the 154 amine carriers**, which is the comparison that matters:
 
-The pre-registered verdict stands: 0.7685 still beats the five docking scores at 0.611 and three descriptors at 0.433 on the matched subset.
+   | model | full 200 | amine 154 |
+   |---|---:|---:|
+   | five docking scores | 0.611 | **0.7685** |
+   | 44 contact features | 0.840 | **0.7685** |
+   | `p_ASP113` alone | 0.744 | 0.7650 |
+   | 4LDE alone | 0.603 | 0.5471 |
+   | three descriptors | 0.384 | 0.4329 |
 
-**Revision, 9 December 2026, first pass — the pilot result.** The pre-registered pilot ran to completion: 1,000 of 1,000 docking runs, then the four-model comparison against a rule fixed on 8 December before any pose existed. **Verdict: pass.** The 44-feature contact description reaches AUROC **0.840** against **0.611** for the five docking scores and **0.384** for three descriptors, beating both on 10 of 10 seeds. Two independent checks were then run: the mean was already the correct aggregation across conformations, and the contact model's score is decorrelated from logP (ρ = −0.014) where the docking score is not (+0.502). See the second pass above for what the attribution did to the interpretation.
+   **Contact minus docking on matched molecules: +0.0000.** The pilot's whole margin over the incumbent was the confound.
+3. **What survives.** `p_ASP113` is real within amine carriers (Fisher p = 1e-4) and is essentially all of both models' 0.7685. Leave-one-out: removing any of 29 of 44 features helps or does nothing. The hand-picked residue list is validated on five of six, with **PHE290** second overall and never hand-picked; TRP109 has no signal.
+4. **The five docking scores do carry signal once the confound is gone** (0.7685, up from 0.611). That reverses the December reading that the ensemble had none.
+5. **Do not run the extension as specified.** A pool built the same way would spend ~0.85 of its AUROC on a ligand property. It needs negatives that carry a basic amine and fail to place it on Asp113.
+
+**Revision, 9 December 2026, first pass — the pilot result.** The pre-registered pilot ran to completion: 1,000 of 1,000 docking runs. **Verdict: pass.** 44 contact features reached AUROC **0.840** against **0.611** for the five docking scores and **0.384** for three descriptors, on 10 of 10 seeds. Two checks then ran free: the mean was already the correct aggregation across conformations, and the contact score is decorrelated from logP (ρ = −0.014) where the docking score is not (+0.502). See the third pass for what the attribution did to the interpretation.
 
 **Revision, 1 December 2026.** The matched exam was rerun with the pre-registered rule unchanged, in a pool large enough to carry it. Record: `followup_2026-12-01/exam_evaluable_2026-12-01`. Four results:
 

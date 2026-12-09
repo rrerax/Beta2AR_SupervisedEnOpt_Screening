@@ -1,0 +1,50 @@
+{
+  "amine_subset_n": 154,
+  "amine_subset_actives": 100,
+  "table": [
+    {
+      "model": "B1 five docking scores",
+      "full_auroc": 0.6109,
+      "full_sd": 0.011,
+      "amine_auroc": 0.7685,
+      "amine_sd": 0.0142
+    },
+    {
+      "model": "B2 44 contact features",
+      "full_auroc": 0.84,
+      "full_sd": 0.0089,
+      "amine_auroc": 0.7685,
+      "amine_sd": 0.0142
+    },
+    {
+      "model": "p_ASP113 alone",
+      "full_auroc": 0.7436,
+      "full_sd": 0.0047,
+      "amine_auroc": 0.765,
+      "amine_sd": 0.0045
+    },
+    {
+      "model": "B4 three descriptors",
+      "full_auroc": 0.3844,
+      "full_sd": 0.032,
+      "amine_auroc": 0.4329,
+      "amine_sd": 0.0296
+    },
+    {
+      "model": "4LDE score alone",
+      "full_auroc": 0.6027,
+      "full_sd": 0.0084,
+      "amine_auroc": 0.5471,
+      "amine_sd": 0.0165
+    },
+    {
+      "model": "amine flag alone",
+      "full_auroc": 0.7107,
+      "full_sd": 0.0052,
+      "amine_auroc": 0.4876,
+      "amine_sd": 0.0
+    }
+  ],
+  "contact_minus_docking_amine_subset": 0.0,
+  "contact_minus_pasp113_amine_subset": 0.0035
+}

@@ -1,10 +1,22 @@
-# Pilot result: the contact description carries signal the docking score does not
+# Pilot result: the rule passed, and the pass does not survive its own correction
 
-2026-12-09, 02:00
+2026-12-09, 13:00
 
 The rule was fixed in `pilot_protocol.py` before any docking ran. It returned
 **pass**. This document reports the numbers, then reports what could have made the
 pass false and what was done about each.
+
+**The short version, because the order matters more than the conclusion.** The rule
+passed. Three rounds of checks were then run on the result: permutation controls,
+which it survived; a feature attribution, which found that one ligand-side property
+accounted for most of it; and finally a recomputation of every baseline on the
+matched molecules, at which point the contact model and the five docking scores
+landed on the same number, 0.7685, to four decimal places. **The pass was caused by
+an unmatched basic amine in the panel.** The claim this document can still support is
+about the Asp113 contact, which both methods reach equally well.
+
+The sections are in the order the work happened, including the parts that had to be
+retracted.
 
 ## The question
 
@@ -153,8 +165,9 @@ Single-feature AUROC, with no model at all:
 
 So the honest decomposition of B2's 0.840 is: **about 0.76 comes from whether the
 pose makes the Asp113 polar contact, and the remaining 44-feature model adds about
-0.08.** That is a real gain, and it is smaller and more specific than "0.84 versus
-0.61" suggests.
+0.08.** That 0.08 turns out not to survive the amine correction two sections below,
+which reduces it to 0.0035 against a per-seed SD of 0.014 — i.e. nothing. The 0.757
+itself is the number that holds.
 
 `d_ASP113` has a single-feature AUROC of 0.29, which is 0.71 after flipping for
 direction: distance is a "smaller is better" quantity, so a value below 0.5 confirms
@@ -200,11 +213,61 @@ So the honest decomposition of the headline is:
 | the pose puts that amine on Asp113 | +0.04 |
 | the other 43 contact features | **≈ 0.00** |
 
-**The verdict of the pre-registered rule is unchanged** — 0.7685 still beats the five
-docking scores at 0.611 and three descriptors at 0.433 on the matched subset, and
-`p_ASP113` shows a clean association (Fisher p = 1e-4 within amine carriers). What
-changes is the claim: this is not "44 contact features work", it is **"whether the
-amine reaches Asp113 works, and nothing else in the feature set adds to it."**
+**This paragraph originally claimed the verdict was unchanged, because 0.7685 was
+compared against the docking model's 0.611. That was wrong: 0.611 was measured on all
+200 molecules and 0.7685 on 154, so the comparison was between different sets.** The
+next section recomputes every baseline on the matched molecules, and the claim does
+not survive it. What remains true is that `p_ASP113` shows a clean association within
+amine carriers (Fisher p = 1e-4), i.e. this is not "44 contact features work" but
+"whether the amine reaches Asp113 works".
+
+### And then the comparison was rerun with every baseline on the same molecules
+
+The paragraph above compared the contact model's 0.7685 on the amine subset against
+the docking model's 0.611 on the full panel. **Two numbers from different molecule
+sets are not a comparison**, and the verdict of the rule depends on it being one, so
+all six baselines were recomputed on exactly the 154 molecules:
+
+| model | full panel (200) | **amine subset (154)** |
+|---|---:|---:|
+| B1 five docking scores | 0.611 | **0.7685 ± 0.014** |
+| B2 44 contact features | 0.840 | **0.7685 ± 0.014** |
+| `p_ASP113` alone | 0.744 | 0.7650 ± 0.004 |
+| 4LDE score alone | 0.603 | 0.5471 ± 0.017 |
+| three descriptors | 0.384 | 0.4329 ± 0.030 |
+| amine flag alone | 0.711 | 0.4876 (constant, as it must be) |
+
+**Contact features minus docking scores on the matched subset: +0.0000.**
+
+The two models land on the same number to four decimal places, from different inputs
+and different classifiers. That is not a near-tie that more data would resolve; it is
+the two methods converging on the same single bit, which both reach through the pose.
+`p_ASP113` at 0.7650 is essentially the whole of both.
+
+### What this means for the pilot
+
+**The pre-registered rule passed on a pool that contained a confound the rule did not
+control.** The rule was written to compare four models on one labelled pool, and it
+did so correctly. It was not written to protect against the pool itself being
+separable by a ligand property, because at the time the panel was believed matched.
+
+Remove the confound and the candidate's advantage over the incumbent is zero. **So the
+pilot's positive result does not survive its own correction**, and the earlier
+statement in this document that the verdict "stands" was wrong: the verdict stands as
+an arithmetic fact about a confounded pool, not as evidence about contact features.
+
+What survives is smaller and still worth having:
+
+- **A ligand-side pharmacophore check belongs in any enrichment panel.** The amine
+  flag alone gave 0.711 on 200 molecules and would have cost nothing to compute
+  before docking.
+- **Docking and contacts both carry the Asp113 bit and little else** at this scale, so
+  neither is the bottleneck. The input is not the ceiling; the ceiling is what a
+  rigid single-conformer pose can say about affinity.
+- The five docking scores reach 0.7685 once the confound is gone, which **reverses
+  the December reading** that the five-score ensemble had no usable signal. It has
+  one, and it is the same one the contact features have.
+
 
 ## Per-feature attribution
 
@@ -409,70 +472,40 @@ permutation controls. The features doing the work are the known β2 pharmacophor
 - **That it beats the descriptors for the right reason.** B4 lost to a pool that
   removes its only inputs. P2 should be re-read on the DUD-E set, where logP alone
   reaches AUROC 0.738, before anyone calls the descriptors beaten.
-- **That the contacts add much over one contact.** `p_ASP113` alone gives 0.757.
-  The full model gives 0.840. The marginal contribution of the other 43 features is
-  0.08, and whether that survives on a larger pool is untested.
+- **That the contacts add much over one contact.** `p_ASP113` alone gives 0.765 on
+  the matched subset. The full model gives 0.7685. The marginal contribution of the
+  other 43 features is 0.0035 against a per-seed SD of 0.014, i.e. nothing.
+- **That the contacts add anything over the docking scores.** On the matched subset
+  both give 0.7685. The pilot's entire margin over the incumbent came from the
+  confound.
 
 ## Consequence
 
 The protocol's declared action for `pass` is: extend to the full pool and write it
-up as a positive result.
+up as a positive result. **That action no longer follows from the result**, because
+the result was the confound.
 
-**That extension is not started.** Two facts decide which pool it should be run on,
-and the second one reverses the obvious choice.
+**The extension should not be run as specified.** A larger pool built the same way
+would spend most of its AUROC re-measuring a ligand property that requires no
+docking at all. Measured here: 0.711 of 0.840 on the amine flag alone.
 
-**1. Choosing the pool.** The pilot ran on a caliper-matched panel, and that panel
-handed P2 to B2 almost for free: with logP matched to within 0.009, a descriptor
-model has nothing to learn. Extending on the same kind of pool would repeat the
-mistake at 32,815 runs. **The pool where P2 means something is the DUD-E validation
-set**, because there the descriptors are strong — logP alone reaches AUROC 0.738
-against 0.719 for the five-score mean. B2 beating B4 *there* is the claim worth
-making; B2 beating B4 on a matched pool is not.
-
-**2. Cost, corrected.** The DUD-E set is 3,184 ligands, so 15,920 runs. Of those,
-500 are already on disk: the pilot's 200 molecules overlap the DUD-E set by 100,
-and each overlap supplies five poses. **15,420 runs remain.** The pilot managed
-1,000 in 20,538 s on 4 threads, i.e. about 175 runs/hour, so the extension is
-**~88 hours (3.7 days) at the same thread count**, or about 44 hours on 8 threads.
-The 42 hours quoted in this repository's earlier planning notes assumed twice the
-threads and no reuse.
-
-`dock_full_run.py` is written for this and smoke-tested on three ligands: ligand-first
-queue, resume by pose file, and `--reuse-pilot` to count the pilot's poses as done.
-It is **not started**.
-
-**3. What has to be rerun.** The October docking kept scores and discarded pose
-files — `work/docking` no longer exists. Contact features need geometry, so the
-extension re-runs docking this project has already done once, purely to recover
-poses. That is where the 15,920 goes; none of it buys a new score.
-
-**4. The extension as designed would mostly measure the amine.** This is the
-consequence of the correction above and it is not a small one. If the panel is
-matched on properties but not on the pharmacophore, then a 44-feature model applied
-to it will spend most of its AUROC on "has a basic amine", which is a ligand-side
-fact requiring no docking at all. Measured here: 0.730 of the 0.840.
-
-**So the extension needs a different panel, not just a bigger one.** The negatives
-must be matched on the pharmacophore as well: molecules that carry a basic amine and
-fail to place it on Asp113, rather than molecules that have no amine to place. That
-is a harder set to assemble and it is the only version of the experiment that tests
-the contact hypothesis.
-
-Three options for how to proceed, in increasing cost:
+Three options, in increasing cost:
 
 | option | what it answers | cost |
 |---|---|---|
-| Ship the single-feature finding | "whether the amine reaches Asp113" predicts, to 0.765 within amine carriers, and 43 other features add nothing | zero |
-| Rebuild the panel amine-matched, then extend | the contact hypothesis on a pool that can test it | panel work + docking |
-| Extend as originally specified | ~0.73 of the result would be re-measuring a ligand property | 88 hours, low value |
+| **Ship the corrected finding** | docking and contacts both carry the Asp113 bit at 0.7685 and neither exceeds it; the amine must be matched or it dominates | zero |
+| **Rebuild the panel amine-matched, then extend** | whether contacts beat scores when the ligand-side pharmacophore is held constant — the only version that tests the hypothesis | panel work + docking |
+| Extend as originally specified | ~0.85 of the result would be re-measuring a ligand property | 88 h, near-zero value |
 
-The middle option is the one that would make the extension worth its 88 hours. The
-third should not be run.
+The second is the only one that would make 88 hours worth spending. It needs
+negatives that carry a basic amine and fail to place it on Asp113 — a harder set to
+assemble than the current one, and the only set on which the question is open.
 
-Nothing is started. `dock_full_run.py` sits ready and would need its panel replaced
-before it means anything.
+`dock_full_run.py` is written and smoke-tested and would need its panel replaced
+before it means anything. **Nothing is started.**
 
-Both facts should be on the table before the 88 hours are committed.
+The 88-hour figure, if it is ever spent: 15,420 runs at the measured 175 runs/hour on
+4 threads, of which 500 are already on disk from the pilot.
 
 ## Files
 
@@ -489,5 +522,6 @@ Both facts should be on the table before the 88 hours are committed.
 | `pilot_aggregation_and_decorrelation.py` | multi-pose aggregation test and the size-decorrelation check |
 | `pilot_attribution.py` | leave-one-out, forward selection, residue ranking |
 | `pilot_amine_confound.py` | the amine correction and the matched-subset comparison |
+| `pilot_amine_matched_baselines.py` | all six baselines recomputed on the 154 matched molecules |
 | `../../followup_2026-12-08_discovery/rescore_panel_with_contacts.py` | the cross-library transfer that failed |
 | `../../followup_2026-12-08_discovery/diagnose_contact_rank.py` | the decomposition that explains the failure |

@@ -12,26 +12,23 @@ Written 03:00. One decision needed, at the end.
 
 Any one of these can fail without affecting the other two.
 
-## 1. The pilot passed, with one effective feature
+## 1. The pilot passed, and the pass was the confound
 
-| model | AUROC | EF 5% |
+| model | full panel (200) | **amine-matched (154)** |
 |---|---:|---:|
-| B1 five docking scores | 0.611 | 1.50 |
-| **B2 44 contact features** | **0.840** | **1.92** |
-| B3 combined | 0.834 | 1.96 |
-| B4 MW + logP + heavy atoms | 0.384 | 0.50 |
+| B1 five docking scores | 0.611 | **0.7685** |
+| B2 44 contact features | 0.840 | **0.7685** |
+| `p_ASP113` alone | 0.744 | 0.7650 |
+| three descriptors | 0.384 | 0.4329 |
+| amine flag alone | **0.711** | — |
 
-10 of 10 seeds on both P1 and P2. 1,000 of 1,000 docking runs succeeded in 5.7 h.
+10 of 10 seeds on both P1 and P2, 1,000 of 1,000 docking runs. Then the panel turned out to be unmatched on the pharmacophore: **all 100 actives carry a basic amine, 54 of 100 negatives do** (Fisher p = 3e-17). On the 154 molecules that all carry one, contacts and docking scores land on **the same number, 0.7685, to four decimals.**
 
-**Then attribution found two things that change the reading, not the verdict.**
+**Contact minus docking: +0.0000.** The pilot's entire margin was the confound.
 
-**The panel was not matched on the pharmacophore.** All 100 actives carry a basic amine, only 54 of 100 negatives do (Fisher p = 3e-17), so the amine flag alone gives AUROC 0.730. Restricted to the 154 amine carriers: 44 features **0.7685**, `p_ASP113` alone **0.7650**. Gap 0.0035, inside the noise. Decomposition: 0.730 from having an amine, +0.04 from placing it on Asp113, ≈0.00 from everything else.
+**What survives:** `p_ASP113` is real within amine carriers (Fisher p = 1e-4) and is essentially all of both models' 0.7685. Removing any of 29 of 44 features helps or does nothing. The hand list is validated on five of six residues, with PHE290 second overall and never hand-picked. TRP109 has no signal.
 
-**Leave-one-out agrees**: removing any of 29 of 44 features helps or does nothing. The largest contributor is not a contact but `hydrophobic_fraction` (−0.045) — also the feature that broke the cross-library transfer.
-
-**The hand list is validated but incomplete**: ANOVA puts ASP113 first, then **PHE290**, which was never hand-picked and is the best starting feature. TRP109 has no signal.
-
-**Consequence: the extension needs a different panel, not a bigger one.** A bigger pool would spend most of its AUROC re-measuring a ligand property that needs no docking. Negatives must carry an amine and fail to place it on Asp113.
+**One reversal worth keeping:** the five docking scores reach 0.7685 once the confound is gone, up from 0.611. The December reading that they carried nothing was measured on a confounded pool too.
 
 
 ## 2. The purchase panel
@@ -63,11 +60,11 @@ This is the December error in a new costume, caught before it changed anything.
 
 | option | what it answers | cost |
 |---|---|---|
-| **Ship the single-feature finding** | "whether the amine reaches Asp113" predicts at 0.765 within amine carriers, and 43 other features add nothing | zero |
-| **Rebuild the panel amine-matched, then extend** | the contact hypothesis on a pool that can actually test it | panel work + docking |
-| Extend as originally specified | ~0.73 of the result would be a ligand property, no docking required | 88 h, low value |
+| **Ship the corrected finding** | docking and contacts both carry the Asp113 bit at 0.7685 and neither exceeds it; the amine must be matched or it dominates | zero |
+| **Rebuild the panel amine-matched, then extend** | whether contacts beat scores when the ligand-side pharmacophore is held constant — the only version that tests the hypothesis | panel work + docking |
+| Extend as originally specified | ~0.85 of the result would be re-measuring a ligand property | 88 h, near-zero value |
 
-The middle option is the one worth 88 hours. It needs negatives that carry a basic amine and fail to place it on Asp113 — a harder set to assemble, and the only version that tests contacts rather than pharmacology.
+The middle option is the only one worth 88 hours. It needs negatives that carry a basic amine and fail to place it on Asp113.
 
 `dock_full_run.py` is written and smoke-tested, and would need its panel replaced before it means anything. Nothing is started.
 

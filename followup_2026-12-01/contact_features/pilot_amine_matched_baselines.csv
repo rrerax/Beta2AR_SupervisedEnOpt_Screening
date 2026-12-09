@@ -1,0 +1,7 @@
+model,full_auroc,full_sd,amine_auroc,amine_sd
+B1 five docking scores,0.6109,0.011,0.7685,0.0142
+B2 44 contact features,0.84,0.0089,0.7685,0.0142
+p_ASP113 alone,0.7436,0.0047,0.765,0.0045
+B4 three descriptors,0.3844,0.032,0.4329,0.0296
+4LDE score alone,0.6027,0.0084,0.5471,0.0165
+amine flag alone,0.7107,0.0052,0.4876,0.0
