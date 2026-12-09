@@ -1,0 +1,85 @@
+n,year,journal,title,triheteromer,GluN3,allostery,structure,ligand design,selectivity,review,channel/gating,assay/method
+84,2025,,UCM-A86 is a selective positive allosteric modulator of GluN1/GluN3 NMDA receptors,False,True,True,False,False,True,False,False,False
+83,2026,J Gen Physiol,Novel binding mode for negative allosteric NMDA receptor modulators,False,False,True,False,False,False,False,False,False
+82,2025,Acta Pharmacol Sin,"GluN2A-NMDA receptor inhibition disinhibits the prefrontal cortex, reduces forced swim immobility, and impairs sensorimotor gating",False,False,False,False,False,False,False,True,False
+81,2025,Nat Cardiovasc Res,The thrombin receptor PAR1 orchestrates changes in lymphatic endothelial cell junction morphology to augment lymphatic drainage during lung injury,False,False,False,False,False,False,False,False,False
+80,2025,Sci Rep,A galactose-based auto-expression system improves T7-inducible protein production in Escherichia coli,False,False,False,False,False,False,False,False,False
+79,2024,Mol Pharm,Evaluation of allosteric NMDA receptor modulation by GluN2A-selective antagonists using pharmacological equilibrium modeling,False,False,True,False,False,True,False,False,False
+78,2025,J Med Chem,Design of (R)-3-(5-thienyl)carboxamido-2-aminopropanoic acid derivatives as novel NMDA receptor glycine site agonists: Variation in molecular geometry to improve potency and augmen,False,False,False,False,True,False,False,False,False
+77,2024,Sci Rep,"AI is a viable alternative to high throughput screening: a 318-target study. Atomwise AIMS Program, including Rouzbeh N, and Hansen KB. Sci Rep (2024). 14(1):7526.",False,False,False,False,False,False,False,False,True
+76,2024,Methods Mol Biol,Selective cell-surface expression of triheteromeric NMDA receptors,True,False,False,False,False,True,False,False,False
+75,2023,J Gen Physiol,Allosteric modulation of GluN1/GluN3 NMDA receptors by GluN1-selective competitive antagonists,False,True,True,False,False,True,False,False,False
+74,2022,Biol Chem,In vitro ADME characterization of a very potent 3-acylamino-2-aminopropionic acid-derived GluN2C-NMDA receptor agonist and its ester prodrugs,False,False,False,False,False,False,False,False,False
+73,2022,Front Chem,Discovery of (R)-2-amino-3-triazolpropanoic acid derivatives as NMDA receptor glycine site agonists with GluN2 subunit specific activity,False,False,False,False,True,False,False,False,False
+72,2022,Brain Sci,Synaptic dysfunction by mutations in GRIN2B: Influence of triheteromeric NMDA receptors on gain-of-function and loss of-function mutant classification,True,False,False,False,False,False,False,False,False
+71,2022,J Med Chem,Derivatives of (R)-3-(5-furanyl)carboxamido-2-aminopropanoic acid as potent NMDA receptor glycine site agonists with GluN2 subunit-specific activity,False,False,False,False,True,False,False,False,False
+70,2021,Pharmacol Rev,"Structure, function, and pharmacology of glutamate receptor ion channels",False,False,False,False,False,False,True,False,False
+69,2021,Eur J Med Chem,Stereoselective synthesis of novel 2'-(S)-CCG-IV analogues as potent NMDA receptor agonists,False,False,False,False,True,True,False,False,False
+68,2021,ACS Chem Neurosci,Distinct GluN1 and GluN2 Structural Determinants for Subunit-Selective Positive Allosteric Modulation of N-Methyl-d aspartate Receptors,False,False,True,True,False,True,False,False,False
+67,2020,Neuropharmacology,Negative allosteric modulation of GluN1/GluN3 NMDA receptors,False,True,True,False,False,False,False,False,False
+66,2020,ACS Chem Neurosci,"Stereoselective synthesis of new (2S,3R)-3-carboxyphenyl)pyrrolidine-2-carboxylic acid analogues utilizing a C(sp3)-H activation strategy and structure-activity relationship studie",False,False,False,False,True,True,False,False,False
+65,2020,Neuropharmacology,"PTC-174, a positive allosteric modulator of NMDA receptors containing GluN2C or GluN2D subunits",False,False,True,False,False,False,False,False,False
+64,2019,J Physiol,Functional and pharmacological properties of triheteromeric GluN1/2B/2D NMDA receptors,True,False,False,False,False,False,False,False,False
+63,2019,ACS Chem Neurosci,"Design and synthesis of 2,3-trans-proline analogues as ligands for ionotropic glutamate receptors and excitatory amino acid transporters",False,False,False,False,True,False,False,False,False
+62,2019,J Med Chem,Use of the 4-hydroxytriazole moiety as a bioisosteric tool in the development of ionotropic glutamate receptor ligands,False,False,False,False,True,False,False,False,False
+61,2019,J Physiol,Functional assessment of triheteromeric NMDA receptors containing a human variant associated with epilepsy,True,False,False,False,False,False,False,False,False
+60,2018,Neuron,Triheteromeric GluN1/GluN2A/GluN2C NMDA receptors with unique single channel properties are the dominant receptor population in cerebellar granule cells,True,False,False,False,False,False,False,True,False
+59,2018,J Gen Physiol,"Structure, function, and allosteric modulation of NMDA receptors",False,False,True,False,False,False,True,False,False
+58,2018,Mol Pharmacol,Properties of triheteromeric N-methyl-D-aspartate receptors containing two distinct GluN1 isoforms,True,False,False,False,False,False,False,False,False
+57,2017,J Med Chem,Augmentation of anti-cancer drug efficacy in murine hepatocellular carcinoma cells by a peripherally acting competitive N-methyl-D-aspartate (NMDA) receptor antagonist,False,False,False,False,False,False,False,False,False
+56,2017,Methods Mol Biol,NMDA receptors in the central nervous system,False,False,False,False,False,False,False,False,False
+55,2017,Methods Mol Biol,Selective cell-surface expression of triheteromeric NMDA receptors,True,False,False,False,False,True,False,False,False
+54,2017,Proc Natl Acad Sci U S A,Structural basis of subunit-selectivity for competitive NMDA receptor antagonists with preference for GluN2A over GluN2B subunits,False,False,False,True,False,True,False,False,False
+53,2017,ACS Chem Neurosci,Subtype-specific agonists for NMDA receptor glycine binding sites,False,False,False,False,False,True,False,False,False
+52,2017,Mol Pharmacol,Identification of AICP as a GluN2C-selective NMDA receptor superagonist at the GluN1 glycine site,False,False,False,False,False,True,False,False,False
+51,2017,Neuron,Allosteric interactions between NMDA receptor subunits shape the developmental shift in channel properties,False,False,True,False,False,False,False,False,False
+50,2016,J Med Chem,Development of Radiolabeled Ligands Targeting the Glutamate Binding Site of the N-Methyl-d-aspartate Receptor as Potential Imaging Agents for Brain,False,False,False,False,False,False,False,False,True
+49,2016,Neuron,"Structural basis for negative allosteric modulation of GluN2A-containing NMDA receptors. Yi F*, Mou T-C*, Dorsett KN, Volkmann RA, Menniti FS, Sprang SR, and Hansen KB. * Authors c",False,False,True,True,False,False,False,False,False
+48,2016,Neurosci Lett,Pharmacology of triheteromeric N-methyl-D-aspartate receptors,True,False,False,False,False,False,False,False,False
+47,2016,Mol Pharm,Pharmacology and structural analysis of ligand binding to the orthosteric site of glutamate-like GluD2 receptors,False,False,False,True,False,False,False,False,False
+46,2015,J Mol Biol,Binding of ArgTx-636 in the NMDA receptor ion channel,False,False,False,False,False,False,False,False,False
+45,2014,Mol Pharm,Structural determinants and mechanism of action of a GluN2C-selective NMDA receptor potentiator,False,False,True,True,False,True,False,False,False
+44,2014,Nat Chem Biol,Glutamate receptors: Mechanist twists and turns (News & Views). Hansen KB and Traynelis SF. Nat Chem Biol (2014). 10(9):698-9.,False,False,False,False,False,False,False,False,False
+43,2014,J Med Chem,"Design, synthesis, and structure-activity relationship of a novel series of GluN2C-selective potentiators",False,False,True,False,True,True,False,False,False
+42,2014,Neuron,Distinct functional and pharmacological properties of triheteromeric GluN1/GluN2A/GluN2B NMDA receptors,True,False,False,False,False,False,False,False,False
+41,2014,Nat Commun,Functional analysis of a de novo GRIN2A missense mutation associated with early-onset epileptic encephalopathy,False,False,False,False,False,False,False,False,False
+40,2013,J Biol Chem,Crystal structure and pharmacological characterization of a novel N-methyl-D-aspartate (NMDA) receptor antagonist at the GluN1 glycine binding site,False,False,False,True,False,False,False,False,False
+39,2013,Neuropharmacology,Structure-based discovery of antagonists for GluN3-containing N-methyl-D-aspartate receptors,False,True,False,False,False,False,False,False,False
+38,2013,J Med Chem,"Development of 2’-substituted (2S,1'R,2'S)-2-(carboxycyclopropyl)glycine analogues as potent N-methyl-D-aspartic acid receptor ligands",False,False,False,False,True,False,False,False,False
+37,2013,Mol Pharmacol,Structural determinants of agonist efficacy at the glutamate binding site of N-methyl-D-aspartate receptors,False,False,False,True,False,False,False,False,False
+36,2013,Neuropharmacology,Modal gating of GluN1/GluN2D NMDA receptors,False,False,False,False,False,False,False,True,False
+35,2012,J Physiol,GluN1 splice variant control of GluN1/GluN2D NMDA receptors,False,False,False,False,False,False,False,False,False
+34,2012,Neurochem Int,Molecular pharmacology of human NMDA receptors,False,False,False,False,False,False,False,False,False
+33,2012,J Neurosci,"Subunit-selective allosteric inhibition of glycine binding to NMDA receptors. Hansen KB*, Ogden KK*, and Traynelis SF. * Authors contributed equally to the work. J Neurosci (2012).",False,False,True,False,False,True,False,False,False
+32,2011,Mol Pharm,Mechanism for non-competitive inhibition by novel GluN2C/D NMDA receptor subunit-selective modulators,False,False,True,False,False,True,False,False,False
+31,2011,Neuron,How glutamate receptor subunits mix and match: details uncovered (Previews). Hansen KB and Traynelis SF. Neuron (2011). 71(2):198-200.,False,False,False,False,False,False,True,False,False
+30,2011,J Neurosci,Structural and mechanistic determinants of a novel site for non-competitive inhibition of GluN2D-containing NMDA receptors. Hansen KB and Traynelis SF. J Neurosci (2011). 31(10):36,False,False,False,True,False,False,False,False,False
+29,2011,Expert Opin Drug Discov,The use of Xenopus oocytes in drug screening,False,False,False,False,False,False,False,False,True
+28,2010,Chemistry,Partial agonists and subunit-selectivity at NMDA receptors,False,False,False,False,False,True,False,False,False
+27,2010,Nat Commun,A subunit-selective potentiator of NR2C- and NR2D-containing NMDA receptors,False,False,True,False,False,True,False,False,False
+26,2010,Pharmacol Rev,"Glutamate receptor ion channels: structure, regulation, and function",False,False,False,False,False,False,False,False,False
+25,2010,J Med Chem,Quinazolin-4-one derivatives: a novel class of noncompetitive NR2C/D subunit-selective NMDA receptor antagonists,False,False,False,False,True,True,False,False,False
+24,2010,ChemMedChem,"Novel 3-carboxy and 3-phosphono pyrazoline amino acids acting as potent and selective NMDA antagonists: Design, synthesis and pharmacological characterization",False,False,False,False,True,True,False,False,False
+23,2010,Mol Pharmacol,Control of assembly and function of glutamate receptors by the amino-terminal domain,False,False,False,False,False,False,False,False,False
+22,2010,J Med Chem,"4-Hydroxy-1,2,5-oxadiazol-3-yl Moiety as Bioisoster of the Carboxy Function. Synthesis, Ionization Constants, and Molecular Pharmacological Characterization at Ionotropic Glutamate",False,False,False,False,True,False,False,False,False
+21,2010,J Pharmacol Exp Ther,Implementation of a cell-based screening assay identifies H3 histamine receptor antagonists clobenpropit and iodophenpropit as subunit-selective NMDA receptor antagonists,False,False,False,False,False,True,False,False,True
+20,2010,J Biol Chem,Mutational Mapping and Modeling of the Binding Site for (S)-Citalopram in the Human Serotonin Transporter,False,False,False,False,False,False,False,False,False
+19,2009,J Neurosci,Control of NMDA receptor function by the NR2 subunit amino-terminal domain,False,False,False,False,False,False,False,False,False
+18,2009,Neurosci Lett,An allosteric binding site at the human serotonin transporter mediates the inhibition of escitalopram by R-citalopram: kinetic binding studies with the ALI/VFL-SI/TT mutant,False,False,True,False,False,False,False,False,False
+17,2009,Methods Mol Biol,Xenopus oocyte electrophysiology in GPCR drug discovery. Hansen KB and Bräuner-Osborne H. Methods Mol Biol (2009). 552:343-57.,False,False,False,False,False,False,False,False,True
+16,2009,Methods Mol Biol,FLIPR ® assays of intracellular calcium in GPCR drug discovery. Hansen KB and Bräuner-Osborne H. Methods Mol Biol (2009). 552:269-78.,False,False,False,False,False,False,False,False,True
+15,2009,J Biol Chem,Location of the Antidepressant Binding Site in the Serotonin Transporter: Importance of ser-438 in recognition of citalopram and tricyclic antidepressants,False,False,False,False,False,False,False,False,False
+14,2009,J Neurosci,Modulation of the dimer interface at ionotropic glutamate-like receptor δ2 by D-serine and extracellular calcium,False,False,True,False,False,False,False,False,False
+13,2009,ChemMedChem,"Stereocontrolled Synthesis and Pharmacological Evaluation of Azetidine-2,3-Dicarboxylic Acids at NMDA Receptors",False,False,False,False,True,False,False,False,False
+12,2008,J Med Chem,N-Hydroxypyrazol glycine derivatives as selective N-methyl-D-aspartic acid receptor ligands,False,False,False,False,True,True,False,False,False
+11,2008,Comb Chem High Throughput Screen,Pharmacological characterization of ligands at recombinant NMDA receptor subtypes by electrophysiological recordings and intracellular calcium measurements,False,False,False,False,False,False,False,False,False
+10,2007,Proc Natl Acad Sci U S A,Ionotropic glutamate-like receptor delta2 binds D-serine and glycine,False,False,False,False,False,False,False,False,False
+9,2007,Mol Pharmacol,"Subunit-specific agonist activity for glutamate analogs at NR2A, NR2B, NR2C, and NR2D N-methyl-D-aspartate glutamate receptors",False,False,False,False,True,False,False,False,False
+8,2007,Curr Opin Neurobiol,"Structural aspects of AMPA receptor activation, desensitization, and deactivation",False,False,False,True,False,False,False,True,False
+7,2007,Org Biomol Chem,"Synthesis and pharmacology of glutamate receptor ligands: New isothiazole analogues of ibotenic acid. Jørgensen CG, Clausen RP, Hansen KB, Bräuner-Osborne H, Nielsen B, Metzler B, ",False,False,False,False,True,False,False,False,False
+6,2007,Br J Pharmacol,"Pharmacological characterization of mouse GPRC6A, an L-α-amino-acid receptor modulated by divalent cations",False,False,True,False,False,False,False,False,False
+5,2005,J Med Chem,"Synthesis, binding affinity at glutamic acid receptors, neuroprotective effects, and molecular modeling investigation of novel dihydroisoxazole amino acids",False,False,False,False,True,False,False,False,False
+4,2005,Mol Pharmacol,Tweaking agonist efficacy at N-Methyl-D-aspartate receptors by site-directed mutagenesis,False,False,False,False,False,False,False,False,False
+3,2005,Mol Pharmacol,Deorphanization of GPRC6A: a promiscuous L-α-amino acid receptor with preference for basic amino acids,False,False,False,False,False,False,False,False,False
+2,2004,Eur J Pharmacol,The respective N-hydroxypyrazole analogues of the classical glutamate receptor ligands ibotenic acid and (RS)-2-amino-2-(3-hydroxy-5-methyl-4-isoxazolyl)acetic acid,False,False,False,False,True,False,False,False,False
+1,2003,J Med Chem,"(S)-2-Amino-3-(3-hydroxy-7,8-dihydro-6H-cyclohepta[d]isoxazol-4-yl)propionic acid, a potent and selective agonist at the GluR5 subtype of ionotropic glutamate receptors. Synthesis,",False,False,False,False,True,True,False,False,False
